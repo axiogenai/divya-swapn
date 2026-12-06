@@ -1,0 +1,93 @@
+import { useEffect, useState } from 'react';
+
+export type StaticRoutePath =
+  | '/'
+  | '/about'
+  | '/programs'
+  | '/impact'
+  | '/projects'
+  | '/stories'
+  | '/gallery'
+  | '/events'
+  | '/awards'
+  | '/map'
+  | '/get-involved'
+  | '/partners'
+  | '/contact';
+
+export type RoutePath =
+  | StaticRoutePath
+  | `/programs/${string}`
+  | `/projects/${string}`;
+
+export type InvolvedTab = 'volunteer' | 'donate' | 'partner';
+
+const STATIC_ROUTES: StaticRoutePath[] = [
+  '/',
+  '/about',
+  '/programs',
+  '/impact',
+  '/projects',
+  '/stories',
+  '/gallery',
+  '/events',
+  '/awards',
+  '/map',
+  '/get-involved',
+  '/partners',
+  '/contact',
+];
+
+export function normalizeRoute(pathname: string): RoutePath {
+  const clean = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+  if (STATIC_ROUTES.includes(clean as StaticRoutePath)) {
+    return clean as StaticRoutePath;
+  }
+  if (clean.startsWith('/programs/') && clean.length > '/programs/'.length) {
+    return clean as `/programs/${string}`;
+  }
+  if (clean.startsWith('/projects/') && clean.length > '/projects/'.length) {
+    return clean as `/projects/${string}`;
+  }
+  return '/';
+}
+
+export function getInvolvedTabFromSearch(search: string): InvolvedTab {
+  const params = new URLSearchParams(search);
+  const tab = params.get('tab');
+  if (tab === 'volunteer' || tab === 'donate' || tab === 'partner') {
+    return tab;
+  }
+  return 'volunteer';
+}
+
+export function useRouter() {
+  const [route, setRoute] = useState<RoutePath>(() =>
+    normalizeRoute(window.location.pathname),
+  );
+  const [search, setSearch] = useState<string>(() => window.location.search);
+
+  useEffect(() => {
+    const onPopState = () => {
+      setRoute(normalizeRoute(window.location.pathname));
+      setSearch(window.location.search);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const navigate = (to: RoutePath, query?: string) => {
+    const targetUrl = query ? `${to}?${query}` : to;
+    if (
+      window.location.pathname !== to ||
+      window.location.search !== (query ? `?${query}` : '')
+    ) {
+      window.history.pushState({}, '', targetUrl);
+      setRoute(to);
+      setSearch(query ? `?${query}` : '');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return { route, search, navigate };
+}

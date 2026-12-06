@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Garside';
+  src: url('/fonts/Garside-Regular-Exfonta0c5.ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-script: 'Caveat', cursive;
+    --font-hero-display: 'Garside', 'Cormorant Garamond', Georgia, serif;
+
+    --forest-950: #0c1d13;
+    --forest-900: #11281b;
+    --forest-800: #183625;
+    --forest-700: #214731;
+    --olive-400: #b6dd58;
+    --olive-500: #a1cc3f;
+    --olive-600: #87b12c;
+    --ivory-50: #faf9f5;
+    --ivory-100: #f3f0e4;
+    --ivory-200: #e6e0cf;
+    --ink-900: #15241b;
+    --ink-600: #4f5e54;
+    --ink-500: #66756b;
+
+    --background: 43 44% 97%;
+    --foreground: 144 26% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 144 26% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 144 26% 11%;
+    --primary: 78 65% 60%;
+    --primary-foreground: 144 33% 10%;
+    --secondary: 42 32% 93%;
+    --secondary-foreground: 144 26% 15%;
+    --muted: 42 25% 92%;
+    --muted-foreground: 142 10% 40%;
+    --accent: 78 65% 60%;
+    --accent-foreground: 144 33% 10%;
+    --border: 42 24% 86%;
+    --input: 42 24% 84%;
+    --ring: 144 36% 24%;
+    --radius: 1rem;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--ivory-50);
+    color: var(--ink-900);
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background-color: var(--ivory-50);
+    color: var(--ink-900);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-hero-display {
+  font-family: var(--font-hero-display);
+  font-feature-settings: "liga" 1, "dlig" 1;
+}
+
+.font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* 3D FlipText character animation */
+.flip-char {
+  animation: flip-char-anim var(--flip-duration, 2.2s) cubic-bezier(0.22, 1, 0.36, 1)
+    var(--flip-delay, 0s) var(--flip-iteration, infinite) both;
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+@keyframes flip-char-anim {
+  0% {
+    transform: rotateX(-90deg) translateY(3px);
+    opacity: 0;
+  }
+  14% {
+    transform: rotateX(0deg) translateY(0);
+    opacity: 1;
+  }
+  90% {
+    transform: rotateX(0deg) translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: rotateX(90deg) translateY(-3px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-char {
+    animation: none;
+  }
+}
+
+/* Subtle architectural scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4f0e6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c7c0ae;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9e9682;
+}
+
+/* Clean architectural MapLibre GL overrides matching #faf9f5 page directly */
+.maplibregl-map {
+  font-family: var(--font-sans);
+  background: #faf9f5;
+}
+
+.maplibregl-canvas {
+  outline: none;
+}
+
+.maplibregl-ctrl-attrib {
+  background: rgba(250, 249, 245, 0.85) !important;
+  color: #58675c !important;
+  font-size: 10px !important;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: #142218 !important;
+}
+
+.maplibregl-ctrl-group {
+  background: #faf9f5 !important;
+  border: 1px solid #dcd6c4 !important;
+  box-shadow: none !important;
+}
