@@ -8,40 +8,6 @@ interface SubpageNavbarProps {
   onNavigate: (to: RoutePath, query?: string) => void;
 }
 
-function SubpageDarkLogoMark({ className = '' }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 48 48"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-    >
-      <circle cx="24" cy="9" r="3.4" fill="#df8218" />
-      <path
-        d="M24 12.5C21.6 15.8 21.4 19.8 24 23.2C26.6 19.8 26.4 15.8 24 12.5Z"
-        fill="#58832b"
-      />
-      <path
-        d="M23.5 23.5C18.5 22.8 14.8 19.8 13.2 15.5C17.8 15.3 21.6 18.1 23.5 23.5Z"
-        fill="#154026"
-      />
-      <path
-        d="M24.5 23.5C29.5 22.8 33.2 19.8 34.8 15.5C30.2 15.3 26.4 18.1 24.5 23.5Z"
-        fill="#154026"
-      />
-      <path
-        d="M8.5 23C8.5 31 14 38 22.8 40.5V35.5C17.2 33.2 13.8 28.4 13.5 23H8.5Z"
-        fill="#154026"
-      />
-      <path
-        d="M39.5 23C39.5 31 34 38 25.2 40.5V35.5C30.8 33.2 34.2 28.4 34.5 23H39.5Z"
-        fill="#154026"
-      />
-    </svg>
-  );
-}
-
 export function SubpageNavbar({
   currentRoute,
   onNavigate,
@@ -86,7 +52,11 @@ export function SubpageNavbar({
           onClick={() => onNavigate('/')}
           className="inline-flex min-w-0 items-center gap-2 text-left transition-opacity hover:opacity-90 sm:gap-2.5"
         >
-          <SubpageDarkLogoMark className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
+          <img
+            src="/images/logo-emblem.png"
+            alt="Divyaswapn Foundation"
+            className="-mt-1.5 h-11 w-auto shrink-0 object-contain sm:h-12"
+          />
           <div className="flex min-w-0 flex-col leading-[1.08]">
             <span className="truncate text-[15px] font-extrabold tracking-tight text-[#142218] sm:text-[17px]">
               Divyaswapn

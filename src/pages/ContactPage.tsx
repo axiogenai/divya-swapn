@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowRight, CheckCircle2, Mail, MapPin, Phone } from 'lucide-react';
-import { BotanicalLeafCorner } from '@/components/BrandMark';
 import { CONTACT_INFO } from '@/data/foundationData';
 import { loadContacts, saveContact } from '@/lib/foundationStore';
 
@@ -46,9 +45,6 @@ export function ContactPage() {
           fillOpacity="0.22"
         />
       </svg>
-
-      <BotanicalLeafCorner className="absolute bottom-0 left-0 h-28 w-28 opacity-40" />
-      <BotanicalLeafCorner flip className="absolute bottom-0 right-0 h-28 w-28 opacity-40" />
 
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
         <div className="grid items-start gap-10 lg:grid-cols-12">

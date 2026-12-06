@@ -1,8 +1,9 @@
 import { useState } from 'react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { NumberTicker } from '@/components/motion/number-ticker';
 import { SubpageHero } from '@/components/SubpageHero';
-import { IMPACT_PAGE_KPI, JOURNEY_MILESTONES } from '@/data/foundationData';
+import { ALL_PROGRAMS, ALL_PROJECTS, IMPACT_PAGE_KPI } from '@/data/foundationData';
 import type { RoutePath } from '@/lib/router';
 
 const ACTION_GALLERY = [
@@ -12,154 +13,215 @@ const ACTION_GALLERY = [
   { src: '/images/project-waste.jpg', caption: 'Swachh Bharat Segregation Drives', district: 'Nanded & Buldhana' },
 ];
 
+const SECTOR_FILTERS = [
+  { id: 'All', label: 'All' },
+  { id: 'Education', label: 'Education' },
+  { id: 'Healthcare', label: 'Health & Sanitation' },
+  { id: 'Environment', label: 'Environment' },
+  { id: 'Community', label: 'Community' },
+] as const;
+
+type SectorFilter = (typeof SECTOR_FILTERS)[number]['id'];
+
+const COMBINED_OUTCOMES = [
+  ...ALL_PROJECTS.map((p) => ({
+    id: `proj-${p.id}`,
+    title: p.title,
+    category: p.category,
+    displayCategory: p.category === 'Healthcare' ? 'Health & Sanitation' : p.category,
+    location: p.location,
+    summary: p.summary,
+    metric: p.impactMetric,
+    href: `/projects/${p.id}` as RoutePath,
+  })),
+  ...ALL_PROGRAMS.map((prog) => ({
+    id: `prog-${prog.id}`,
+    title: prog.title,
+    category: prog.category,
+    displayCategory: prog.category === 'Healthcare' ? 'Health & Sanitation' : prog.category,
+    location: prog.locations,
+    summary: prog.shortDesc,
+    metric: prog.beneficiaries,
+    href: `/programs/${prog.id}` as RoutePath,
+  })),
+];
+
 export function ImpactPage({
   onNavigate,
 }: {
   onNavigate?: (to: RoutePath, query?: string) => void;
 }) {
-  const [selectedYear, setSelectedYear] = useState(JOURNEY_MILESTONES[3].year);
-  const activeMilestone =
-    JOURNEY_MILESTONES.find((m) => m.year === selectedYear) ?? JOURNEY_MILESTONES[0];
+  const [sector, setSector] = useState<SectorFilter>('All');
 
-  const stepOffsets = ['md:mt-20', 'md:mt-12', 'md:mt-5', 'md:mt-0'];
+  const filteredOutcomes =
+    sector === 'All'
+      ? COMBINED_OUTCOMES.slice(0, 6)
+      : COMBINED_OUTCOMES.filter((item) => item.category === sector);
 
   return (
     <div className="bg-[#faf9f5]">
       <SubpageHero
         title="Our Impact"
-        subtitle="Small Steps. Big Difference across urban and rural Maharashtra."
+        subtitle="Verified field outcomes across urban local bodies, rural schools, and community clusters in Maharashtra."
         image="/images/impact-planting.jpg"
         imageAlt="Children planting trees together"
       />
 
-      {/* Open Monumental Reach Sweep (Zero Card Boxes) */}
-      <section className="mx-auto max-w-6xl px-5 pb-10 pt-10 sm:px-8 sm:pt-12 lg:px-10">
-        <div className="grid grid-cols-2 gap-x-8 gap-y-8 border-b border-[#e5dfd0] pb-10 sm:grid-cols-4">
-          {IMPACT_PAGE_KPI.map((item) => (
-            <div key={item.id} className="text-left">
-              <div className="text-3xl font-extrabold tracking-tight text-[#142218] sm:text-4xl">
-                <NumberTicker value={item.value} suffix={item.suffix} startOnView={false} />
-              </div>
-              <p className="mt-1.5 text-xs font-medium text-[#536257] sm:text-sm">
-                {item.label}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* Open Rising Trajectory Canvas — Zero Enclosing White Card */}
-        <div className="py-12 sm:py-16">
-          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+      {/* 1. Architectural Reach Ledger */}
+      <section className="border-b border-[#e5dfd0] bg-[#fcfbf8]">
+        <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 lg:px-10">
+          <div className="flex flex-col justify-between gap-2 pb-8 sm:flex-row sm:items-end">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5f7d3a]">
-                2019 &ndash; 2025 Trajectory
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#5f7d3a]">
+                VERIFIED OUTCOMES &bull; 2019 &ndash; 2025
               </p>
-              <h2 className="mt-1 text-3xl font-extrabold tracking-tight text-[#142218]">
-                Growing Field Footprint
+              <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#142218] sm:text-3xl">
+                Statewide Field Footprint
               </h2>
             </div>
-            <p className="text-xs font-semibold text-[#5b6c5f]">
-              Select any year node along the curve
-            </p>
-          </div>
-
-          <div className="relative mt-10 pt-2">
-            {/* Rising botanical trail SVG */}
-            <svg
-              viewBox="0 0 1000 120"
-              fill="none"
-              preserveAspectRatio="none"
-              className="pointer-events-none absolute inset-x-10 top-6 hidden h-24 w-[calc(100%-5rem)] md:block"
-              aria-hidden="true"
-            >
-              <path
-                d="M20 104L340 66L660 36L975 10"
-                stroke="#6b9937"
-                strokeWidth="2.4"
-                strokeDasharray="6 6"
-                strokeLinecap="round"
-              />
-              <path
-                d="M962 4L978 10L966 22"
-                stroke="#6b9937"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-
-            <div className="relative z-10 grid grid-cols-2 gap-6 md:grid-cols-4">
-              {JOURNEY_MILESTONES.map((milestone, idx) => {
-                const active = milestone.year === selectedYear;
-                return (
-                  <button
-                    key={milestone.year}
-                    type="button"
-                    onClick={() => setSelectedYear(milestone.year)}
-                    className={`group flex flex-col items-start text-left transition-all ${stepOffsets[idx]}`}
-                  >
-                    <span
-                      className={`inline-flex items-center justify-center rounded-full px-4 py-1.5 text-xs font-extrabold transition-colors ${
-                        active
-                          ? 'bg-[#0d2316] text-[#b2dc52]'
-                          : 'bg-[#ebe6d7] text-[#142218] group-hover:bg-[#d8e1c8]'
-                      }`}
-                    >
-                      {milestone.year}
-                    </span>
-                    <span
-                      className={`mt-3 text-base font-extrabold transition-colors ${
-                        active ? 'text-[#4e7a25]' : 'text-[#394a3e] group-hover:text-[#142218]'
-                      }`}
-                    >
-                      {milestone.title}
-                    </span>
-                    <span className="mt-0.5 font-mono text-[11px] font-semibold text-[#64746a]">
-                      {milestone.metric}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Open Editorial Narrative Underneath */}
-          <div className="mt-10 border-t border-[#e5dfd0] pt-8">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeMilestone.year}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.22 }}
-                className="grid items-baseline gap-4 lg:grid-cols-12"
+            {onNavigate && (
+              <button
+                type="button"
+                onClick={() => onNavigate('/map')}
+                className="group inline-flex items-center gap-1.5 self-start text-xs font-bold text-[#4e7a25] transition-colors hover:text-[#142218] sm:self-end"
               >
-                <div className="lg:col-span-4">
-                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#5f7d3a]">
-                    Milestone {activeMilestone.year}
-                  </p>
-                  <p className="mt-1 font-hero-display text-3xl text-[#142218]">
-                    {activeMilestone.metric}
-                  </p>
+                Explore District Map
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </button>
+            )}
+          </div>
+
+          <div className="grid grid-cols-2 divide-y divide-[#e5dfd0] border-y border-[#e5dfd0] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+            {IMPACT_PAGE_KPI.map((item, idx) => (
+              <div
+                key={item.id}
+                className={`py-7 text-left ${
+                  idx === 0 ? 'sm:pr-6' : idx === 3 ? 'sm:pl-6' : 'sm:px-6'
+                } ${idx % 2 === 1 ? 'pl-6 sm:pl-6' : 'pr-4'}`}
+              >
+                <div className="font-hero-display text-4xl leading-none tracking-tight text-[#142218] sm:text-[3.1rem]">
+                  <NumberTicker value={item.value} suffix={item.suffix} startOnView={false} />
                 </div>
-                <div className="lg:col-span-8">
-                  <p className="font-editorial text-xl font-semibold italic leading-relaxed text-[#2b3a30] sm:text-2xl">
-                    &ldquo;{activeMilestone.summary}&rdquo;
-                  </p>
-                </div>
-              </motion.div>
-            </AnimatePresence>
+                <p className="mt-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#5f7d3a]">
+                  {item.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Interactive Sector Outcomes Ledger */}
+      <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:px-10">
+        <div className="flex flex-col justify-between gap-4 border-b border-[#e5dfd0] pb-6 md:flex-row md:items-end">
+          <div>
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#5f7d3a]">
+              PROGRAM OUTCOMES
+            </p>
+            <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#142218] sm:text-3xl">
+              Measurable Change by Sector
+            </h2>
+          </div>
+
+          {/* Minimalist Sliding Underline Filter */}
+          <div
+            role="tablist"
+            aria-label="Filter impact by sector"
+            className="flex flex-wrap gap-x-6 gap-y-2"
+          >
+            {SECTOR_FILTERS.map((tab) => {
+              const isActive = sector === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setSector(tab.id)}
+                  className={`relative pb-2 text-xs font-bold uppercase tracking-[0.12em] transition-colors ${
+                    isActive
+                      ? 'text-[#142218]'
+                      : 'text-[#6e7a70] hover:text-[#142218]'
+                  }`}
+                >
+                  {tab.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="impact-sector-underline"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute inset-x-0 bottom-0 h-[2px] bg-[#4e7a25]"
+                    />
+                  )}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Asymmetric Mosaic Gallery — Zero White Card Wrappers */}
-        <div className="border-t border-[#e5dfd0] pt-12">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={sector}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            className="divide-y divide-[#e5dfd0] border-b border-[#e5dfd0]"
+          >
+            {filteredOutcomes.map((item, idx) => (
+              <div
+                key={item.id}
+                onClick={() => onNavigate?.(item.href)}
+                role={onNavigate ? 'button' : undefined}
+                tabIndex={onNavigate ? 0 : undefined}
+                onKeyDown={(e) => {
+                  if (onNavigate && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault();
+                    onNavigate(item.href);
+                  }
+                }}
+                className={`group grid grid-cols-1 items-baseline gap-3 py-6 transition-colors md:grid-cols-12 md:gap-6 ${
+                  onNavigate ? 'cursor-pointer hover:bg-[#fcfbf8]' : ''
+                }`}
+              >
+                <div className="flex items-baseline gap-3 md:col-span-4">
+                  <span className="font-mono text-[11px] font-bold text-[#8c968e]">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <h3 className="text-base font-extrabold tracking-tight text-[#142218] transition-colors group-hover:text-[#4e7a25] sm:text-lg">
+                      {item.title}
+                    </h3>
+                    <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#6d7a70]">
+                      {item.displayCategory} &bull; {item.location}
+                    </p>
+                  </div>
+                </div>
+
+                <p className="text-sm leading-relaxed text-[#4f5d53] md:col-span-5">
+                  {item.summary}
+                </p>
+
+                <div className="flex items-center justify-between gap-3 md:col-span-3 md:justify-end">
+                  <span className="font-mono text-xs font-bold text-[#4e7a25]">
+                    {item.metric}
+                  </span>
+                  {onNavigate && (
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#8c968e] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#142218]" />
+                  )}
+                </div>
+              </div>
+            ))}
+          </motion.div>
+        </AnimatePresence>
+
+        {/* 3. Field Visuals — Clean Editorial Mosaic */}
+        <div className="pt-14">
           <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5f7d3a]">
-                Field Visuals
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#5f7d3a]">
+                FIELD VISUALS
               </p>
-              <h2 className="mt-1 text-2xl font-extrabold text-[#142218] sm:text-3xl">
+              <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#142218] sm:text-3xl">
                 Impact in Action
               </h2>
             </div>
@@ -167,62 +229,69 @@ export function ImpactPage({
               <button
                 type="button"
                 onClick={() => onNavigate('/gallery')}
-                className="self-start text-xs font-bold text-[#4e7a25] hover:text-[#142218] sm:self-end"
+                className="group inline-flex items-center gap-1.5 self-start text-xs font-bold text-[#4e7a25] transition-colors hover:text-[#142218] sm:self-end"
               >
-                Open Full Archive &rarr;
+                Open Full Archive
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
               </button>
             )}
           </div>
 
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
             {/* Tall left featured visual */}
-            <div className="md:col-span-5">
-              <div className="overflow-hidden rounded-[26px] bg-[#ebe7da]">
+            <div className="group md:col-span-5">
+              <div className="relative overflow-hidden rounded-2xl border border-[#e5dfd0] bg-[#ebe7da]">
                 <img
                   src={ACTION_GALLERY[0].src}
                   alt={ACTION_GALLERY[0].caption}
-                  className="aspect-[4/5] w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+                  className="aspect-[4/5] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0d2316]/80 via-[#0d2316]/30 to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 text-white">
+                  <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#b2dc52]">
+                    {ACTION_GALLERY[0].district}
+                  </p>
+                  <p className="mt-0.5 text-base font-extrabold">
+                    {ACTION_GALLERY[0].caption}
+                  </p>
+                </div>
               </div>
-              <p className="mt-3 text-[11px] font-bold uppercase tracking-wider text-[#5f7d3a]">
-                {ACTION_GALLERY[0].district}
-              </p>
-              <p className="mt-0.5 text-base font-extrabold text-[#142218]">
-                {ACTION_GALLERY[0].caption}
-              </p>
             </div>
 
             {/* Right asymmetric 3-photo composition */}
-            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:col-span-7">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:col-span-7">
               {ACTION_GALLERY.slice(1).map((item, idx) => (
                 <div
                   key={item.caption}
-                  className={idx === 2 ? 'sm:col-span-2' : ''}
+                  className={`group ${idx === 2 ? 'sm:col-span-2' : ''}`}
                 >
-                  <div className="overflow-hidden rounded-2xl bg-[#ebe7da]">
+                  <div className="relative overflow-hidden rounded-2xl border border-[#e5dfd0] bg-[#ebe7da]">
                     <img
                       src={item.src}
                       alt={item.caption}
-                      className={`w-full object-cover transition-transform duration-500 hover:scale-[1.03] ${
+                      className={`w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
                         idx === 2 ? 'aspect-[21/9]' : 'aspect-[4/3]'
                       }`}
                     />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0d2316]/80 via-[#0d2316]/25 to-transparent" />
+                    <div className="absolute bottom-3.5 left-4 right-4 text-white">
+                      <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#b2dc52]">
+                        {item.district}
+                      </p>
+                      <p className="mt-0.5 text-sm font-extrabold">
+                        {item.caption}
+                      </p>
+                    </div>
                   </div>
-                  <p className="mt-2.5 text-[11px] font-bold uppercase tracking-wider text-[#5f7d3a]">
-                    {item.district}
-                  </p>
-                  <p className="mt-0.5 text-sm font-extrabold text-[#142218]">
-                    {item.caption}
-                  </p>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Open Inline Navigation Trail at Bottom — Zero Boxed Link Cards */}
+          {/* Continue Exploring Trail */}
           {onNavigate && (
             <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-[#e5dfd0] pt-8">
-              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#5b6c5f]">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#5b6c5f]">
                 Continue Exploring
               </span>
               <div className="flex flex-wrap gap-x-8 gap-y-3">

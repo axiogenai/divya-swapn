@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
 import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
-import { DivyaswapnLogoMark } from './BrandMark';
 import { ALL_PROGRAMS, type ProgramItem } from '@/data/foundationData';
 import type { RoutePath } from '@/lib/router';
 
@@ -49,7 +48,11 @@ export function Navbar({
           onClick={() => onNavigate('/')}
           className="inline-flex min-w-0 items-center gap-2 text-left text-white transition-opacity hover:opacity-90 sm:gap-2.5"
         >
-          <DivyaswapnLogoMark className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
+          <img
+            src="/images/logo-emblem.png"
+            alt="Divyaswapn Foundation"
+            className="-mt-1.5 h-12 w-auto shrink-0 object-contain drop-shadow-[0_1px_6px_rgba(255,255,255,0.22)] sm:h-14"
+          />
           <div className="flex min-w-0 flex-col leading-[1.08]">
             <span className="truncate text-[16px] font-bold tracking-tight text-white sm:text-[18px]">
               Divyaswapn

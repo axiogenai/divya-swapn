@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { SubpageHero } from '@/components/SubpageHero';
-import { BotanicalLeafCorner } from '@/components/BrandMark';
 import {
   ALL_PROGRAMS,
   SERVICES_CATALOG,
@@ -201,9 +200,6 @@ export function ProgramsPage({ onSelectProgram, onNavigate }: ProgramsPageProps)
             <path d="M0 0H1440V26C1060 66 400 10 0 46V0Z" fill="#faf9f5" />
           </svg>
         </div>
-
-        <BotanicalLeafCorner className="absolute bottom-0 left-0 h-32 w-32 opacity-75" />
-        <BotanicalLeafCorner flip className="absolute bottom-0 right-0 h-32 w-32 opacity-75" />
 
         <div className="relative z-10 mx-auto max-w-2xl px-6 pt-4">
           <h2 className="text-2xl font-extrabold text-white sm:text-3xl">

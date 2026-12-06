@@ -1,7 +1,6 @@
 import { ArrowRight, HandHeart, Sprout, Users } from 'lucide-react';
 import { NumberTicker } from '@/components/motion/number-ticker';
 import { IMPACT_METRICS } from '@/data/foundationData';
-import { BotanicalLeafCorner } from './BrandMark';
 
 interface ImpactSectionProps {
   onOpenImpactReport: () => void;
@@ -96,13 +95,6 @@ export function ImpactSection({ onOpenImpactReport }: ImpactSectionProps) {
           <path d="M0 0H1440V32C1040 74 420 12 0 54V0Z" fill="#faf9f5" />
         </svg>
       </div>
-
-      {/* Subtle Corner Botanical Leaves */}
-      <BotanicalLeafCorner className="absolute bottom-8 left-0 z-20 h-40 w-40 opacity-85" />
-      <BotanicalLeafCorner
-        flip
-        className="absolute right-0 top-10 z-20 h-40 w-40 opacity-85"
-      />
 
       {/* Foreground Content */}
       <div className="relative z-20 mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16 lg:flex lg:min-h-[430px] lg:items-center lg:px-10 lg:py-20">

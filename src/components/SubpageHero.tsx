@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { BotanicalLeafCorner } from './BrandMark';
 import { TextAnimation } from '@/components/ui/text-animation';
 
 interface SubpageHeroProps {
@@ -83,12 +82,6 @@ export function SubpageHero({
           />
         </svg>
       </div>
-
-      <BotanicalLeafCorner className="absolute bottom-0 -left-3 z-20 h-28 w-28 opacity-85 sm:h-36 sm:w-36" />
-      <BotanicalLeafCorner
-        flip
-        className="absolute bottom-0 -right-3 z-20 h-28 w-28 opacity-85 sm:h-36 sm:w-36"
-      />
     </section>
   );
 }

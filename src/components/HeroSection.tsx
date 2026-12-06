@@ -1,7 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { motion, type Variants } from 'motion/react';
 import { Navbar } from './Navbar';
-import { BotanicalLeafCorner } from './BrandMark';
 import { TextAnimation } from '@/components/ui/text-animation';
 import type { ProgramItem } from '@/data/foundationData';
 import type { RoutePath } from '@/lib/router';
@@ -176,13 +175,6 @@ export function HeroSection({
           />
         </svg>
       </div>
-
-      {/* Subtle corner botanical leaves overlapping wave corners */}
-      <BotanicalLeafCorner className="absolute bottom-0 -left-3 z-20 h-32 w-32 opacity-90 sm:h-44 sm:w-44" />
-      <BotanicalLeafCorner
-        flip
-        className="absolute bottom-0 -right-3 z-20 h-32 w-32 opacity-90 sm:h-44 sm:w-44"
-      />
     </section>
   );
 }

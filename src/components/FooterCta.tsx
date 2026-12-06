@@ -1,6 +1,6 @@
 import { useEffect, useState, type MouseEvent } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { BotanicalLeafCorner, OrganicWave } from './BrandMark';
+import { OrganicWave } from './BrandMark';
 import RidgelineDitherFooter from '@/components/ui/ridgeline-dither-footer';
 import { FlipText } from '@/components/ui/flip-text';
 import { DisplayTextReveal } from '@/components/ui/display-text-reveal';
@@ -17,14 +17,11 @@ interface FooterCtaProps {
 
 function DivyaswapnFooterLogo() {
   return (
-    <svg viewBox="0 0 48 48" fill="none" className="h-7 w-7 shrink-0" aria-hidden="true">
-      <circle cx="24" cy="9" r="3.4" fill="#df8218" />
-      <path d="M24 12.5C21.6 15.8 21.4 19.8 24 23.2C26.6 19.8 26.4 15.8 24 12.5Z" fill="#58832b" />
-      <path d="M23.5 23.5C18.5 22.8 14.8 19.8 13.2 15.5C17.8 15.3 21.6 18.1 23.5 23.5Z" fill="#154026" />
-      <path d="M24.5 23.5C29.5 22.8 33.2 19.8 34.8 15.5C30.2 15.3 26.4 18.1 24.5 23.5Z" fill="#154026" />
-      <path d="M8.5 23C8.5 31 14 38 22.8 40.5V35.5C17.2 33.2 13.8 28.4 13.5 23H8.5Z" fill="#154026" />
-      <path d="M39.5 23C39.5 31 34 38 25.2 40.5V35.5C30.8 33.2 34.2 28.4 34.5 23H39.5Z" fill="#154026" />
-    </svg>
+    <img
+      src="/images/logo-emblem.png"
+      alt="Divyaswapn Foundation"
+      className="-mt-1.5 h-12 w-auto shrink-0 object-contain"
+    />
   );
 }
 
@@ -103,9 +100,6 @@ export function FooterCta({
         </svg>
 
         <OrganicWave fill="#faf9f5" flip withAccent className="relative z-10 -mt-px" />
-
-        <BotanicalLeafCorner className="absolute bottom-0 left-0 z-0 h-32 w-32 opacity-70" />
-        <BotanicalLeafCorner flip className="absolute bottom-0 right-0 z-0 h-36 w-36 opacity-80" />
 
         <div className="relative z-10 mx-auto max-w-6xl px-5 pb-12 pt-8 sm:px-8 sm:pt-10 lg:px-10">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">

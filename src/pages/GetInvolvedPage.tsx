@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { SubpageHero } from '@/components/SubpageHero';
-import { BotanicalLeafCorner } from '@/components/BrandMark';
 import {
   loadDonations,
   loadVolunteers,
@@ -522,8 +521,6 @@ export function GetInvolvedPage({ initialTab }: GetInvolvedPageProps) {
 
       {/* Bottom Dark CTA */}
       <section className="relative overflow-clip bg-[#0d2316] py-14 text-center text-white">
-        <BotanicalLeafCorner className="absolute bottom-0 left-0 h-28 w-28 opacity-75" />
-        <BotanicalLeafCorner flip className="absolute bottom-0 right-0 h-28 w-28 opacity-75" />
         <div className="relative z-10 mx-auto max-w-2xl px-6">
           <h2 className="text-2xl font-extrabold text-white">
             Together, we can create a greater impact.
