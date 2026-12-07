@@ -46,7 +46,7 @@ export function ContactPage() {
         />
       </svg>
 
-      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="grid items-start gap-10 lg:grid-cols-12">
           {/* Left Contact Details + Stylized Kolhapur Map */}
           <div className="lg:col-span-5">
@@ -107,7 +107,7 @@ export function ContactPage() {
                   strokeWidth="3"
                   strokeDasharray="6 6"
                 />
-                <circle cx="165" cy="78" r="14" fill="#b2dc52" fillOpacity="0.45" />
+                <circle cx="165" cy="78" r="14" fill="#c7e29c" fillOpacity="0.55" />
                 <circle cx="165" cy="78" r="6" fill="#0d2316" />
                 <text x="180" y="75" fill="#142218" fontSize="11" fontWeight="700">
                   Kolhapur HQ
@@ -133,7 +133,7 @@ export function ContactPage() {
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
-                  className="mt-5 rounded-full bg-[#0d2316] px-5 py-2 text-xs font-bold text-white"
+                  className="mt-5 rounded-full bg-[#0d2316] px-5 py-2 text-xs font-bold text-white transition-colors hover:bg-[#193b27]"
                 >
                   Send Another Message
                 </button>
@@ -184,10 +184,10 @@ export function ContactPage() {
 
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0d2316] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#1a3e28]"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0d2316] px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#193b27] active:scale-[0.98]"
                 >
                   Send Message
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </button>
               </form>
             )}

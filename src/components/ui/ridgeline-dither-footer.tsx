@@ -269,17 +269,26 @@ export function rdfEase(t: number) {
  * Farther ridges sit higher with more, smaller peaks; nearer ones are lower,
  * broader and taller.
  */
-export function rdfRidgeline(cols: number, rows: number, i: number, layers: number, seed: number, margin: number) {
+export function rdfRidgeline(
+  cols: number,
+  rows: number,
+  i: number,
+  layers: number,
+  seed: number,
+  margin: number,
+  flankScale = 1,
+  baseDrop = 0,
+) {
   const k = layers > 1 ? i / (layers - 1) : 1
   const n = cols + margin * 2
   const out = new Float32Array(n)
-  const base = rows * (0.38 + 0.66 * Math.pow(k, 1.4))
-  const amp = rows * (0.2 + 0.24 * k)
+  const base = rows * (0.38 + 0.66 * Math.pow(k, 1.4)) + baseDrop
+  const amp = rows * (0.2 + 0.24 * k) * (flankScale < 1 ? 0.72 : 1)
   const freq = 6 - 3.8 * k
   // Near ridges climb toward both edges, one side more than the other, so the
   // range opens into a valley. Nothing climbs into the faded band at the top.
-  const flankL = rows * 0.5 * k * k * k * (0.55 + 0.6 * rdfHash(i, 11, seed))
-  const flankR = rows * 0.5 * k * k * k * (0.55 + 0.6 * rdfHash(i, 13, seed))
+  const flankL = rows * 0.5 * k * k * k * (0.55 + 0.6 * rdfHash(i, 11, seed)) * flankScale
+  const flankR = rows * 0.5 * k * k * k * (0.55 + 0.6 * rdfHash(i, 13, seed)) * flankScale
   const ceil = rows * 0.17
   const tilt = (rdfHash(i, 7, seed) - 0.5) * rows * 0.34 * (0.4 + k)
   const s = (seed | 0) * 13 + i * 101
@@ -414,6 +423,9 @@ const RDF_CSS = `
   .rdf-bar { flex-direction: column; align-items: flex-start; gap: 12px; }
   .rdf-scene { margin-top: -36px; }
 }
+@media (max-width: 768px) {
+  .rdf-scene { margin-top: 6px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .rdf-r, .rdf-frame::before, .rdf-frame::after, .rdf-link, .rdf-link::before, .rdf-social a, .rdf-mark rect { transition: none; }
   .rdf-r { filter: none; }
@@ -515,6 +527,7 @@ export default function RidgelineDitherFooter({
     let p = 2
     let cols = 1
     let rows = 1
+    let activeLayers = layers
     let margin = 2
     let img = null as ImageData | null
     let buf = new Uint32Array(0)
@@ -553,6 +566,8 @@ export default function RidgelineDitherFooter({
 
     const layout = () => {
       const rect = scene.getBoundingClientRect()
+      const isCompact = rect.width <= 768
+      activeLayers = layers
       p = Math.max(1, Math.round(pixel))
       cols = Math.max(8, Math.ceil(rect.width / p))
       rows = Math.max(8, Math.ceil(rect.height / p))
@@ -563,22 +578,28 @@ export default function RidgelineDitherFooter({
       img = ctx.createImageData(cols, rows)
       buf = new Uint32Array(img.data.buffer)
       margin = Math.ceil(cols * 0.045) + 3
-      ceil = Math.max(rows * 0.17, 92 / p)
+      ceil = Math.max(rows * (isCompact ? 0.32 : 0.17), 92 / p)
       fadeTo = Math.max(rows * 0.3, 128 / p)
       tops = []
       pools = []
-      for (let i = 0; i < layers; i++) {
-        const t = rdfRidgeline(cols, rows, i, layers, seed, margin)
-        // Keep every crest clear of the copyright line, which overlaps the top of the range.
-        for (let x = 0; x < t.length; x++) if (t[x] < ceil) t[x] = ceil - (ceil - t[x]) * 0.2
+      const flankScale = isCompact ? 0.04 : 1
+      for (let i = 0; i < activeLayers; i++) {
+        const isFront = i === activeLayers - 1
+        const baseDrop = isCompact ? rows * (isFront ? 0.02 : 0.08) : 0
+        const t = rdfRidgeline(cols, rows, i, layers, seed, margin, flankScale, baseDrop)
+        // Keep every crest clear of the copyright line, and keep mobile front ridge as low dark foothills
+        const layerCeil = isCompact && isFront ? Math.max(ceil, rows * 0.64) : ceil
+        for (let x = 0; x < t.length; x++) {
+          if (t[x] < layerCeil) t[x] = layerCeil - (layerCeil - t[x]) * 0.2
+        }
         const pool = new Float32Array(t.length)
         for (let x = 0; x < t.length; x++) pool[x] = 0.45 + 1.1 * rdfFbm(((x - margin) / cols) * 4, i * 5.3, seed + 9, 2)
         tops.push(t)
         pools.push(pool)
       }
-      colTop = new Float32Array(layers * cols)
-      colSlope = new Float32Array(layers * cols)
-      colPool = new Float32Array(layers * cols)
+      colTop = new Float32Array(activeLayers * cols)
+      colSlope = new Float32Array(activeLayers * cols)
+      colPool = new Float32Array(activeLayers * cols)
       fw = (cols >> 1) + 2
       fh = (rows >> 1) + 2
       fog = new Float32Array(fw * fh)
@@ -618,12 +639,12 @@ export default function RidgelineDitherFooter({
       }
 
       // Each ridge's reveal, back to front, and where its crest sits this frame.
-      const rev = new Float32Array(layers)
-      const k = new Float32Array(layers)
-      const toneBase = new Float32Array(layers)
-      const fogDepth = new Float32Array(layers)
-      for (let i = 0; i < layers; i++) {
-        k[i] = i / (layers - 1)
+      const rev = new Float32Array(activeLayers)
+      const k = new Float32Array(activeLayers)
+      const toneBase = new Float32Array(activeLayers)
+      const fogDepth = new Float32Array(activeLayers)
+      for (let i = 0; i < activeLayers; i++) {
+        k[i] = layers > 1 ? i / (layers - 1) : 1
         rev[i] = age < 0 ? 0 : rdfEase((age - 380 - i * 170) / 1300)
         toneBase[i] = 0.16 + 0.76 * Math.pow(k[i], 1.6)
         fogDepth[i] = rows * (0.08 + 0.42 * k[i])
@@ -650,7 +671,7 @@ export default function RidgelineDitherFooter({
         const dyc = (y - ey) * 1.5
         for (let x = 0; x < cols; x++) {
           let L = -1
-          for (let i = layers - 1; i >= 0; i--) {
+          for (let i = activeLayers - 1; i >= 0; i--) {
             if (y >= colTop[i * cols + x]) {
               L = i
               break
@@ -700,7 +721,7 @@ export default function RidgelineDitherFooter({
       let show = false
       if (alt && label && o.altimeter && inside && age > 1600) {
         const x = Math.max(0, Math.min(cols - 1, Math.round(ex)))
-        for (let i = layers - 1; i >= 0; i--) {
+        for (let i = activeLayers - 1; i >= 0; i--) {
           const crest = colTop[i * cols + x]
           if (ey >= crest - 6) {
             show = true

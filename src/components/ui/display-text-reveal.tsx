@@ -145,9 +145,9 @@ export function DisplayTextReveal({
   const fadeMaskStyle: CSSProperties | undefined = fadeBottom
     ? {
         maskImage:
-          'linear-gradient(to bottom, rgba(0, 0, 0, 1) 12%, rgba(0, 0, 0, 0.58) 54%, rgba(0, 0, 0, 0.14) 82%, rgba(0, 0, 0, 0) 97%)',
+          'linear-gradient(to bottom, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0.72) 72%, rgba(0, 0, 0, 0.22) 92%, rgba(0, 0, 0, 0) 100%)',
         WebkitMaskImage:
-          'linear-gradient(to bottom, rgba(0, 0, 0, 1) 12%, rgba(0, 0, 0, 0.58) 54%, rgba(0, 0, 0, 0.14) 82%, rgba(0, 0, 0, 0) 97%)',
+          'linear-gradient(to bottom, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0.72) 72%, rgba(0, 0, 0, 0.22) 92%, rgba(0, 0, 0, 0) 100%)',
         maskRepeat: 'no-repeat',
         WebkitMaskRepeat: 'no-repeat',
         maskSize: '100% 100%',

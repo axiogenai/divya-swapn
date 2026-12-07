@@ -98,9 +98,9 @@ export function EventsPage({ onNavigate }: EventsPageProps) {
         </div>
       </SubpageGradientHero>
 
-      <section className="mx-auto max-w-6xl px-5 py-10 sm:px-8 lg:px-10">
+      <section className="mx-auto w-full max-w-[1440px] px-4 py-10 sm:px-6 lg:px-8">
         {/* Status Tabs + Month Selector */}
-        <div className="mb-8 flex flex-col justify-between gap-3 border-b border-[#e6e0cf] pb-3 lg:flex-row lg:items-center lg:gap-4">
+        <div className="mb-8 flex flex-col justify-between gap-3 border-b border-[#e5e2d5] pb-3 lg:flex-row lg:items-center lg:gap-4">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-5">
             {EVENT_FILTERS.map((status) => {
               const active = filter === status;
@@ -109,10 +109,10 @@ export function EventsPage({ onNavigate }: EventsPageProps) {
                   key={status}
                   type="button"
                   onClick={() => setFilter(status)}
-                  className={`border-b-2 pb-1 text-xs font-bold transition-colors sm:text-sm ${
+                  className={`border-b-2 pb-1 text-xs font-bold transition-all duration-200 active:scale-[0.97] sm:text-sm ${
                     active
                       ? 'border-[#0d2316] text-[#142218]'
-                      : 'border-transparent text-[#5b6c5f] hover:text-[#142218]'
+                      : 'border-transparent text-[#5b6c5f] hover:text-[#4e7a25]'
                   }`}
                 >
                   {status}
@@ -160,7 +160,7 @@ export function EventsPage({ onNavigate }: EventsPageProps) {
                 setFilter('All');
                 setMonthFilter('ALL');
               }}
-              className="mt-5 rounded-full bg-[#0d2316] px-5 py-2 text-xs font-bold text-white"
+              className="mt-5 rounded-full bg-[#0d2316] px-5 py-2 text-xs font-bold text-white transition-colors hover:bg-[#193b27]"
             >
               Show All Events
             </button>
@@ -288,7 +288,7 @@ export function EventsPage({ onNavigate }: EventsPageProps) {
                             <button
                               type="button"
                               onClick={() => handleOpenRsvp(evt)}
-                              className="rounded-full bg-[#0d2316] px-5 py-2 text-xs font-bold text-white transition-colors hover:bg-[#193b27]"
+                              className="rounded-full bg-[#0d2316] px-5 py-2 text-xs font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#193b27] active:scale-[0.98]"
                             >
                               {userPassesForEvent.length > 0
                                 ? `Registered · ${userPassesForEvent[0].passCode}`
@@ -318,7 +318,7 @@ export function EventsPage({ onNavigate }: EventsPageProps) {
                             type="button"
                             onClick={() =>
                               onNavigate(
-                                '/map',
+                                '/our-reach',
                                 `district=${encodeURIComponent(evt.district.split(' ')[0])}`,
                               )
                             }
@@ -390,7 +390,7 @@ export function EventsPage({ onNavigate }: EventsPageProps) {
                   <button
                     type="button"
                     onClick={() => setActiveEvent(null)}
-                    className="mt-4 w-full rounded-full bg-[#0d2316] py-2.5 text-xs font-bold text-white"
+                    className="mt-4 w-full rounded-full bg-[#0d2316] py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#193b27]"
                   >
                     Done
                   </button>
@@ -440,7 +440,7 @@ export function EventsPage({ onNavigate }: EventsPageProps) {
                   </div>
                   <button
                     type="submit"
-                    className="w-full rounded-full bg-[#0d2316] py-3 text-sm font-bold text-white transition-colors hover:bg-[#193b27]"
+                    className="w-full rounded-full bg-[#0d2316] py-3 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#193b27] active:scale-[0.98]"
                   >
                     Confirm Event Pass
                   </button>

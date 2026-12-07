@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { COMMUNITY_STORIES } from '@/data/foundationData';
 
@@ -35,7 +36,7 @@ export function StoriesSection({ onViewAllStories }: StoriesSectionProps) {
       className="bg-[#faf9f5] pb-12 pt-8 sm:pb-16 sm:pt-12"
     >
       {/* Top Open Header */}
-      <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-5 pb-6 sm:flex-row sm:items-end sm:px-8 lg:px-10">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-4 px-4 pb-6 sm:flex-row sm:items-end sm:px-6 lg:px-8">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5f7d3a]">
             Community Stories
@@ -48,9 +49,10 @@ export function StoriesSection({ onViewAllStories }: StoriesSectionProps) {
         <button
           type="button"
           onClick={onViewAllStories}
-          className="inline-flex items-center gap-1.5 self-start text-sm font-bold text-[#142218] transition-colors hover:text-[#4e7a25] sm:self-end"
+          className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[#dcd6c4] bg-white px-5 py-2.5 text-xs font-bold text-[#142218] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0d2316] hover:text-[#4e7a25] active:scale-[0.98] sm:self-end sm:text-sm"
         >
-          Read All Stories &rarr;
+          Read All Stories
+          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
         </button>
       </div>
 
@@ -123,14 +125,14 @@ export function StoriesSection({ onViewAllStories }: StoriesSectionProps) {
         </div>
 
         {/* Foreground Right-Aligned Warm Editorial Quote Spread */}
-        <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
+        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="grid items-center lg:grid-cols-12">
             <div className="hidden lg:col-span-5 lg:block" aria-hidden="true" />
 
             <div className="flex flex-col justify-center lg:col-span-7">
           <span
             aria-hidden="true"
-            className="font-editorial text-6xl font-semibold leading-none text-[#8ab446] select-none sm:text-7xl"
+            className="font-editorial text-6xl font-semibold leading-none text-[#6e9e4a] select-none sm:text-7xl"
           >
             &ldquo;
           </span>
@@ -152,7 +154,7 @@ export function StoriesSection({ onViewAllStories }: StoriesSectionProps) {
                 <p className="text-base font-extrabold text-[#142218]">
                   {currentStory.name}
                 </p>
-                <p className="mt-0.5 text-xs font-medium text-[#5f7d3a] sm:text-sm">
+                <p className="mt-0.5 text-xs font-medium text-[#5a695d] sm:text-sm">
                   {currentStory.role} &mdash; {currentStory.location}
                 </p>
               </div>
@@ -168,7 +170,7 @@ export function StoriesSection({ onViewAllStories }: StoriesSectionProps) {
                 animate={{ scaleX: 1 }}
                 transition={{ duration: STORY_INTERVAL_MS / 1000, ease: 'linear' }}
                 style={{ transformOrigin: '0% 50%' }}
-                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[#4e7a25]"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[#5f7d3a]"
               />
             )}
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -179,21 +181,21 @@ export function StoriesSection({ onViewAllStories }: StoriesSectionProps) {
                   key={story.id}
                   type="button"
                   onClick={() => setActiveIndex(idx)}
-                  className="group inline-flex items-center gap-2.5 text-left transition-opacity"
+                  className="group inline-flex items-center gap-2.5 text-left transition-all active:scale-[0.97]"
                 >
                   <img
                     src={story.image}
                     alt={story.name}
-                    className={`h-8 w-8 rounded-full object-cover transition-all ${
+                    className={`h-8 w-8 rounded-full object-cover transition-all duration-200 group-hover:scale-105 ${
                       active
                         ? 'ring-2 ring-[#4e7a25] ring-offset-2 ring-offset-[#faf9f5]'
-                        : 'opacity-60 grayscale group-hover:opacity-100 group-hover:grayscale-0'
+                        : 'opacity-65 grayscale group-hover:opacity-100 group-hover:grayscale-0'
                     }`}
                   />
                   <span
                     className={`text-xs font-bold transition-colors ${
                       active
-                        ? 'text-[#142218] underline decoration-[#4e7a25] decoration-2 underline-offset-4'
+                        ? 'text-[#142218] underline decoration-[#5f7d3a] decoration-2 underline-offset-4'
                         : 'text-[#6c7b70] group-hover:text-[#142218]'
                     }`}
                   >

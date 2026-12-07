@@ -111,22 +111,20 @@
   }
 }
 
-/* Subtle architectural scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+/* Hide scrollbars cleanly across the website while keeping scrolling active */
+html,
+body,
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-::-webkit-scrollbar-track {
-  background: #f4f0e6;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #c7c0ae;
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #9e9682;
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 /* Clean architectural MapLibre GL overrides matching #faf9f5 page directly */

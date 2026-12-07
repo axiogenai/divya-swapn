@@ -48,14 +48,14 @@ export function AwardsPage({ onNavigate }: AwardsPageProps) {
           <button
             type="button"
             onClick={() => onNavigate('/partners')}
-            className="rounded-full bg-[#b2dc52] px-5 py-2.5 text-sm font-bold text-[#102417] transition-colors hover:bg-[#a3ce42]"
+            className="rounded-full bg-[#b2dc52] px-5 py-2.5 text-sm font-bold text-[#102417] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#a3ce42] active:scale-[0.98]"
           >
             CSR &amp; Institutional Partners
           </button>
         )}
       </SubpageGradientHero>
 
-      <section className="mx-auto max-w-6xl px-5 py-10 sm:px-8 lg:px-10">
+      <section className="mx-auto w-full max-w-[1440px] px-4 py-10 sm:px-6 lg:px-8">
         {/* Verification Metrics Row */}
         <div className="mb-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
           <div className="rounded-2xl border border-[#e6e0cf] bg-[#f5f2e8] p-5 text-center">
@@ -102,10 +102,10 @@ export function AwardsPage({ onNavigate }: AwardsPageProps) {
                   key={cat}
                   type="button"
                   onClick={() => setFilter(cat)}
-                  className={`border-b-2 pb-1 text-xs font-bold transition-colors sm:text-sm ${
+                  className={`border-b-2 pb-1 text-xs font-bold transition-all duration-200 active:scale-[0.97] sm:text-sm ${
                     active
                       ? 'border-[#0d2316] text-[#142218]'
-                      : 'border-transparent text-[#5b6c5f] hover:text-[#142218]'
+                      : 'border-transparent text-[#5b6c5f] hover:text-[#4e7a25]'
                   }`}
                 >
                   {cat}
@@ -221,7 +221,7 @@ export function AwardsPage({ onNavigate }: AwardsPageProps) {
                     <button
                       type="button"
                       onClick={() => setActiveAward(award)}
-                      className="rounded-full bg-[#0d2316] px-4 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#193b27]"
+                      className="rounded-full bg-[#0d2316] px-4 py-1.5 text-xs font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#193b27] active:scale-[0.98]"
                     >
                       Inspect Citation &rarr;
                     </button>
@@ -323,7 +323,7 @@ export function AwardsPage({ onNavigate }: AwardsPageProps) {
                 <button
                   type="button"
                   onClick={() => setActiveAward(null)}
-                  className="rounded-full bg-[#0d2316] px-5 py-2 text-xs font-bold text-white"
+                  className="rounded-full bg-[#0d2316] px-5 py-2 text-xs font-bold text-white transition-colors hover:bg-[#193b27]"
                 >
                   Close
                 </button>

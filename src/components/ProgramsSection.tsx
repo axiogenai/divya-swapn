@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { motion } from 'motion/react';
 import { PROGRAMS, type ProgramItem } from '@/data/foundationData';
 
 interface ProgramsSectionProps {
@@ -13,9 +15,13 @@ export function ProgramsSection({
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <section
+    <motion.section
       id="programs"
-      className="mx-auto max-w-6xl px-5 pb-16 pt-6 sm:px-8 sm:pb-24 sm:pt-10 lg:px-10"
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      className="mx-auto w-full max-w-[1440px] px-4 pb-16 pt-6 sm:px-6 sm:pb-24 sm:pt-10 lg:px-8"
     >
       {/* Editorial Section Intro */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -26,7 +32,7 @@ export function ProgramsSection({
           <h2 className="mt-1.5 text-3xl font-extrabold tracking-tight text-[#142218] sm:text-[2.45rem]">
             Four Core Pillars of Action
           </h2>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#4f5d53] sm:text-[15px]">
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#4f5d53] sm:text-[15px]">
             Rooted in Health &amp; Sanitation, Education, Environment, and Urban
             &amp; Rural Development across Maharashtra.
           </p>
@@ -35,14 +41,15 @@ export function ProgramsSection({
         <button
           type="button"
           onClick={onViewAllPrograms}
-          className="inline-flex items-center gap-1.5 self-start text-sm font-bold text-[#142218] transition-colors hover:text-[#4e7a25] sm:self-end"
+          className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[#dcd6c4] bg-white px-5 py-2.5 text-xs font-bold text-[#142218] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#4e7a25] hover:text-[#4e7a25] active:scale-[0.98] sm:self-end sm:text-sm"
         >
-          View All Programs &amp; Services &rarr;
+          View All Programs &amp; Services
+          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
         </button>
       </div>
 
       {/* Expanding Photographic Showcase Panels (Desktop) + Rich Full-Bleed Banners (Mobile) */}
-      <div className="mt-9 flex flex-col gap-4 lg:h-[470px] lg:flex-row lg:gap-3.5">
+      <div className="mt-8 flex flex-col gap-4 lg:h-[500px] lg:flex-row lg:gap-4">
         {PROGRAMS.map((program, idx) => {
           const isActive = idx === activeIndex;
           return (
@@ -59,7 +66,7 @@ export function ProgramsSection({
               }}
               role="button"
               tabIndex={0}
-              className={`group relative cursor-pointer overflow-hidden rounded-[24px] bg-[#0d2316] text-left transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`group relative cursor-pointer overflow-hidden rounded-[24px] bg-[#0d2316] text-left transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.99] ${
                 isActive
                   ? 'h-[300px] sm:h-[340px] lg:h-full lg:flex-[2.4]'
                   : 'h-[210px] sm:h-[240px] lg:h-full lg:flex-1'
@@ -87,7 +94,7 @@ export function ProgramsSection({
                 }}
               />
 
-              {/* Bottom Narrative Overlay — Maximum Contrast, Unobstructed Upper Photo */}
+              {/* Bottom Narrative Overlay — Maximum Contrast */}
               <div className="absolute inset-x-0 bottom-0 z-10 p-5 text-white sm:p-6">
                 <span className="mb-1.5 block text-[10px] font-bold uppercase tracking-[0.16em] text-[#b2dc52]">
                   {program.category}
@@ -112,8 +119,9 @@ export function ProgramsSection({
                       <span className="text-[11px] font-semibold text-[#d7ebb0]">
                         {program.beneficiaries} &middot; {program.locations}
                       </span>
-                      <span className="inline-flex items-center rounded-full bg-[#b2dc52] px-4 py-1.5 text-xs font-bold text-[#102417] transition-transform duration-200 group-hover:translate-x-0.5">
-                        Explore Pillar &rarr;
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#b2dc52] px-4 py-1.5 text-xs font-bold text-[#102417] transition-all duration-200 group-hover:bg-[#a3ce42] group-hover:translate-x-0.5">
+                        Explore Pillar
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                       </span>
                     </div>
                   </div>
@@ -127,6 +135,6 @@ export function ProgramsSection({
           );
         })}
       </div>
-    </section>
+    </motion.section>
   );
 }

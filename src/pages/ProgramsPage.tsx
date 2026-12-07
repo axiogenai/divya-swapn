@@ -38,7 +38,7 @@ export function ProgramsPage({ onSelectProgram, onNavigate }: ProgramsPageProps)
         imageAlt="Students participating in a rural learning workshop"
       />
 
-      <section className="mx-auto max-w-6xl px-5 py-12 sm:px-8 lg:px-10">
+      <section className="mx-auto w-full max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
         {/* Category Filter Tabs */}
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -50,7 +50,7 @@ export function ProgramsPage({ onSelectProgram, onNavigate }: ProgramsPageProps)
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-x-4 gap-y-2 border-b border-[#e6e0cf] pb-2 sm:gap-5">
+          <div className="flex flex-wrap gap-x-4 gap-y-2 border-b border-[#e5e2d5] pb-2 sm:gap-5">
             {CATEGORIES.map((cat) => {
               const active = selectedCategory === cat;
               return (
@@ -58,10 +58,10 @@ export function ProgramsPage({ onSelectProgram, onNavigate }: ProgramsPageProps)
                   key={cat}
                   type="button"
                   onClick={() => setSelectedCategory(cat)}
-                  className={`border-b-2 pb-1 text-xs font-bold transition-colors sm:text-sm ${
+                  className={`border-b-2 pb-1 text-xs font-bold transition-all duration-200 active:scale-[0.97] sm:text-sm ${
                     active
                       ? 'border-[#0d2316] text-[#142218]'
-                      : 'border-transparent text-[#5b6c5f] hover:text-[#142218]'
+                      : 'border-transparent text-[#5b6c5f] hover:text-[#4e7a25]'
                   }`}
                 >
                   {cat}
@@ -185,7 +185,7 @@ export function ProgramsPage({ onSelectProgram, onNavigate }: ProgramsPageProps)
         </div>
       </section>
 
-      {/* Bottom Dark CTA Banner */}
+      {/* Bottom Dark Forest CTA Banner */}
       <section className="relative overflow-clip bg-[#0d2316] py-16 text-center text-white">
         <div
           className="pointer-events-none absolute inset-x-0 top-0 -mt-px overflow-hidden leading-none"
@@ -205,13 +205,13 @@ export function ProgramsPage({ onSelectProgram, onNavigate }: ProgramsPageProps)
           <h2 className="text-2xl font-extrabold text-white sm:text-3xl">
             Together for a Better Tomorrow
           </h2>
-          <p className="mt-2 text-sm text-white/75">
+          <p className="mt-2 text-sm text-white/85">
             Every contribution funds textbooks, diagnostic camps, and green campuses.
           </p>
           <button
             type="button"
             onClick={() => onNavigate('/get-involved', 'tab=donate')}
-            className="mt-5 rounded-full bg-[#b2dc52] px-6 py-2.5 text-sm font-bold text-[#102417] hover:bg-[#a3ce42]"
+            className="mt-5 rounded-full bg-[#b2dc52] px-6 py-2.5 text-sm font-bold text-[#102417] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#a3ce42] active:scale-[0.98]"
           >
             Support Our Programs &rarr;
           </button>

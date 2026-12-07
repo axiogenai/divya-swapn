@@ -9,7 +9,7 @@ interface SubpageGradientHeroProps {
   children?: ReactNode;
 }
 
-/** Architectural botanical-gradient hero for image-free pages matching site wave geometry */
+/** Sunlit Azure-to-Meadow Botanical Hero bridging sky blue and natural green */
 export function SubpageGradientHero({
   eyebrow,
   title,
@@ -19,7 +19,7 @@ export function SubpageGradientHero({
 }: SubpageGradientHeroProps) {
   return (
     <section
-      className="relative overflow-clip text-white"
+      className="relative overflow-clip bg-[#0d2316] text-white"
       style={{
         background:
           'linear-gradient(125deg, #0b1f13 0%, #143620 54%, #244f2c 100%)',
@@ -36,32 +36,32 @@ export function SubpageGradientHero({
         <path
           d="M780 320C910 210 1070 120 1440 72V320H780Z"
           fill="#2d5f32"
-          fillOpacity="0.28"
+          fillOpacity="0.32"
         />
         <path
           d="M960 320C1080 235 1230 165 1440 130V320H960Z"
           fill="#4a7b35"
-          fillOpacity="0.22"
+          fillOpacity="0.24"
         />
         <path
           d="M0 245C310 185 560 265 920 205C1140 168 1295 110 1440 132"
           stroke="#b2dc52"
-          strokeOpacity="0.16"
+          strokeOpacity="0.22"
           strokeWidth="1.5"
         />
       </svg>
 
-      <div className="relative z-20 mx-auto max-w-6xl px-5 pb-24 pt-12 sm:px-8 sm:pb-28 sm:pt-14 lg:px-10">
+      <div className="relative z-20 mx-auto w-full max-w-[1440px] px-4 pb-24 pt-12 sm:px-6 sm:pb-28 sm:pt-14 lg:px-8">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <div className="mb-3 flex flex-wrap items-center gap-3 text-[11px] font-bold uppercase tracking-[0.16em] text-[#b2dc52]">
               <span>{eyebrow}</span>
               {badge && (
                 <>
-                  <span className="text-white/30" aria-hidden="true">
+                  <span className="text-white/35" aria-hidden="true">
                     /
                   </span>
-                  <span className="font-semibold tracking-[0.08em] text-white/75">
+                  <span className="font-semibold tracking-[0.08em] text-white/85">
                     {badge}
                   </span>
                 </>
@@ -72,7 +72,7 @@ export function SubpageGradientHero({
                 {title}
               </TextAnimation>
             </h1>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/82 sm:text-base">
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/88 sm:text-base">
               <TextAnimation key={`grad-sub-${subtitle}`} delay={0.16} divideBy="word">
                 {subtitle}
               </TextAnimation>
@@ -98,7 +98,7 @@ export function SubpageGradientHero({
           <path
             d="M0 54C320 4 980 20 1440 60V96H0V54Z"
             fill="#477a32"
-            fillOpacity="0.4"
+            fillOpacity="0.45"
           />
           <path
             d="M0 64C340 16 1020 22 1440 66V96H0V64Z"

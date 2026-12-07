@@ -10,7 +10,7 @@ export type StaticRoutePath =
   | '/gallery'
   | '/events'
   | '/awards'
-  | '/map'
+  | '/our-reach'
   | '/get-involved'
   | '/partners'
   | '/contact';
@@ -32,7 +32,7 @@ const STATIC_ROUTES: StaticRoutePath[] = [
   '/gallery',
   '/events',
   '/awards',
-  '/map',
+  '/our-reach',
   '/get-involved',
   '/partners',
   '/contact',
@@ -40,6 +40,9 @@ const STATIC_ROUTES: StaticRoutePath[] = [
 
 export function normalizeRoute(pathname: string): RoutePath {
   const clean = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+  if (clean === '/map') {
+    return '/our-reach';
+  }
   if (STATIC_ROUTES.includes(clean as StaticRoutePath)) {
     return clean as StaticRoutePath;
   }

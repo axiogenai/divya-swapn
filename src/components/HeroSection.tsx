@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { motion, type Variants } from 'motion/react';
 import { Navbar } from './Navbar';
+import { CloudShader } from '@/components/ui/cloud-shader';
 import { TextAnimation } from '@/components/ui/text-animation';
 import type { ProgramItem } from '@/data/foundationData';
 import type { RoutePath } from '@/lib/router';
@@ -35,146 +36,104 @@ export function HeroSection({
   return (
     <section
       id="home"
-      className="relative overflow-clip bg-[#0d2316] text-white"
+      className="relative flex min-h-[82svh] flex-col overflow-clip bg-[#3f7ec0] text-[#0b1d12] sm:min-h-[88svh] lg:min-h-[95svh]"
     >
-      {/* Background photo anchored right with bright sunlit clarity + smooth left blend */}
-      <div className="pointer-events-none absolute inset-0">
-        <img
-          src="/images/hero-girl.jpg"
-          alt="Smiling schoolgirl looking toward a brighter tomorrow"
-          className="h-full w-full object-cover object-[76%_20%] sm:object-[68%_18%]"
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(90deg, #0d2316 0%, #0d2316 36%, rgba(13,35,22,0.72) 50%, rgba(13,35,22,0.18) 68%, rgba(13,35,22,0.04) 100%)',
-          }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(13,35,22,0.62) 0%, rgba(13,35,22,0.02) 34%, rgba(13,35,22,0.38) 100%)',
-          }}
+      {/* Clear Blue Sky & Realistic Slow-Drifting Cumulus Clouds (8:30 look) */}
+      <div className="pointer-events-none absolute inset-0 z-0">
+        <CloudShader
+          speed={0.42}
+          count={6}
+          cloudColor="#fbf9f4"
+          skyTopColor="#4280be"
+          skyBottomColor="#95c8ec"
+          className="h-full w-full"
         />
       </div>
 
-      {/* Transparent Top Navbar Inside Hero */}
+      {/* Transparent Floating Navbar Inside Hero */}
       <Navbar
         onOpenDonate={onOpenDonate}
         onNavigate={onNavigate}
         onSelectProgram={onSelectProgram}
       />
 
-      {/* Hero Foreground Content */}
+      {/* Centered Editorial Hero Content in Crisp Dark Heritage Forest */}
       <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="relative z-20 mx-auto max-w-6xl px-5 pb-20 pt-10 sm:px-8 sm:pb-24 sm:pt-14 lg:px-10 lg:pb-28 lg:pt-16"
+        className="relative z-30 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-5 pb-20 pt-8 text-center sm:px-8 sm:pb-24 sm:pt-10"
       >
-        <div className="grid items-end gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <h1 className="font-hero-display text-[2.85rem] font-normal leading-[1.04] tracking-[-0.015em] text-white sm:text-[3.5rem] lg:text-[4.25rem]">
-              <TextAnimation delay={0.05} divideBy="word">
-                Together for a
-              </TextAnimation>
-              <span className="mt-1 block text-[#b2dc52]">
-                <TextAnimation delay={0.2} divideBy="word">
-                  Brighter Tomorrow
-                </TextAnimation>
-              </span>
-            </h1>
+        <h1 className="font-hero-display text-[2.75rem] font-normal leading-[1.06] tracking-[-0.015em] text-[#0b1d12] [text-shadow:0_1px_18px_rgba(250,249,245,0.52)] sm:text-[3.75rem] lg:text-[4.65rem]">
+          <span className="inline-block sm:inline">
+            <TextAnimation delay={0.05} divideBy="word">
+              We Believe,
+            </TextAnimation>
+          </span>{' '}
+          <br className="sm:hidden" />
+          <span className="inline-block whitespace-nowrap sm:inline">
+            <TextAnimation delay={0.14} divideBy="word">
+              We Can
+            </TextAnimation>
+          </span>
+        </h1>
 
-            <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-white/85 sm:text-[17px]">
-              <TextAnimation delay={0.34} divideBy="word">
-                Building Atmanirbhar communities across Maharashtra through Health &amp; Sanitation, Education, Environment, and Urban &amp; Rural Development.
-              </TextAnimation>
-            </p>
+        <p className="mx-auto mt-4 max-w-2xl text-[15px] font-semibold leading-relaxed text-[#0d2316] [text-shadow:0_1px_14px_rgba(250,249,245,0.68)] sm:text-[17px]">
+          <TextAnimation delay={0.22} divideBy="word">
+            Education, environment, community development, and health &amp; sanitation across Maharashtra.
+          </TextAnimation>
+        </p>
 
-            <motion.div
-              variants={fadeUpVariants}
-              className="mt-7 flex flex-wrap items-center gap-3.5"
-            >
-              <button
-                type="button"
-                onClick={() => onOpenDonate()}
-                className="group inline-flex items-center gap-2 rounded-full bg-[#b2dc52] px-6 py-3 text-sm font-bold text-[#102417] transition-colors hover:bg-[#a3ce42]"
-              >
-                Donate Now
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onNavigate('/programs')}
-                className="inline-flex items-center rounded-full border border-white/45 bg-[#0d2316]/35 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xs transition-colors hover:border-white/75 hover:bg-white/10"
-              >
-                Explore Our Work
-              </button>
-            </motion.div>
-          </div>
-
-          {/* Handwritten right annotation matching reference */}
-          <motion.div
-            variants={fadeUpVariants}
-            className="hidden justify-end pb-4 pr-2 lg:col-span-5 lg:flex"
+        <motion.div
+          variants={fadeUpVariants}
+          className="mt-7 flex items-center justify-center"
+        >
+          <button
+            type="button"
+            onClick={() => onNavigate('/programs')}
+            className="group inline-flex items-center gap-2 rounded-full bg-[#0d2316] px-7 py-3.5 text-sm font-bold text-[#faf9f5] shadow-sm transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-[#193826] active:scale-[0.98]"
           >
-            <div className="-rotate-6 text-center select-none">
-              <p className="font-script text-[2.25rem] font-bold leading-[0.95] text-[#f8f5ea]">
-                Hope
-                <span className="block">In Every</span>
-                <span className="block">Smile</span>
-              </p>
-              <svg
-                viewBox="0 0 110 24"
-                fill="none"
-                className="mx-auto mt-1 h-4 w-24 text-[#d8e5bd]"
-                aria-hidden="true"
-              >
-                <path
-                  d="M6 12C34 4 72 4 104 11"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M16 19C42 13 68 13 94 18"
-                  stroke="currentColor"
-                  strokeWidth="1.4"
-                  strokeLinecap="round"
-                  strokeOpacity="0.8"
-                />
-              </svg>
-            </div>
-          </motion.div>
-        </div>
+            Explore Programs
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+          </button>
+        </motion.div>
       </motion.div>
 
-      {/* Hero Symmetrical Arch Bottom Wave + Olive Leaf Accent Ribbon */}
-      <div
-        className="pointer-events-none relative z-10 -mt-12 w-full overflow-hidden leading-none sm:-mt-16"
+      {/* Real Upscaled Transparent Botanical Foliage Framing Both Bottom Corners */}
+      <img
+        src="/images/hero-leaves-left.png"
+        alt=""
         aria-hidden="true"
-      >
-        <svg
-          viewBox="0 0 1440 108"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="none"
-          className="block h-14 w-full sm:h-20 md:h-24"
-        >
-          <path
-            d="M0 64C360 2 1080 2 1440 64V108H0V64Z"
-            fill="#568731"
-            fillOpacity="0.45"
-          />
-          <path
-            d="M0 74C360 16 1080 16 1440 74V108H0V74Z"
-            fill="#faf9f5"
-          />
-        </svg>
-      </div>
+        loading="eager"
+        decoding="async"
+        style={{
+          maskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 68%, rgba(0,0,0,0.6) 86%, rgba(0,0,0,0) 100%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 68%, rgba(0,0,0,0.6) 86%, rgba(0,0,0,0) 100%)',
+        }}
+        className="pointer-events-none absolute bottom-0 left-0 z-10 h-auto w-36 select-none object-contain sm:w-60 lg:w-80 xl:w-[360px]"
+      />
+      <img
+        src="/images/hero-leaves-right.png"
+        alt=""
+        aria-hidden="true"
+        loading="eager"
+        decoding="async"
+        style={{
+          maskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 68%, rgba(0,0,0,0.6) 86%, rgba(0,0,0,0) 100%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 68%, rgba(0,0,0,0.6) 86%, rgba(0,0,0,0) 100%)',
+        }}
+        className="pointer-events-none absolute bottom-0 right-0 z-10 h-auto w-32 select-none object-contain sm:w-52 lg:w-68 xl:w-[300px]"
+      />
+
+      {/* Seamless Horizon Mist Blend OVER Both Sky & Foliage Roots into #faf9f5 */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-20 sm:h-28"
+        style={{
+          background:
+            'linear-gradient(180deg, transparent 0%, rgba(250,249,245,0.45) 50%, rgba(250,249,245,0.90) 84%, #faf9f5 100%)',
+        }}
+      />
     </section>
   );
 }

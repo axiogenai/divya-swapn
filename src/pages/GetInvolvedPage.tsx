@@ -104,7 +104,7 @@ export function GetInvolvedPage({ initialTab }: GetInvolvedPageProps) {
         imageAlt="Community volunteers working together outdoors"
       />
 
-      <section className="mx-auto max-w-6xl px-5 py-12 sm:px-8 lg:px-10">
+      <section className="mx-auto w-full max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
         {/* 3 Pillar Switcher Cards matching Get Involved page mockup */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {(
@@ -140,10 +140,10 @@ export function GetInvolvedPage({ initialTab }: GetInvolvedPageProps) {
                   setVolConfirmed(false);
                   setPartnerConfirmed(false);
                 }}
-                className={`flex flex-col items-start rounded-2xl border p-6 text-left transition-all ${
+                className={`flex flex-col items-start rounded-2xl border p-6 text-left transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] ${
                   selected
-                    ? 'border-[#4e7a25] bg-[#eef3e3]'
-                    : 'border-[#e7e2d3] bg-[#f4f1e6] hover:border-[#cfd6bf]'
+                    ? 'border-[#0d2316] bg-[#eef3e3]'
+                    : 'border-[#e5e2d5] bg-[#f7f6f0] hover:border-[#4e7a25]/50 hover:bg-white'
                 }`}
               >
                 <span
@@ -191,7 +191,7 @@ export function GetInvolvedPage({ initialTab }: GetInvolvedPageProps) {
                     <button
                       type="button"
                       onClick={() => setLatestReceipt(null)}
-                      className="mt-4 rounded-full bg-[#0d2316] px-5 py-2 text-xs font-bold text-white"
+                      className="mt-4 rounded-full bg-[#0d2316] px-5 py-2 text-xs font-bold text-white transition-colors hover:bg-[#193b27]"
                     >
                       Make Another Contribution
                     </button>
@@ -204,10 +204,10 @@ export function GetInvolvedPage({ initialTab }: GetInvolvedPageProps) {
                           key={mode}
                           type="button"
                           onClick={() => setFreq(mode)}
-                          className={`rounded-full py-2 text-xs font-bold ${
+                          className={`rounded-full py-2 text-xs font-bold transition-colors ${
                             freq === mode
                               ? 'bg-[#0d2316] text-white'
-                              : 'text-[#455449]'
+                              : 'text-[#455449] hover:text-[#142218]'
                           }`}
                         >
                           {mode === 'once' ? 'One-Time Gift' : 'Monthly Support'}
@@ -278,7 +278,7 @@ export function GetInvolvedPage({ initialTab }: GetInvolvedPageProps) {
 
                     <button
                       type="submit"
-                      className="w-full rounded-full bg-[#b2dc52] px-6 py-3 text-sm font-bold text-[#102417] hover:bg-[#a3ce42]"
+                      className="w-full rounded-full bg-[#0d2316] px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#193b27] active:scale-[0.98]"
                     >
                       Complete Pledge &middot; ₹{effectiveAmount.toLocaleString('en-IN')} &rarr;
                     </button>
@@ -311,7 +311,7 @@ export function GetInvolvedPage({ initialTab }: GetInvolvedPageProps) {
                     <button
                       type="button"
                       onClick={() => setVolConfirmed(false)}
-                      className="mt-4 rounded-full bg-[#0d2316] px-5 py-2 text-xs font-bold text-white"
+                      className="mt-4 rounded-full bg-[#0d2316] px-5 py-2 text-xs font-bold text-white transition-colors hover:bg-[#193b27]"
                     >
                       Register Another Volunteer
                     </button>
@@ -367,7 +367,7 @@ export function GetInvolvedPage({ initialTab }: GetInvolvedPageProps) {
                     </div>
                     <button
                       type="submit"
-                      className="w-full rounded-full bg-[#0d2316] px-6 py-3 text-sm font-bold text-white hover:bg-[#193b27]"
+                      className="w-full rounded-full bg-[#0d2316] px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#193b27] active:scale-[0.98]"
                     >
                       Register as Volunteer &rarr;
                     </button>
@@ -399,7 +399,7 @@ export function GetInvolvedPage({ initialTab }: GetInvolvedPageProps) {
                     <button
                       type="button"
                       onClick={() => setPartnerConfirmed(false)}
-                      className="mt-4 rounded-full bg-[#0d2316] px-5 py-2 text-xs font-bold text-white"
+                      className="mt-4 rounded-full bg-[#0d2316] px-5 py-2 text-xs font-bold text-white transition-colors hover:bg-[#193b27]"
                     >
                       Submit Another Inquiry
                     </button>
@@ -453,7 +453,7 @@ export function GetInvolvedPage({ initialTab }: GetInvolvedPageProps) {
                     />
                     <button
                       type="submit"
-                      className="w-full rounded-full bg-[#b2dc52] px-6 py-3 text-sm font-bold text-[#102417] hover:bg-[#a3ce42]"
+                      className="w-full rounded-full bg-[#0d2316] px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#193b27] active:scale-[0.98]"
                     >
                       Submit Partnership Request &rarr;
                     </button>
@@ -519,7 +519,7 @@ export function GetInvolvedPage({ initialTab }: GetInvolvedPageProps) {
         </div>
       </section>
 
-      {/* Bottom Dark CTA */}
+      {/* Bottom Dark Forest CTA */}
       <section className="relative overflow-clip bg-[#0d2316] py-14 text-center text-white">
         <div className="relative z-10 mx-auto max-w-2xl px-6">
           <h2 className="text-2xl font-extrabold text-white">
@@ -528,7 +528,7 @@ export function GetInvolvedPage({ initialTab }: GetInvolvedPageProps) {
           <button
             type="button"
             onClick={() => setActiveTab('donate')}
-            className="mt-4 rounded-full bg-[#b2dc52] px-6 py-2.5 text-xs font-bold text-[#102417] sm:text-sm"
+            className="mt-4 rounded-full bg-[#b2dc52] px-6 py-2.5 text-xs font-bold text-[#102417] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#a3ce42] active:scale-[0.98] sm:text-sm"
           >
             Get Involved &rarr;
           </button>

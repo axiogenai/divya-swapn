@@ -59,10 +59,10 @@ export function StoriesPage() {
         imageAlt="Smiling mother and daughters supported by education programs"
       />
 
-      <section className="mx-auto max-w-6xl px-5 py-12 sm:px-8 lg:px-10">
+      <section className="mx-auto w-full max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
         {/* Controls Row */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap gap-5 border-b border-[#e6e0cf] pb-2">
+          <div className="flex flex-wrap gap-5 border-b border-[#e5e2d5] pb-2">
             {CATEGORIES.map((cat) => {
               const active = filter === cat;
               return (
@@ -71,7 +71,7 @@ export function StoriesPage() {
                   type="button"
                   onClick={() => setFilter(cat)}
                   className={`relative pb-1.5 text-xs font-bold transition-colors sm:text-sm ${
-                    active ? 'text-[#142218]' : 'text-[#5b6c5f] hover:text-[#142218]'
+                    active ? 'text-[#142218]' : 'text-[#5b6c5f] hover:text-[#4e7a25]'
                   }`}
                 >
                   {cat}
@@ -89,7 +89,7 @@ export function StoriesPage() {
               setComposerOpen((p) => !p);
               setSubmittedNotice(false);
             }}
-            className="rounded-full bg-[#4c7c28] px-4 py-2 text-xs font-bold text-white hover:bg-[#3d651f]"
+            className="rounded-full bg-[#0d2316] px-4 py-2 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#193b27] active:scale-[0.98]"
           >
             + Share Your Story
           </button>
@@ -161,7 +161,7 @@ export function StoriesPage() {
               </button>
               <button
                 type="submit"
-                className="rounded-full bg-[#0d2316] px-5 py-2 text-xs font-bold text-white"
+                className="rounded-full bg-[#0d2316] px-5 py-2 text-xs font-bold text-white transition-colors hover:bg-[#193b27]"
               >
                 Publish Story
               </button>

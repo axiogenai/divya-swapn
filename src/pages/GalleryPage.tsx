@@ -42,15 +42,15 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
         {onNavigate && (
           <button
             type="button"
-            onClick={() => onNavigate('/map')}
-            className="inline-flex items-center rounded-full bg-[#b2dc52] px-5 py-2.5 text-sm font-bold text-[#102417] transition-colors hover:bg-[#a3ce42]"
+            onClick={() => onNavigate('/our-reach')}
+            className="inline-flex items-center rounded-full bg-[#b2dc52] px-5 py-2.5 text-sm font-bold text-[#102417] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#a3ce42] active:scale-[0.98]"
           >
-            Open Maharashtra Map
+            Explore Our Reach
           </button>
         )}
       </SubpageGradientHero>
 
-      <section className="mx-auto max-w-6xl px-5 py-10 sm:px-8 lg:px-10">
+      <section className="mx-auto w-full max-w-[1440px] px-4 py-10 sm:px-6 lg:px-8">
         {/* Clean Tab Bar */}
         <div className="mb-8 flex flex-col justify-between gap-3 border-b border-[#e6e0cf] pb-3 sm:flex-row sm:items-center sm:gap-4">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-5" role="tablist" aria-label="Filter gallery items">
@@ -70,10 +70,10 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(cat)}
-                  className={`border-b-2 pb-1 text-xs font-bold transition-colors sm:text-sm ${
+                  className={`border-b-2 pb-1 text-xs font-bold transition-all duration-200 active:scale-[0.97] sm:text-sm ${
                     active
                       ? 'border-[#0d2316] text-[#142218]'
-                      : 'border-transparent text-[#5c6d60] hover:text-[#142218]'
+                      : 'border-transparent text-[#5c6d60] hover:text-[#4e7a25]'
                   }`}
                 >
                   {cat}{' '}
@@ -102,7 +102,7 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
             <button
               type="button"
               onClick={() => setFilter('All')}
-              className="mt-5 rounded-full bg-[#0d2316] px-5 py-2 text-xs font-bold text-white"
+              className="mt-5 rounded-full bg-[#0d2316] px-5 py-2 text-xs font-bold text-white transition-all hover:bg-[#193b27]"
             >
               Browse All Highlights
             </button>
@@ -328,11 +328,11 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
                     onClick={() => {
                       const targetDistrict = activeItem.district.split(' ')[0];
                       setActiveItem(null);
-                      onNavigate('/map', `district=${encodeURIComponent(targetDistrict)}`);
+                      onNavigate('/our-reach', `district=${encodeURIComponent(targetDistrict)}`);
                     }}
-                    className="rounded-full bg-[#0d2316] px-5 py-2 text-xs font-bold text-white transition-colors hover:bg-[#193b27]"
+                    className="rounded-full bg-[#0d2316] px-5 py-2 text-xs font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-[#193b27] active:scale-[0.98]"
                   >
-                    Locate on Satellite Map &rarr;
+                    View on Our Reach &rarr;
                   </button>
                 )}
               </div>

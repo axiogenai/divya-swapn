@@ -48,14 +48,14 @@ export function ProgramDetailPage({
           <button
             type="button"
             onClick={() => onNavigate('/programs')}
-            className="rounded-full border border-white/35 bg-[#0d2316]/50 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/10"
+            className="rounded-full border border-white/40 bg-white/15 px-4 py-2 text-xs font-bold text-white backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/25 active:scale-[0.98]"
           >
             &larr; All Programs
           </button>
         }
       />
 
-      <section className="mx-auto max-w-6xl px-5 py-12 sm:px-8 lg:px-10">
+      <section className="mx-auto w-full max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid items-start gap-10 lg:grid-cols-12">
           {/* Left Narrative & Highlights */}
           <div className="space-y-8 lg:col-span-7">
@@ -133,7 +133,7 @@ export function ProgramDetailPage({
                   <button
                     type="button"
                     onClick={() => setReceipt(null)}
-                    className="mt-4 rounded-full bg-[#0d2316] px-4 py-2 text-xs font-bold text-white"
+                    className="mt-4 rounded-full bg-[#0d2316] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#193b27]"
                   >
                     Make Another Pledge
                   </button>
@@ -146,10 +146,10 @@ export function ProgramDetailPage({
                         key={mode}
                         type="button"
                         onClick={() => setFreq(mode)}
-                        className={`rounded-full py-1.5 text-xs font-bold ${
+                        className={`rounded-full py-1.5 text-xs font-bold transition-colors ${
                           freq === mode
                             ? 'bg-[#0d2316] text-white'
-                            : 'text-[#455449]'
+                            : 'text-[#455449] hover:text-[#142218]'
                         }`}
                       >
                         {mode === 'once' ? 'One-Time' : 'Monthly'}
@@ -194,7 +194,7 @@ export function ProgramDetailPage({
 
                   <button
                     type="submit"
-                    className="w-full rounded-full bg-[#b2dc52] px-6 py-3 text-sm font-bold text-[#102417] hover:bg-[#a3ce42]"
+                    className="w-full rounded-full bg-[#0d2316] px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#193b27] active:scale-[0.98]"
                   >
                     Contribute &middot; ₹{amount.toLocaleString('en-IN')} &rarr;
                   </button>

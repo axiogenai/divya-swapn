@@ -41,9 +41,9 @@ export function ProjectsPage({ onSelectProject }: ProjectsPageProps) {
         imageAlt="Community volunteers conducting a neighborhood cleanliness drive"
       />
 
-      <section className="mx-auto max-w-6xl px-5 py-12 sm:px-8 lg:px-10">
+      <section className="mx-auto w-full max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
         {/* Clean Editorial Filter + Search Strip */}
-        <div className="mb-10 flex flex-col justify-between gap-4 border-b border-[#e6e0cf] pb-3 md:flex-row md:items-center">
+        <div className="mb-10 flex flex-col justify-between gap-4 border-b border-[#e5e2d5] pb-3 md:flex-row md:items-center">
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             {CATEGORIES.map((cat) => {
               const active = category === cat;
@@ -52,10 +52,10 @@ export function ProjectsPage({ onSelectProject }: ProjectsPageProps) {
                   key={cat}
                   type="button"
                   onClick={() => setCategory(cat)}
-                  className={`border-b-2 pb-1 text-xs font-bold transition-colors sm:text-sm ${
+                  className={`border-b-2 pb-1 text-xs font-bold transition-all duration-200 active:scale-[0.97] sm:text-sm ${
                     active
                       ? 'border-[#0d2316] text-[#142218]'
-                      : 'border-transparent text-[#5b6c5f] hover:text-[#142218]'
+                      : 'border-transparent text-[#5b6c5f] hover:text-[#4e7a25]'
                   }`}
                 >
                   {cat}

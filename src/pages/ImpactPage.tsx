@@ -69,7 +69,7 @@ export function ImpactPage({
 
       {/* 1. Architectural Reach Ledger */}
       <section className="border-b border-[#e5dfd0] bg-[#fcfbf8]">
-        <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 lg:px-10">
+        <div className="mx-auto w-full max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-2 pb-8 sm:flex-row sm:items-end">
             <div>
               <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#5f7d3a]">
@@ -82,10 +82,10 @@ export function ImpactPage({
             {onNavigate && (
               <button
                 type="button"
-                onClick={() => onNavigate('/map')}
+                onClick={() => onNavigate('/our-reach')}
                 className="group inline-flex items-center gap-1.5 self-start text-xs font-bold text-[#4e7a25] transition-colors hover:text-[#142218] sm:self-end"
               >
-                Explore District Map
+                Explore Our Reach
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </button>
             )}
@@ -112,7 +112,7 @@ export function ImpactPage({
       </section>
 
       {/* 2. Interactive Sector Outcomes Ledger */}
-      <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:px-10">
+      <section className="mx-auto w-full max-w-[1440px] px-4 py-14 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 border-b border-[#e5dfd0] pb-6 md:flex-row md:items-end">
           <div>
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#5f7d3a]">
@@ -246,7 +246,7 @@ export function ImpactPage({
                   alt={ACTION_GALLERY[0].caption}
                   className="aspect-[4/5] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0d2316]/80 via-[#0d2316]/30 to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0d2316]/80 via-[#0d2316]/25 to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4 text-white">
                   <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#b2dc52]">
                     {ACTION_GALLERY[0].district}
@@ -297,10 +297,10 @@ export function ImpactPage({
               <div className="flex flex-wrap gap-x-8 gap-y-3">
                 <button
                   type="button"
-                  onClick={() => onNavigate('/map')}
+                  onClick={() => onNavigate('/our-reach')}
                   className="text-sm font-bold text-[#142218] transition-colors hover:text-[#4e7a25]"
                 >
-                  Maharashtra ULB Map &rarr;
+                  Explore Our Reach &rarr;
                 </button>
                 <button
                   type="button"

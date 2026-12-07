@@ -1,4 +1,5 @@
 import { ArrowRight, HandHeart, Sprout, Users } from 'lucide-react';
+import { motion } from 'motion/react';
 import { NumberTicker } from '@/components/motion/number-ticker';
 import { IMPACT_METRICS } from '@/data/foundationData';
 
@@ -23,8 +24,12 @@ function ImpactMetricIcon({
 
 export function ImpactSection({ onOpenImpactReport }: ImpactSectionProps) {
   return (
-    <section
+    <motion.section
       id="impact"
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       className="relative overflow-clip bg-[#0d2316] text-white"
     >
       {/* Full-height wide center-right photo with smooth horizontal feathering into #0d2316 */}
@@ -97,8 +102,8 @@ export function ImpactSection({ onOpenImpactReport }: ImpactSectionProps) {
       </div>
 
       {/* Foreground Content */}
-      <div className="relative z-20 mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16 lg:flex lg:min-h-[430px] lg:items-center lg:px-10 lg:py-20">
-        <div className="grid w-full items-center gap-8 lg:grid-cols-12">
+      <div className="relative z-20 mx-auto w-full max-w-[1440px] px-4 py-10 sm:px-6 sm:py-14 lg:flex lg:min-h-[430px] lg:items-center lg:px-8 lg:py-20">
+        <div className="grid w-full items-center gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Left Copy Column */}
           <div className="lg:col-span-4">
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#9fc74c]">
@@ -110,7 +115,7 @@ export function ImpactSection({ onOpenImpactReport }: ImpactSectionProps) {
                 Lasting <span className="text-[#b2dc52]">Impact.</span>
               </span>
             </h2>
-            <p className="mt-3.5 max-w-xs text-sm leading-relaxed text-white/85 sm:text-[15px]">
+            <p className="mt-3.5 max-w-sm text-sm leading-relaxed text-white/85 sm:text-[15px]">
               From Swachh Bharat Mission IEC drives to Majhi Vasundhara &amp; rural skilling for{' '}
               <strong className="font-semibold text-white">
                 Clean, Green &amp; Atmanirbhar communities.
@@ -120,29 +125,49 @@ export function ImpactSection({ onOpenImpactReport }: ImpactSectionProps) {
             <button
               type="button"
               onClick={onOpenImpactReport}
-              className="group mt-6 inline-flex items-center gap-2 rounded-full bg-[#b2dc52] px-6 py-3 text-sm font-bold text-[#102417] transition-colors hover:bg-[#a3ce42]"
+              className="group mt-6 inline-flex items-center gap-2 rounded-full bg-[#b2dc52] px-6 py-3 text-sm font-bold text-[#102417] shadow-sm transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-[#a3ce42] active:scale-[0.98]"
             >
               See Our Impact
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </button>
           </div>
 
-          {/* Mobile/Tablet photo fallback */}
-          <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-3xl border border-white/15 lg:hidden">
-              <img
-                src="/images/impact-planting.jpg"
-                alt="Schoolchildren planting a sapling together"
-                className="aspect-[4/3] w-full object-cover"
-              />
-            </div>
+          {/* Mobile/Tablet seamless unboxed photo blended directly into #0d2316 */}
+          <div className="hidden lg:col-span-4 lg:block" aria-hidden="true" />
+          <div className="relative -mx-4 overflow-hidden sm:-mx-6 lg:hidden">
+            <img
+              src="/images/impact-planting.jpg"
+              alt="Schoolchildren planting a sapling together"
+              className="aspect-[16/10] w-full object-cover object-[center_42%]"
+            />
+            {/* Vertical feathering into #0d2316 */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(180deg, #0d2316 0%, rgba(13,35,22,0) 24%, rgba(13,35,22,0) 74%, #0d2316 100%)',
+              }}
+            />
+            {/* Horizontal edge vignette into #0d2316 */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(90deg, #0d2316 0%, rgba(13,35,22,0) 14%, rgba(13,35,22,0) 86%, #0d2316 100%)',
+              }}
+            />
           </div>
 
-          {/* Right Stacked Borderless Metrics */}
-          <div className="flex flex-col gap-6 lg:col-span-3 lg:ml-auto lg:w-fit">
+          {/* Right Stacked Metrics */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5 lg:col-span-4 lg:ml-auto lg:flex lg:w-fit lg:flex-col lg:gap-6">
             {IMPACT_METRICS.map((metric) => (
-              <div key={metric.id} className="flex items-center gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center">
+              <div
+                key={metric.id}
+                className="group flex items-center gap-4 rounded-2xl px-0 py-1.5 transition-colors duration-200 hover:bg-white/6 lg:px-3 lg:py-2"
+              >
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center transition-transform duration-200 group-hover:scale-105">
                   <ImpactMetricIcon icon={metric.icon} />
                 </div>
                 <div>
@@ -150,7 +175,8 @@ export function ImpactSection({ onOpenImpactReport }: ImpactSectionProps) {
                     <NumberTicker
                       value={metric.value}
                       suffix={metric.suffix}
-                      duration={0.85}
+                      duration={1.0}
+                      stagger={0.06}
                     />
                   </div>
                   <p className="text-xs font-medium text-white/80 sm:text-[13px]">
@@ -178,6 +204,6 @@ export function ImpactSection({ onOpenImpactReport }: ImpactSectionProps) {
           <path d="M0 50C440 10 1020 72 1440 28V80H0V50Z" fill="#faf9f5" />
         </svg>
       </div>
-    </section>
+    </motion.section>
   );
 }

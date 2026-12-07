@@ -86,6 +86,161 @@ export interface ClientOrg {
   mapDistrictId?: string;
 }
 
+export interface ClienteleLogoItem {
+  id: string;
+  src: string;
+  alt: string;
+  region: string;
+  type: string;
+  mapDistrictId?: string;
+}
+
+export const CLIENTELE_LOGOS: ClienteleLogoItem[] = [
+  {
+    id: 'cl-logo-wadgaon',
+    src: '/images/clientele/01_Wadgaon_Nagar_Parishad.png',
+    alt: 'Wadgaon Nagar Parishad',
+    region: 'Kolhapur District',
+    type: 'Municipal Council',
+    mapDistrictId: 'site-vadgaon',
+  },
+  {
+    id: 'cl-logo-mohua',
+    src: '/images/clientele/02_Ministry_of_Housing_Urban_Affairs.png',
+    alt: 'Ministry of Housing & Urban Affairs',
+    region: 'Government of India',
+    type: 'National Mission',
+  },
+  {
+    id: 'cl-logo-swachh',
+    src: '/images/clientele/03_Swachh_Bharat.png',
+    alt: 'Swachh Bharat Mission',
+    region: 'Government of India',
+    type: 'National Campaign',
+  },
+  {
+    id: 'cl-logo-vita',
+    src: '/images/clientele/04_Vita_Nagar_Parishad.png',
+    alt: 'Vita Nagar Parishad',
+    region: 'Sangli District',
+    type: 'Municipal Council',
+    mapDistrictId: 'site-vita',
+  },
+  {
+    id: 'cl-logo-islampur',
+    src: '/images/clientele/05_Urun_Islampur_Nagar_Parishad.png',
+    alt: 'Urun Islampur Nagar Parishad',
+    region: 'Sangli District',
+    type: 'Municipal Council',
+  },
+  {
+    id: 'cl-logo-barshi',
+    src: '/images/clientele/06_Barshi_Nagar_Parishad.png',
+    alt: 'Barshi Nagar Parishad',
+    region: 'Solapur District',
+    type: 'Municipal Council',
+  },
+  {
+    id: 'cl-logo-chandgad',
+    src: '/images/clientele/07_Chandgad_Nagar_Panchayat.png',
+    alt: 'Chandgad Nagar Panchayat',
+    region: 'Kolhapur District',
+    type: 'Nagar Panchayat',
+  },
+  {
+    id: 'cl-logo-chiplun',
+    src: '/images/clientele/08_Chiplun_Nagar_Parishad.png',
+    alt: 'Chiplun Nagar Parishad',
+    region: 'Ratnagiri District',
+    type: 'Municipal Council',
+  },
+  {
+    id: 'cl-logo-dahanu',
+    src: '/images/clientele/09_Dahanu_Nagar_Parishad.png',
+    alt: 'Dahanu Nagar Parishad',
+    region: 'Palghar District',
+    type: 'Municipal Council',
+  },
+  {
+    id: 'cl-logo-guhagar',
+    src: '/images/clientele/10_Guhagar_Nagar_Panchayat.png',
+    alt: 'Guhagar Nagar Panchayat',
+    region: 'Ratnagiri District',
+    type: 'Nagar Panchayat',
+  },
+  {
+    id: 'cl-logo-jawhar',
+    src: '/images/clientele/11_Jawhar_Nagar_Parishad.png',
+    alt: 'Jawhar Nagar Parishad',
+    region: 'Palghar District',
+    type: 'Municipal Council',
+  },
+  {
+    id: 'cl-logo-kadegaon',
+    src: '/images/clientele/12_Kadegaon_Nagar_Panchayat.png',
+    alt: 'Kadegaon Nagar Panchayat',
+    region: 'Sangli District',
+    type: 'Nagar Panchayat',
+  },
+  {
+    id: 'cl-logo-kagal',
+    src: '/images/clientele/13_Kagal_Nagar_Palika.png',
+    alt: 'Kagal Nagar Palika',
+    region: 'Kolhapur District',
+    type: 'Municipal Council',
+    mapDistrictId: 'site-kagal',
+  },
+  {
+    id: 'cl-logo-kankavli',
+    src: '/images/clientele/14_Kankavli_Nagar_Panchayat.png',
+    alt: 'Kankavli Nagar Panchayat',
+    region: 'Sindhudurg District',
+    type: 'Nagar Panchayat',
+  },
+  {
+    id: 'cl-logo-kavathe',
+    src: '/images/clientele/15_Kavathe_Mahankal_Nagar_Panchayat.png',
+    alt: 'Kavathe Mahankal Nagar Panchayat',
+    region: 'Sangli District',
+    type: 'Nagar Panchayat',
+  },
+  {
+    id: 'cl-logo-kurundwad',
+    src: '/images/clientele/16_Kurundwad_Nagar_Parishad.png',
+    alt: 'Kurundwad Nagar Parishad',
+    region: 'Kolhapur District',
+    type: 'Municipal Council',
+  },
+  {
+    id: 'cl-logo-palus',
+    src: '/images/clientele/17_Palus_Nagar_Parishad.png',
+    alt: 'Palus Nagar Parishad',
+    region: 'Sangli District',
+    type: 'Municipal Council',
+  },
+  {
+    id: 'cl-logo-panhala',
+    src: '/images/clientele/18_Panhala_Nagar_Parishad.png',
+    alt: 'Panhala Nagar Parishad',
+    region: 'Kolhapur District',
+    type: 'Municipal Council',
+  },
+  {
+    id: 'cl-logo-ratnagiri',
+    src: '/images/clientele/19_Ratnagiri_Nagar_Parishad.png',
+    alt: 'Ratnagiri Nagar Parishad',
+    region: 'Ratnagiri District',
+    type: 'Municipal Council',
+  },
+  {
+    id: 'cl-logo-tasgaon',
+    src: '/images/clientele/20_Tasgaon_Nagar_Parishad.png',
+    alt: 'Tasgaon Nagar Parishad',
+    region: 'Sangli District',
+    type: 'Municipal Council',
+  },
+];
+
 export const FOUNDATION_PROFILE = {
   whoWeAre:
     'Divyaswapn Foundation is a social enterprise focused on Health & Sanitation, Education, Environment, and Urban & Rural Development. We deliver structured projects, training workshops, citizen awareness campaigns, and capacity-building initiatives for sustainable community hygiene and development.',

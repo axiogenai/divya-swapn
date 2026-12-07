@@ -66,7 +66,7 @@ const timelineIconVariants = cva(
       status: {
         default: "border-[#dfd8c5] bg-[#faf9f5] text-[#5b6c5f]",
         completed: "border-[#3c621c] bg-[#4e7a25] text-white",
-        active: "border-[#0d2316] bg-[#0d2316] text-[#b2dc52]",
+        active: "border-[#0d2316] bg-[#0d2316] text-white",
         pending: "border-[#e2dccb] bg-[#f4f1e6] text-[#848f87]",
         error: "border-red-600 bg-red-600 text-white",
       },
@@ -97,6 +97,8 @@ export interface TimelineProps
   showConnectors?: boolean;
   showTimestamps?: boolean;
   timestampPosition?: "top" | "bottom" | "inline";
+  tone?: "light" | "dark";
+  onActiveIndexChange?: (index: number) => void;
 }
 
 function formatTimestamp(timestamp: string | Date): string {
@@ -132,19 +134,22 @@ function FoundationSealMarker({
   isCurrentFrontier,
   icon,
   color = "#4e7a25",
+  tone = "light",
 }: {
   isRevealed: boolean;
   isCurrentFrontier: boolean;
   icon?: React.ReactNode;
   color?: string;
+  tone?: "light" | "dark";
 }) {
+  const dormantColor = tone === "dark" ? "rgba(255,255,255,0.4)" : "#b8b2a4";
   return (
     <motion.div
       initial={false}
       animate={{
         scale: isRevealed ? (isCurrentFrontier ? 1.18 : 1.04) : 0.85,
-        opacity: isRevealed ? 1 : 0.35,
-        color: isRevealed ? color : "#b8b2a4",
+        opacity: isRevealed ? 1 : 0.45,
+        color: isRevealed ? color : dormantColor,
       }}
       transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
       style={{
@@ -182,15 +187,19 @@ function FoundationSealMarker({
 function SnakeCurveConnector({
   fromLeft,
   isActive,
+  tone = "light",
 }: {
   fromLeft: boolean;
   isActive: boolean;
+  tone?: "light" | "dark";
 }) {
   // Desktop coordinates inside 1000x120 viewBox:
   // Left column center ~220, Right column center ~780
   const desktopPath = fromLeft
     ? "M220 0 C220 64, 780 56, 780 120"
     : "M780 0 C780 64, 220 56, 220 120";
+  const dormantStroke = tone === "dark" ? "rgba(255,255,255,0.28)" : "#e2dccb";
+  const mobileActiveStroke = tone === "dark" ? "#b2dc52" : "#4e7a25";
 
   return (
     <div className="relative w-full py-1" aria-hidden="true">
@@ -203,7 +212,7 @@ function SnakeCurveConnector({
       >
         <path
           d={desktopPath}
-          stroke="#e2dccb"
+          stroke={dormantStroke}
           strokeWidth="2"
           strokeDasharray="5 6"
           strokeLinecap="round"
@@ -217,7 +226,7 @@ function SnakeCurveConnector({
             duration: 0.75,
             ease: [0.16, 1, 0.3, 1],
           }}
-          stroke="url(#snake-vine-grad)"
+          stroke={tone === "dark" ? "#b2dc52" : "url(#snake-vine-grad)"}
           strokeWidth="2.5"
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
@@ -233,7 +242,7 @@ function SnakeCurveConnector({
       >
         <path
           d="M22 0 C34 18, 10 46, 22 64"
-          stroke="#e2dccb"
+          stroke={dormantStroke}
           strokeWidth="1.75"
           strokeDasharray="4 4"
           strokeLinecap="round"
@@ -247,7 +256,7 @@ function SnakeCurveConnector({
             duration: 0.65,
             ease: [0.16, 1, 0.3, 1],
           }}
-          stroke="#4e7a25"
+          stroke={mobileActiveStroke}
           strokeWidth="2.25"
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
@@ -265,10 +274,14 @@ export function Timeline({
   showConnectors = true,
   showTimestamps = true,
   timestampPosition = "top",
+  tone = "light",
+  onActiveIndexChange,
   ...props
 }: TimelineProps) {
   const isHorizontal = orientation === "horizontal";
+  const isDark = tone === "dark";
   const containerRef = React.useRef<HTMLDivElement>(null);
+  const lastActiveRef = React.useRef(0);
 
   const [unlockedCount, setUnlockedCount] = React.useState(1);
 
@@ -284,6 +297,11 @@ export function Timeline({
       items.length,
       Math.max(1, Math.floor(latest / stepSize) + 1),
     );
+    const nextActive = Math.max(0, nextCount - 1);
+    if (nextActive !== lastActiveRef.current) {
+      lastActiveRef.current = nextActive;
+      onActiveIndexChange?.(nextActive);
+    }
     setUnlockedCount((prev) => (nextCount !== prev ? nextCount : prev));
   });
 
@@ -382,6 +400,7 @@ export function Timeline({
                   isCurrentFrontier={isCurrentFrontier}
                   icon={item.icon}
                   color={item.color}
+                  tone={tone}
                 />
 
                 {/* Open Editorial Content (Zero Card / Zero Box) — strictly hidden until scroll reaches this milestone */}
@@ -415,10 +434,22 @@ export function Timeline({
                     timestampPosition === "top" &&
                     item.timestamp && (
                       <div className="flex flex-wrap items-baseline gap-2.5 md:justify-center">
-                        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#849187]">
+                        <span
+                          className={cn(
+                            "font-mono text-[10px] font-bold uppercase tracking-[0.2em]",
+                            isDark ? "text-[#b2dc52]/85" : "text-[#849187]",
+                          )}
+                        >
                           {String(index + 1).padStart(2, "0")}
                         </span>
-                        <time className="font-hero-display text-3xl leading-none text-[#142218] sm:text-[2.1rem]">
+                        <time
+                          className={cn(
+                            "font-hero-display text-3xl leading-none sm:text-[2.1rem]",
+                            isDark
+                              ? "text-white [text-shadow:0_2px_10px_rgba(0,0,0,0.55)]"
+                              : "text-[#142218]",
+                          )}
+                        >
                           {formatTimestamp(item.timestamp)}
                         </time>
                       </div>
@@ -426,13 +457,25 @@ export function Timeline({
 
                   {/* Title and Inline Timestamp */}
                   <div className="flex items-start justify-between gap-2 md:justify-center">
-                    <h3 className="text-lg font-extrabold tracking-tight text-[#142218] sm:text-xl">
+                    <h3
+                      className={cn(
+                        "text-lg font-extrabold tracking-tight sm:text-xl",
+                        isDark
+                          ? "text-white [text-shadow:0_2px_10px_rgba(0,0,0,0.55)]"
+                          : "text-[#142218]",
+                      )}
+                    >
                       {item.title}
                     </h3>
                     {showTimestamps &&
                       timestampPosition === "inline" &&
                       item.timestamp && (
-                        <time className="shrink-0 font-mono text-xs font-semibold text-[#5f7d3a]">
+                        <time
+                          className={cn(
+                            "shrink-0 font-mono text-xs font-semibold",
+                            isDark ? "text-[#b2dc52]" : "text-[#5f7d3a]",
+                          )}
+                        >
                           {formatTimestamp(item.timestamp)}
                         </time>
                       )}
@@ -440,7 +483,14 @@ export function Timeline({
 
                   {/* Description */}
                   {item.description && (
-                    <p className="max-w-sm text-sm leading-relaxed text-[#4f5d53] sm:text-[15px]">
+                    <p
+                      className={cn(
+                        "max-w-sm text-sm leading-relaxed sm:text-[15px]",
+                        isDark
+                          ? "text-white/90 [text-shadow:0_1px_8px_rgba(0,0,0,0.65)]"
+                          : "text-[#4f5d53]",
+                      )}
+                    >
                       {item.description}
                     </p>
                   )}
@@ -452,7 +502,12 @@ export function Timeline({
                   {showTimestamps &&
                     timestampPosition === "bottom" &&
                     item.timestamp && (
-                      <time className="font-mono text-xs font-semibold text-[#5f7d3a]">
+                      <time
+                        className={cn(
+                          "font-mono text-xs font-semibold",
+                          isDark ? "text-[#b2dc52]" : "text-[#5f7d3a]",
+                        )}
+                      >
                         {formatTimestamp(item.timestamp)}
                       </time>
                     )}
@@ -465,6 +520,7 @@ export function Timeline({
               <SnakeCurveConnector
                 fromLeft={isLeft}
                 isActive={nextIsRevealed}
+                tone={tone}
               />
             )}
           </React.Fragment>

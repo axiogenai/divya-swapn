@@ -1,5 +1,11 @@
 import { useState, useRef, useEffect } from 'react';
-import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
+import {
+  ArrowUpRight,
+  ChevronDown,
+  Menu,
+  X,
+} from 'lucide-react';
+import { MobileMenuSheet } from './MobileMenuSheet';
 import { ALL_PROGRAMS } from '@/data/foundationData';
 import type { RoutePath } from '@/lib/router';
 
@@ -15,11 +21,15 @@ export function SubpageNavbar({
   const [programsOpen, setProgramsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const programRef = useRef<HTMLDivElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
       if (programRef.current && !programRef.current.contains(e.target as Node)) {
         setProgramsOpen(false);
+      }
+      if (mobileMenuRef.current && !mobileMenuRef.current.contains(e.target as Node)) {
+        setMobileOpen(false);
       }
     };
     const handleEscape = (e: KeyboardEvent) => {
@@ -37,67 +47,82 @@ export function SubpageNavbar({
   }, []);
 
   const linkClass = (path: RoutePath) =>
-    `relative py-1 text-[13px] font-medium transition-colors xl:text-sm ${
+    `relative whitespace-nowrap px-2.5 py-1.5 text-[12.5px] transition-all duration-200 active:scale-[0.97] xl:px-3.5 xl:text-[13.5px] ${
       currentRoute === path
-        ? 'font-bold text-[#142218]'
-        : 'text-[#455449] hover:text-[#142218]'
+        ? 'font-bold text-[#0d2316]'
+        : 'font-semibold text-[#142218]/78 hover:text-[#0d2316]'
     }`;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#e6e0cf] bg-[#faf9f5]/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-8 sm:py-3.5 lg:px-10">
+    <header
+      ref={mobileMenuRef}
+      className="sticky top-0 z-50 w-full px-3 pb-1.5 pt-2.5 sm:px-6 sm:pb-2 sm:pt-3.5 lg:px-8"
+    >
+      <div className="relative z-50 mx-auto flex h-14 w-full max-w-[1440px] items-center justify-between gap-2 rounded-full border border-[#142218]/12 bg-[#faf9f5]/78 px-3 shadow-[0_8px_30px_rgba(13,35,22,0.08)] backdrop-blur-xl sm:h-[64px] sm:px-5 lg:px-6">
         {/* Brand Lockup */}
         <button
           type="button"
-          onClick={() => onNavigate('/')}
-          className="inline-flex min-w-0 items-center gap-2 text-left transition-opacity hover:opacity-90 sm:gap-2.5"
+          onClick={() => {
+            setMobileOpen(false);
+            onNavigate('/');
+          }}
+          className="group inline-flex shrink-0 items-center gap-1.5 text-left transition-all duration-200 hover:opacity-90 active:scale-[0.98] sm:gap-2.5"
         >
           <img
             src="/images/logo-emblem.png"
             alt="Divyaswapn Foundation"
-            className="-mt-1.5 h-11 w-auto shrink-0 object-contain sm:h-12"
+            className="h-8 w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-105 sm:h-10"
           />
-          <div className="flex min-w-0 flex-col leading-[1.08]">
-            <span className="truncate text-[15px] font-extrabold tracking-tight text-[#142218] sm:text-[17px]">
+          <div className="flex flex-col leading-[1.06]">
+            <span className="whitespace-nowrap text-[13.5px] font-bold tracking-tight text-[#0d2316] sm:text-[16px]">
               Divyaswapn
             </span>
-            <span className="truncate text-[11.5px] font-semibold text-[#3c4b40] sm:text-[13px]">
+            <span className="whitespace-nowrap text-[10.5px] font-semibold tracking-tight text-[#1c3525] sm:text-[12.5px]">
               Foundation
             </span>
           </div>
         </button>
 
-        {/* Clean Subpage Nav */}
-        <nav className="hidden items-center gap-4 lg:flex xl:gap-6" aria-label="Subpage navigation">
+        {/* Center Divided Frosted-Glass Nav Notch */}
+        <nav
+          className="hidden items-center divide-x divide-[#142218]/12 rounded-full border border-[#142218]/10 bg-white/55 px-1.5 py-1 backdrop-blur-md lg:flex"
+          aria-label="Subpage navigation"
+        >
           <button type="button" onClick={() => onNavigate('/')} className={linkClass('/')}>
             Home
           </button>
 
           <button type="button" onClick={() => onNavigate('/about')} className={linkClass('/about')}>
-            About
-            {currentRoute === '/about' && (
-              <span className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-[#4e7a25]" />
-            )}
+            <span
+              className={
+                currentRoute === '/about'
+                  ? 'rounded-full bg-[#0d2316]/10 px-2.5 py-0.5 text-[#0d2316]'
+                  : ''
+              }
+            >
+              About
+            </span>
           </button>
 
-          <div className="relative" ref={programRef}>
-            <div className="inline-flex items-center gap-1">
+          <div className="relative flex items-center" ref={programRef}>
+            <div className="inline-flex items-center gap-0.5 px-2.5 py-1.5 xl:px-3.5">
               <button
                 type="button"
                 onClick={() => onNavigate('/programs')}
-                className={linkClass('/programs')}
+                className={`whitespace-nowrap text-[12.5px] transition-colors xl:text-[13.5px] ${
+                  currentRoute.startsWith('/programs') || currentRoute.startsWith('/projects')
+                    ? 'rounded-full bg-[#0d2316]/10 px-2.5 py-0.5 font-bold text-[#0d2316]'
+                    : 'font-semibold text-[#142218]/78 hover:text-[#0d2316]'
+                }`}
               >
                 Programs
-                {(currentRoute.startsWith('/programs') || currentRoute.startsWith('/projects')) && (
-                  <span className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-[#4e7a25]" />
-                )}
               </button>
               <button
                 type="button"
                 aria-label="Toggle programs menu"
                 aria-expanded={programsOpen}
                 onClick={() => setProgramsOpen((p) => !p)}
-                className="p-0.5 text-[#455449] hover:text-[#142218]"
+                className="p-0.5 text-[#142218]/75 hover:text-[#0d2316]"
               >
                 <ChevronDown
                   className={`h-3.5 w-3.5 transition-transform duration-200 ${
@@ -108,7 +133,7 @@ export function SubpageNavbar({
             </div>
 
             {programsOpen && (
-              <div className="absolute left-0 top-full mt-2.5 w-76 rounded-2xl border border-[#e2dbc8] bg-white p-2 shadow-xl">
+              <div className="absolute left-0 top-full mt-3 w-76 rounded-2xl border border-[#e2dbc8] bg-white/95 p-2 shadow-xl backdrop-blur-xl">
                 {ALL_PROGRAMS.map((prog) => (
                   <button
                     key={prog.id}
@@ -154,63 +179,101 @@ export function SubpageNavbar({
           </div>
 
           <button type="button" onClick={() => onNavigate('/impact')} className={linkClass('/impact')}>
-            Impact
-            {currentRoute === '/impact' && (
-              <span className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-[#4e7a25]" />
-            )}
+            <span
+              className={
+                currentRoute === '/impact'
+                  ? 'rounded-full bg-[#0d2316]/10 px-2.5 py-0.5 text-[#0d2316]'
+                  : ''
+              }
+            >
+              Impact
+            </span>
           </button>
 
-          <button type="button" onClick={() => onNavigate('/map')} className={linkClass('/map')}>
-            Map
-            {currentRoute === '/map' && (
-              <span className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-[#4e7a25]" />
-            )}
+          <button
+            type="button"
+            onClick={() => onNavigate('/our-reach')}
+            className={linkClass('/our-reach')}
+          >
+            <span
+              className={
+                currentRoute === '/our-reach'
+                  ? 'rounded-full bg-[#0d2316]/10 px-2.5 py-0.5 text-[#0d2316]'
+                  : ''
+              }
+            >
+              Our Reach
+            </span>
           </button>
 
           <button type="button" onClick={() => onNavigate('/gallery')} className={linkClass('/gallery')}>
-            Gallery
-            {currentRoute === '/gallery' && (
-              <span className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-[#4e7a25]" />
-            )}
+            <span
+              className={
+                currentRoute === '/gallery'
+                  ? 'rounded-full bg-[#0d2316]/10 px-2.5 py-0.5 text-[#0d2316]'
+                  : ''
+              }
+            >
+              Gallery
+            </span>
           </button>
 
           <button type="button" onClick={() => onNavigate('/events')} className={linkClass('/events')}>
-            Events
-            {currentRoute === '/events' && (
-              <span className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-[#4e7a25]" />
-            )}
+            <span
+              className={
+                currentRoute === '/events'
+                  ? 'rounded-full bg-[#0d2316]/10 px-2.5 py-0.5 text-[#0d2316]'
+                  : ''
+              }
+            >
+              Events
+            </span>
           </button>
 
           <button type="button" onClick={() => onNavigate('/awards')} className={linkClass('/awards')}>
-            Awards
-            {currentRoute === '/awards' && (
-              <span className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-[#4e7a25]" />
-            )}
+            <span
+              className={
+                currentRoute === '/awards'
+                  ? 'rounded-full bg-[#0d2316]/10 px-2.5 py-0.5 text-[#0d2316]'
+                  : ''
+              }
+            >
+              Awards
+            </span>
           </button>
 
           <button type="button" onClick={() => onNavigate('/contact')} className={linkClass('/contact')}>
-            Contact
-            {currentRoute === '/contact' && (
-              <span className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-[#4e7a25]" />
-            )}
+            <span
+              className={
+                currentRoute === '/contact'
+                  ? 'rounded-full bg-[#0d2316]/10 px-2.5 py-0.5 text-[#0d2316]'
+                  : ''
+              }
+            >
+              Contact
+            </span>
           </button>
         </nav>
 
         {/* Right Action Pill + Mobile Toggle */}
-        <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
           <button
             type="button"
-            onClick={() => onNavigate('/get-involved', 'tab=donate')}
-            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0d2316] px-3 py-1.5 text-[11px] font-bold text-white transition-colors hover:bg-[#193b27] sm:px-5 sm:py-2 sm:text-sm"
+            onClick={() => {
+              setMobileOpen(false);
+              onNavigate('/get-involved', 'tab=donate');
+            }}
+            className="group inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-[#0d2316] px-3 py-1.5 text-[11px] font-bold text-[#faf9f5] shadow-sm transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-[#193b27] active:scale-[0.97] sm:gap-1.5 sm:px-4 sm:py-2 sm:text-[13px]"
           >
             Donate Now
-            <ArrowRight className="h-3.5 w-3.5" />
+            <ArrowUpRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:h-3.5 sm:w-3.5" />
           </button>
 
           <button
             type="button"
+            aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((p) => !p)}
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#dcd6c4] bg-white text-[#142218] sm:h-9 sm:w-9 lg:hidden"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#142218]/20 bg-white/80 text-[#0d2316] backdrop-blur-xs transition-all hover:bg-white active:scale-[0.96] sm:h-9 sm:w-9 lg:hidden"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -218,46 +281,13 @@ export function SubpageNavbar({
         </div>
       </div>
 
-      {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="max-h-[75vh] overflow-y-auto border-t border-[#e5dfd0] bg-[#faf9f5] px-4 py-4 sm:px-5 lg:hidden">
-          <div className="grid grid-cols-2 gap-2">
-            {(
-              [
-                ['Home', '/'],
-                ['About Us', '/about'],
-                ['Programs', '/programs'],
-                ['Our Impact', '/impact'],
-                ['Satellite Map', '/map'],
-                ['Impact Gallery', '/gallery'],
-                ['Events & Drives', '/events'],
-                ['Awards', '/awards'],
-                ['Projects', '/projects'],
-                ['Stories', '/stories'],
-                ['Partners', '/partners'],
-                ['Get Involved', '/get-involved'],
-                ['Contact Us', '/contact'],
-              ] as const
-            ).map(([label, path]) => (
-              <button
-                key={path}
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  onNavigate(path);
-                }}
-                className={`rounded-xl px-3 py-2 text-left text-sm font-semibold ${
-                  currentRoute === path
-                    ? 'bg-[#0d2316] text-white'
-                    : 'border border-[#e7e2d3] bg-white text-[#142218]'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
+      <MobileMenuSheet
+        open={mobileOpen}
+        currentRoute={currentRoute}
+        onClose={() => setMobileOpen(false)}
+        onNavigate={onNavigate}
+        onDonate={() => onNavigate('/get-involved', 'tab=donate')}
+      />
     </header>
   );
 }

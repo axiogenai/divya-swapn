@@ -25,7 +25,7 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
           />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
+        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="max-w-xl">
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5f7d3a]">
               MUNICIPAL BODIES &amp; INSTITUTIONS
@@ -43,23 +43,23 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('/get-involved', 'tab=partner')}
-                className="inline-flex items-center gap-2 rounded-full bg-[#4c7c28] px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#3d651f]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#0d2316] px-6 py-2.5 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#193b27] active:scale-[0.98]"
               >
                 Partner With Us &rarr;
               </button>
               <button
                 type="button"
-                onClick={() => onNavigate('/map')}
-                className="inline-flex items-center rounded-full border border-[#d6cfbc] bg-white px-5 py-2.5 text-sm font-bold text-[#142218] hover:bg-[#f2efe4]"
+                onClick={() => onNavigate('/our-reach')}
+                className="inline-flex items-center rounded-full border border-[#dcd6c4] bg-white px-5 py-2.5 text-sm font-bold text-[#142218] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0d2316] hover:text-[#4e7a25] active:scale-[0.98]"
               >
-                Inspect Client Map
+                Explore Our Reach
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-12 sm:px-8 lg:px-10">
+      <section className="mx-auto w-full max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5f7d3a]">
@@ -70,7 +70,7 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
             </h2>
           </div>
           <span className="text-xs font-semibold text-[#58675c]">
-            Select any Maharashtra ULB to view on the Satellite Map
+            Select any partner city to view our work across Maharashtra
           </span>
         </div>
 
@@ -102,10 +102,10 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
                 {client.mapDistrictId && (
                   <button
                     type="button"
-                    onClick={() => onNavigate('/map')}
+                    onClick={() => onNavigate('/our-reach')}
                     className="mt-4 self-start text-xs font-bold text-[#4e7a25] hover:text-[#142218]"
                   >
-                    View District Hub on Map &rarr;
+                    View on Our Reach &rarr;
                   </button>
                 )}
               </div>

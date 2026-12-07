@@ -9,7 +9,7 @@ interface SubpageHeroProps {
   action?: ReactNode;
 }
 
-/** Shared curved dark-forest hero shell matching the subpage headers in reference */
+/** Shared vibrant sunlit botanical hero shell for photo-led subpages */
 export function SubpageHero({
   title,
   subtitle,
@@ -18,8 +18,10 @@ export function SubpageHero({
   action,
 }: SubpageHeroProps) {
   return (
-    <section className="relative overflow-clip bg-[#0d2316] text-white">
-      {/* Right-side blended photography */}
+    <section
+      className="relative overflow-clip bg-[#0d2316] text-white"
+    >
+      {/* Right-side photography smoothly blended into the sunlit azure-emerald gradient */}
       <div className="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-[56%]">
         <img
           src={image}
@@ -30,27 +32,27 @@ export function SubpageHero({
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(90deg, #0d2316 0%, rgba(13,35,22,0.88) 26%, rgba(13,35,22,0.28) 65%, rgba(13,35,22,0.12) 100%)',
+              'linear-gradient(90deg, #0d2316 0%, rgba(13,35,22,0.92) 26%, rgba(13,35,22,0.36) 65%, rgba(13,35,22,0.18) 100%)',
           }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(13,35,22,0.32) 0%, rgba(13,35,22,0.06) 55%, rgba(13,35,22,0.45) 100%)',
+              'linear-gradient(180deg, rgba(13,35,22,0.45) 0%, rgba(13,35,22,0.08) 55%, rgba(13,35,22,0.6) 100%)',
           }}
         />
       </div>
 
       {/* Foreground Copy */}
-      <div className="relative z-20 mx-auto max-w-6xl px-5 pb-20 pt-12 sm:px-8 sm:pb-24 sm:pt-14 lg:px-10 lg:pb-26 lg:pt-16">
-        <div className="max-w-lg">
+      <div className="relative z-20 mx-auto w-full max-w-[1440px] px-4 pb-20 pt-12 sm:px-6 sm:pb-24 sm:pt-14 lg:px-8 lg:pb-26 lg:pt-16">
+        <div className="max-w-xl">
           <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-[2.65rem]">
             <TextAnimation key={`title-${title}`} delay={0.04} divideBy="word">
               {title}
             </TextAnimation>
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-white/85 sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-white/90 sm:text-base">
             <TextAnimation key={`sub-${subtitle}`} delay={0.18} divideBy="word">
               {subtitle}
             </TextAnimation>
@@ -74,7 +76,7 @@ export function SubpageHero({
           <path
             d="M0 54C320 4 980 20 1440 60V96H0V54Z"
             fill="#477a32"
-            fillOpacity="0.4"
+            fillOpacity="0.45"
           />
           <path
             d="M0 64C340 16 1020 22 1440 66V96H0V64Z"

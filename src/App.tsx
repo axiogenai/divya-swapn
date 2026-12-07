@@ -107,7 +107,7 @@ export function App() {
 
         {route === '/awards' && <AwardsPage onNavigate={navigate} />}
 
-        {route === '/map' && (
+        {route === '/our-reach' && (
           <MaharashtraMapPage
             key={initialMapDistrict ?? 'all'}
             initialDistrict={initialMapDistrict}
@@ -128,6 +128,7 @@ export function App() {
       </main>
 
       <FooterCta
+        showClientele={route === '/'}
         onOpenVolunteer={() => navigate('/get-involved', 'tab=volunteer')}
         onOpenDonate={() => navigate('/get-involved', 'tab=donate')}
         onOpenPartner={() => navigate('/get-involved', 'tab=partner')}

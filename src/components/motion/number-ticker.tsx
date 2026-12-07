@@ -29,7 +29,7 @@ export interface NumberTickerProps {
 }
 
 const DIGIT_HEIGHT_EM = 1.28;
-const DIGITS = Array.from({ length: 10 }, (_, n) => n);
+const DIGITS = Array.from({ length: 20 }, (_, n) => n % 10);
 
 export function NumberTicker({
   value,
@@ -46,7 +46,7 @@ export function NumberTicker({
   format,
 }: NumberTickerProps) {
   const containerRef = useRef<HTMLSpanElement>(null);
-  const inView = useInView(containerRef, { once: true, amount: 0.6 });
+  const inView = useInView(containerRef, { once: true, amount: 0.25 });
   const [armed, setArmed] = useState(!startOnView);
 
   useEffect(() => {
@@ -102,10 +102,12 @@ export function NumberTicker({
             );
           }
           const digit = Number(char);
+          // Roll every digit through a full wheel cycle so '0's animate as smoothly as non-zero digits
+          const slot = armed ? 10 + digit : 0;
           return (
             <Digit
               key={id}
-              digit={armed ? digit : 0}
+              digit={slot}
               delay={entered ? 0 : i * stagger}
               duration={duration}
               blur={blur}
@@ -168,14 +170,14 @@ function Digit({
         animate={{ y: `-${digit * DIGIT_HEIGHT_EM}em` }}
         transition={
           reduce
-            ? { duration: 0 }
+            ? { duration: 0.35, delay, ease: EASE_OUT }
             : { duration, delay, ease: EASE_OUT }
         }
         className="absolute inset-x-0 top-0 flex flex-col items-center will-change-[transform,filter]"
       >
-        {DIGITS.map((n) => (
+        {DIGITS.map((n, idx) => (
           <span
-            key={n}
+            key={idx}
             className="flex h-[1.28em] items-center justify-center leading-none"
           >
             {n}
