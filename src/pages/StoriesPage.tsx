@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { SubpageHero } from '@/components/SubpageHero';
+import { SimpleSelect } from '@/components/ui/simple-select';
 import { type ProgramCategory } from '@/data/foundationData';
 import { loadAllStories, saveCustomStory } from '@/lib/foundationStore';
 
@@ -89,7 +90,7 @@ export function StoriesPage() {
               setComposerOpen((p) => !p);
               setSubmittedNotice(false);
             }}
-            className="rounded-full bg-[#0d2316] px-4 py-2 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#193b27] active:scale-[0.98]"
+            className="rounded-full bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-4 py-2 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25] active:scale-[0.98]"
           >
             + Share Your Story
           </button>
@@ -132,16 +133,13 @@ export function StoriesPage() {
                 onChange={(e) => setLocation(e.target.value)}
                 className="rounded-xl border border-[#dfd8c5] bg-[#faf8f3] px-3.5 py-2.5 text-xs outline-none focus:border-[#4e7a25]"
               />
-              <select
+              <SimpleSelect
                 value={category}
-                onChange={(e) => setCategory(e.target.value as ProgramCategory)}
-                className="rounded-xl border border-[#dfd8c5] bg-[#faf8f3] px-3.5 py-2.5 text-xs outline-none focus:border-[#4e7a25]"
-              >
-                <option value="Education">Education</option>
-                <option value="Healthcare">Healthcare</option>
-                <option value="Environment">Environment</option>
-                <option value="Community">Community</option>
-              </select>
+                onChange={(val) => setCategory(val as ProgramCategory)}
+                size="sm"
+                ariaLabel="Story category"
+                options={['Education', 'Healthcare', 'Environment', 'Community']}
+              />
             </div>
             <textarea
               rows={3}
@@ -161,7 +159,7 @@ export function StoriesPage() {
               </button>
               <button
                 type="submit"
-                className="rounded-full bg-[#0d2316] px-5 py-2 text-xs font-bold text-white transition-colors hover:bg-[#193b27]"
+                className="rounded-full bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-5 py-2 text-xs font-bold text-white transition-all hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25]"
               >
                 Publish Story
               </button>

@@ -1,10 +1,8 @@
 import { useEffect, useState, type MouseEvent } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { OrganicWave } from './BrandMark';
 import RidgelineDitherFooter from '@/components/ui/ridgeline-dither-footer';
 import { FlipText } from '@/components/ui/flip-text';
 import { DisplayTextReveal } from '@/components/ui/display-text-reveal';
-import { CylinderCarousel } from '@/components/ui/cylinder-carousel';
 import { CLIENTELE_LOGOS } from '@/data/foundationData';
 import { normalizeRoute, type RoutePath } from '@/lib/router';
 
@@ -12,9 +10,6 @@ const FOOTER_DISPLAY_WORD = ['Divyaswapn'];
 
 interface FooterCtaProps {
   showClientele?: boolean;
-  onOpenVolunteer: () => void;
-  onOpenDonate: () => void;
-  onOpenPartner: () => void;
   onNavigate?: (to: RoutePath, query?: string) => void;
 }
 
@@ -62,9 +57,6 @@ function AnimatedAxiogenCredit() {
 
 export function FooterCta({
   showClientele = false,
-  onOpenVolunteer,
-  onOpenDonate,
-  onOpenPartner,
   onNavigate,
 }: FooterCtaProps) {
   const handleInternalLink = (e: MouseEvent<HTMLDivElement>) => {
@@ -114,83 +106,73 @@ export function FooterCta({
             </div>
           </div>
 
-          <div className="mt-2 w-full">
-            <CylinderCarousel images={CLIENTELE_LOGOS} fadeColor="#faf9f5" />
+          <div className="relative mt-6 w-full overflow-hidden py-3">
+            {/* Soft edge fades matching #faf9f5 */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#faf9f5] to-transparent sm:w-20"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#faf9f5] to-transparent sm:w-20"
+            />
+
+            <div className="group flex overflow-hidden">
+              {[0, 1].map((dup) => (
+                <div
+                  key={`clientele-track-${dup}`}
+                  aria-hidden={dup === 1}
+                  className="animate-marquee-left flex shrink-0 items-center gap-8 pr-8 group-hover:[animation-play-state:paused] sm:gap-12 sm:pr-12"
+                >
+                  {CLIENTELE_LOGOS.map((item, idx) => (
+                    <div
+                      key={`${item.id}-${dup}-${idx}`}
+                      className="flex h-20 w-36 shrink-0 items-center justify-center sm:h-24 sm:w-44 md:h-[104px] md:w-48"
+                    >
+                      <img
+                        src={item.src}
+                        alt={item.alt}
+                        title={item.alt}
+                        loading="eager"
+                        decoding="async"
+                        draggable={false}
+                        className="max-h-full max-w-full object-contain transition-transform duration-200 hover:scale-105"
+                      />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       )}
 
-      {/* Deep Forest Heritage CTA Band (Under Clientele) */}
-      <section className="relative overflow-clip bg-[#0d2316] text-white">
-        <svg
-          viewBox="0 0 1440 200"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 h-full w-full select-none"
-          aria-hidden="true"
-        >
-          <path
-            d="M0 135C260 95 490 155 790 185V200H0V135Z"
-            fill="#1b4623"
-            fillOpacity="0.48"
-          />
-          <path
-            d="M980 200C1150 155 1300 105 1440 65V200H980Z"
-            fill="#26592d"
-            fillOpacity="0.45"
-          />
-        </svg>
-
-        <OrganicWave fill="#faf9f5" flip withAccent className="relative z-10 -mt-px" />
-
-        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 pb-8 pt-6 sm:px-6 sm:pb-10 sm:pt-10 lg:px-8">
-          <div className="flex flex-col justify-between gap-5 text-center sm:text-left lg:flex-row lg:items-center lg:gap-6">
-            <div>
-              <h2 className="text-[1.65rem] font-extrabold leading-tight tracking-tight text-white sm:text-[2rem]">
-                Be a Part of the Change
-              </h2>
-              <p className="mx-auto mt-1.5 max-w-md text-sm text-white/85 sm:mx-0 sm:max-w-none sm:text-[15px]">
-                Volunteer. Donate. Partner with us for a better tomorrow.
-              </p>
-            </div>
-
-            <div className="grid w-full grid-cols-2 gap-2.5 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-3">
-              <button
-                type="button"
-                onClick={onOpenDonate}
-                className="group col-span-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#b2dc52] px-6 py-3 text-sm font-bold text-[#102417] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#a3ce42] active:scale-[0.98] sm:w-auto sm:py-2.5"
-              >
-                Donate
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </button>
-
-              <button
-                type="button"
-                onClick={onOpenVolunteer}
-                className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/35 bg-white/10 px-4 py-2.5 text-sm font-bold text-white backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/20 active:scale-[0.98] sm:w-auto sm:px-5"
-              >
-                Volunteer
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </button>
-
-              <button
-                type="button"
-                onClick={onOpenPartner}
-                className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/35 bg-white/10 px-4 py-2.5 text-sm font-bold text-white backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/20 active:scale-[0.98] sm:w-auto sm:px-5"
-              >
-                Partner
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <OrganicWave fill="#faf9f5" withAccent className="relative z-10 -mb-px" />
-      </section>
-
       {/* Interactive Ridgeline Dither Footer */}
-      <div onClickCapture={handleInternalLink}>
+      <div onClickCapture={handleInternalLink} className="relative">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-5 z-10 mx-auto flex max-w-[1440px] items-center px-4 sm:top-8 sm:px-6 lg:px-8"
+        >
+          <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#d6ceb9] to-[#d6ceb9]" />
+          <div className="mx-4 flex items-center gap-3.5 text-[#78705e]">
+            <span className="h-1.5 w-1.5 rounded-full bg-current" />
+            <svg
+              width="24"
+              height="14"
+              viewBox="0 0 24 14"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M2 11.5C6.2 5.2 9.8 2.5 12 2.5C14.2 2.5 17.8 5.2 22 11.5C18.4 8.6 15.1 7.1 12 7.1C8.9 7.1 5.6 8.6 2 11.5Z"
+                fill="currentColor"
+              />
+            </svg>
+            <span className="h-1.5 w-1.5 rounded-full bg-current" />
+          </div>
+          <div className="h-px flex-1 bg-gradient-to-l from-transparent via-[#d6ceb9] to-[#d6ceb9]" />
+        </div>
         <RidgelineDitherFooter
           name="Divyaswapn Foundation"
           brandHref="/"

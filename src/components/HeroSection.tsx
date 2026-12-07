@@ -91,7 +91,7 @@ export function HeroSection({
           <button
             type="button"
             onClick={() => onNavigate('/programs')}
-            className="group inline-flex items-center gap-2 rounded-full bg-[#0d2316] px-7 py-3.5 text-sm font-bold text-[#faf9f5] shadow-sm transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-[#193826] active:scale-[0.98]"
+            className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-7 py-3.5 text-sm font-bold text-[#faf9f5] shadow-sm transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25] active:scale-[0.98]"
           >
             Explore Programs
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />

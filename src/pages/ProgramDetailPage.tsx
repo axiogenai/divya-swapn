@@ -133,7 +133,7 @@ export function ProgramDetailPage({
                   <button
                     type="button"
                     onClick={() => setReceipt(null)}
-                    className="mt-4 rounded-full bg-[#0d2316] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#193b27]"
+                    className="mt-4 rounded-full bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-4 py-2 text-xs font-bold text-white transition-all hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25]"
                   >
                     Make Another Pledge
                   </button>
@@ -148,7 +148,7 @@ export function ProgramDetailPage({
                         onClick={() => setFreq(mode)}
                         className={`rounded-full py-1.5 text-xs font-bold transition-colors ${
                           freq === mode
-                            ? 'bg-[#0d2316] text-white'
+                            ? 'bg-gradient-to-r from-[#2e5a20] to-[#4e7a25] text-white'
                             : 'text-[#455449] hover:text-[#142218]'
                         }`}
                       >
@@ -194,7 +194,7 @@ export function ProgramDetailPage({
 
                   <button
                     type="submit"
-                    className="w-full rounded-full bg-[#0d2316] px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#193b27] active:scale-[0.98]"
+                    className="w-full rounded-full bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25] active:scale-[0.98]"
                   >
                     Contribute &middot; ₹{amount.toLocaleString('en-IN')} &rarr;
                   </button>

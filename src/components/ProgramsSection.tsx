@@ -119,7 +119,7 @@ export function ProgramsSection({
                       <span className="text-[11px] font-semibold text-[#d7ebb0]">
                         {program.beneficiaries} &middot; {program.locations}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#b2dc52] px-4 py-1.5 text-xs font-bold text-[#102417] transition-all duration-200 group-hover:bg-[#a3ce42] group-hover:translate-x-0.5">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-4 py-1.5 text-xs font-bold text-white transition-all duration-200 group-hover:translate-x-0.5 group-hover:from-[#264b1a] group-hover:via-[#42691e] group-hover:to-[#507b25]">
                         Explore Pillar
                         <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                       </span>

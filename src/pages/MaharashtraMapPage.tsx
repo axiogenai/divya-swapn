@@ -854,7 +854,7 @@ export function MaharashtraMapPage({
               onClick={handleResetView}
               className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-all duration-200 active:scale-[0.97] ${
                 selectedDistrict
-                  ? 'border-[#0d2316] bg-[#0d2316] text-white hover:bg-[#193b27]'
+                  ? 'border-[#4e7a25] bg-gradient-to-r from-[#2e5a20] to-[#4e7a25] text-white hover:from-[#264b1a] hover:to-[#42691e]'
                   : 'border-[#dcd6c4] bg-white text-[#142218] hover:border-[#0d2316] hover:text-[#4e7a25]'
               }`}
             >
@@ -1371,7 +1371,7 @@ export function MaharashtraMapPage({
                         districtMunicipalities.length > 0 ? 'tab=volunteer' : 'tab=partner',
                       )
                     }
-                    className="group inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-[#0d2316] px-3 py-2 text-[11px] font-bold text-white transition-colors hover:bg-[#193b27]"
+                    className="group inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-3 py-2 text-[11px] font-bold text-white transition-all hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25]"
                   >
                     {districtMunicipalities.length > 0 ? 'Join Hub' : 'Partner Here'}
                     <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
@@ -1523,7 +1523,7 @@ export function MaharashtraMapPage({
                   <button
                     type="button"
                     onClick={() => onNavigate('/get-involved', 'tab=partner')}
-                    className="group inline-flex items-center gap-1.5 rounded-full bg-[#0d2316] px-5 py-2.5 text-xs font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-[#193b27] active:scale-[0.98]"
+                    className="group inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-5 py-2.5 text-xs font-bold text-white transition-all hover:-translate-y-0.5 hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25] active:scale-[0.98]"
                   >
                     Partner in {selectedDistrict.name}
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -1583,7 +1583,7 @@ export function MaharashtraMapPage({
                 <button
                   type="button"
                   onClick={() => onNavigate('/get-involved', 'tab=partner')}
-                  className="group inline-flex items-center gap-1.5 rounded-full bg-[#0d2316] px-5 py-2.5 text-xs font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-[#193b27] active:scale-[0.98]"
+                  className="group inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-5 py-2.5 text-xs font-bold text-white transition-all hover:-translate-y-0.5 hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25] active:scale-[0.98]"
                 >
                   Partner in {selectedDistrict.name}
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -1603,7 +1603,7 @@ export function MaharashtraMapPage({
                       onClick={() => setSelectedSiteState(s)}
                       className={`rounded-full px-3.5 py-1 text-xs font-bold transition-all active:scale-[0.97] ${
                         s.id === selectedSite.id
-                          ? 'bg-[#0d2316] text-white'
+                          ? 'bg-gradient-to-r from-[#2e5a20] to-[#4e7a25] text-white'
                           : 'border border-[#dcd6c4] bg-white text-[#142218] hover:border-[#0d2316]'
                       }`}
                     >
@@ -1716,7 +1716,7 @@ export function MaharashtraMapPage({
                   <button
                     type="button"
                     onClick={() => onNavigate('/get-involved', 'tab=volunteer')}
-                    className="group inline-flex items-center gap-1.5 rounded-full bg-[#0d2316] px-5 py-2.5 text-xs font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-[#193b27] active:scale-[0.98]"
+                    className="group inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-5 py-2.5 text-xs font-bold text-white transition-all hover:-translate-y-0.5 hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25] active:scale-[0.98]"
                   >
                     Volunteer Here
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />

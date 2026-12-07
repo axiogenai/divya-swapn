@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { SubpageHero } from '@/components/SubpageHero';
+import { SimpleSelect } from '@/components/ui/simple-select';
 import { ALL_PROJECTS, type ProjectItem } from '@/data/foundationData';
 import { saveVolunteer } from '@/lib/foundationStore';
 import type { RoutePath } from '@/lib/router';
@@ -129,7 +130,7 @@ export function ProjectDetailPage({
                   <button
                     type="button"
                     onClick={() => setJoined(false)}
-                    className="mt-4 rounded-full bg-[#0d2316] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#193b27]"
+                    className="mt-4 rounded-full bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-4 py-2 text-xs font-bold text-white transition-all hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25]"
                   >
                     Register Another Volunteer
                   </button>
@@ -163,20 +164,21 @@ export function ProjectDetailPage({
                       onChange={(e) => setVolCity(e.target.value)}
                       className="rounded-xl border border-[#dfd8c5] bg-[#faf9f5] px-3.5 py-2.5 text-sm outline-none focus:border-[#4e7a25]"
                     />
-                    <select
+                    <SimpleSelect
                       value={volAvail}
-                      onChange={(e) => setVolAvail(e.target.value)}
-                      className="rounded-xl border border-[#dfd8c5] bg-[#faf9f5] px-3.5 py-2.5 text-sm outline-none focus:border-[#4e7a25]"
-                    >
-                      <option>Weekends (Sat–Sun)</option>
-                      <option>Weekdays Flexible</option>
-                      <option>Monthly Camps</option>
-                    </select>
+                      onChange={setVolAvail}
+                      ariaLabel="Volunteer availability"
+                      options={[
+                        'Weekends (Sat–Sun)',
+                        'Weekdays Flexible',
+                        'Monthly Camps',
+                      ]}
+                    />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full rounded-full bg-[#0d2316] px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#193b27] active:scale-[0.98]"
+                    className="w-full rounded-full bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25] active:scale-[0.98]"
                   >
                     Join Initiative Roster &rarr;
                   </button>

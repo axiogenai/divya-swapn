@@ -222,7 +222,7 @@ export function MobileMenuSheet({
                 onClose();
                 onDonate();
               }}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#0d2316] py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-white shadow-sm transition-colors hover:bg-[#193b27] active:scale-[0.98]"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-white shadow-sm transition-all hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25] active:scale-[0.98]"
             >
               <HeartHandshake className="h-4 w-4 text-[#b2dc52]" />
               Donate Now

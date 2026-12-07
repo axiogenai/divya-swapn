@@ -20,7 +20,7 @@ export function ProjectsSection({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="mx-auto w-full max-w-[1440px] px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-14 lg:px-8"
+      className="mx-auto w-full max-w-[1440px] px-4 pb-12 pt-10 sm:px-6 sm:pb-14 sm:pt-12 lg:px-8"
     >
       {/* Editorial Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -55,17 +55,17 @@ export function ProjectsSection({
           }}
           role="button"
           tabIndex={0}
-          className="group mt-9 grid cursor-pointer items-center gap-7 lg:grid-cols-12 lg:gap-12"
+          className="group mt-7 grid cursor-pointer items-center gap-6 lg:grid-cols-12 lg:gap-10"
         >
-          <div className="overflow-hidden rounded-[24px] border border-[#e6e0cf] bg-[#efebe0] lg:col-span-7">
+          <div className="overflow-hidden rounded-2xl border border-[#e6e0cf] bg-[#efebe0] lg:col-span-6">
             <img
               src={featuredProject.image}
               alt={featuredProject.title}
-              className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              className="h-[220px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] sm:h-[250px] lg:h-[270px]"
             />
           </div>
 
-          <div className="text-left lg:col-span-5">
+          <div className="text-left lg:col-span-6">
             <p className="text-xs font-bold uppercase tracking-wider text-[#5f7d3a]">
               {featuredProject.location}
             </p>
@@ -87,7 +87,7 @@ export function ProjectsSection({
       )}
 
       {/* Two Secondary Stories Flowing Directly on Open Canvas */}
-      <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-10">
+      <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
         {secondaryProjects.map((project) => (
           <div
             key={project.id}
@@ -106,11 +106,11 @@ export function ProjectsSection({
               <img
                 src={project.image}
                 alt={project.title}
-                className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                className="h-[190px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] sm:h-[210px] lg:h-[220px]"
               />
             </div>
 
-            <div className="mt-4">
+            <div className="mt-3.5">
               <div className="flex items-center justify-between gap-3">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#5f7d3a]">
                   {project.location}
@@ -119,10 +119,10 @@ export function ProjectsSection({
                   {project.impactMetric}
                 </span>
               </div>
-              <h3 className="mt-1.5 text-xl font-extrabold tracking-tight text-[#142218] transition-colors group-hover:text-[#4e7a25]">
+              <h3 className="mt-1 text-lg font-extrabold tracking-tight text-[#142218] transition-colors group-hover:text-[#4e7a25] sm:text-xl">
                 {project.titleLine1} {project.titleLine2}
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#4e5d52]">
+              <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-[#4e5d52]">
                 {project.summary}
               </p>
             </div>

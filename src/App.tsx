@@ -129,9 +129,6 @@ export function App() {
 
       <FooterCta
         showClientele={route === '/'}
-        onOpenVolunteer={() => navigate('/get-involved', 'tab=volunteer')}
-        onOpenDonate={() => navigate('/get-involved', 'tab=donate')}
-        onOpenPartner={() => navigate('/get-involved', 'tab=partner')}
         onNavigate={navigate}
       />
     </div>

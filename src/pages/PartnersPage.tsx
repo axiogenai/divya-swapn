@@ -43,7 +43,7 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('/get-involved', 'tab=partner')}
-                className="inline-flex items-center gap-2 rounded-full bg-[#0d2316] px-6 py-2.5 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#193b27] active:scale-[0.98]"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-6 py-2.5 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25] active:scale-[0.98]"
               >
                 Partner With Us &rarr;
               </button>

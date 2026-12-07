@@ -211,7 +211,7 @@ export function ProgramsPage({ onSelectProgram, onNavigate }: ProgramsPageProps)
           <button
             type="button"
             onClick={() => onNavigate('/get-involved', 'tab=donate')}
-            className="mt-5 rounded-full bg-[#b2dc52] px-6 py-2.5 text-sm font-bold text-[#102417] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#a3ce42] active:scale-[0.98]"
+            className="mt-5 rounded-full border border-white/20 bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-6 py-2.5 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25] active:scale-[0.98]"
           >
             Support Our Programs &rarr;
           </button>

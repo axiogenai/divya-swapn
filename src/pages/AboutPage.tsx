@@ -171,7 +171,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               <button
                 type="button"
                 onClick={() => setExpandedStory((prev) => !prev)}
-                className="inline-flex items-center gap-2 rounded-full bg-[#0d2316] px-6 py-2.5 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#193b27] active:scale-[0.98] sm:text-sm"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-6 py-2.5 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25] active:scale-[0.98] sm:text-sm"
               >
                 {expandedStory ? 'Show Less' : 'What We Do →'}
               </button>
@@ -448,7 +448,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                     onClick={() => setActiveJourneyPhase(idx)}
                     className={`rounded-full border px-3 py-1 text-[11px] font-bold tracking-wide transition-all duration-200 active:scale-[0.97] ${
                       isActive
-                        ? 'border-[#b2dc52] bg-[#b2dc52] text-[#0d2316] shadow-xs'
+                        ? 'border-white/25 bg-gradient-to-r from-[#2e5a20] to-[#4e7a25] text-white shadow-xs'
                         : 'border-white/25 bg-[#0d2316]/65 text-white/90 backdrop-blur-xs hover:border-[#b2dc52]/60 hover:bg-[#0d2316]/90'
                     }`}
                   >

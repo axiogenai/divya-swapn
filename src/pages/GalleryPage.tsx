@@ -43,7 +43,7 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
           <button
             type="button"
             onClick={() => onNavigate('/our-reach')}
-            className="inline-flex items-center rounded-full bg-[#b2dc52] px-5 py-2.5 text-sm font-bold text-[#102417] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#a3ce42] active:scale-[0.98]"
+            className="inline-flex items-center rounded-full border border-white/20 bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25] active:scale-[0.98]"
           >
             Explore Our Reach
           </button>
@@ -102,7 +102,7 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
             <button
               type="button"
               onClick={() => setFilter('All')}
-              className="mt-5 rounded-full bg-[#0d2316] px-5 py-2 text-xs font-bold text-white transition-all hover:bg-[#193b27]"
+              className="mt-5 rounded-full bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-5 py-2 text-xs font-bold text-white transition-all hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25]"
             >
               Browse All Highlights
             </button>
@@ -330,7 +330,7 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
                       setActiveItem(null);
                       onNavigate('/our-reach', `district=${encodeURIComponent(targetDistrict)}`);
                     }}
-                    className="rounded-full bg-[#0d2316] px-5 py-2 text-xs font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-[#193b27] active:scale-[0.98]"
+                    className="rounded-full bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-5 py-2 text-xs font-bold text-white transition-all hover:-translate-y-0.5 hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25] active:scale-[0.98]"
                   >
                     View on Our Reach &rarr;
                   </button>

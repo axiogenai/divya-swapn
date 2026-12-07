@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Check, Copy, X } from 'lucide-react';
+import { X } from 'lucide-react';
+import { AwardMorphCard } from '@/components/ui/award-morph-card';
 import { SubpageGradientHero } from '@/components/SubpageGradientHero';
 import { GradientPatternOverlay } from '@/components/GradientPatternOverlay';
 import { NumberTicker } from '@/components/motion/number-ticker';
@@ -19,6 +20,36 @@ const AWARD_FILTERS: AwardFilter[] = [
   'Environment',
   'Accreditation',
 ];
+
+const RECOGNITION_LEDGER = [
+  {
+    index: '01',
+    kicker: 'Distinctions',
+    value: 6,
+    suffix: '+',
+    caption: 'State & civic honors conferred',
+  },
+  {
+    index: '02',
+    kicker: 'Compliance',
+    staticValue: '80G & 12A',
+    caption: 'Approved statutory tax exemption',
+  },
+  {
+    index: '03',
+    kicker: 'Audited Outcome',
+    value: 96,
+    suffix: '%',
+    caption: 'Girl scholar retention rate',
+  },
+  {
+    index: '04',
+    kicker: 'Field Presence',
+    value: 9,
+    valueSuffixText: ' Districts',
+    caption: 'GPS-logged operational reach',
+  },
+] as const;
 
 export function AwardsPage({ onNavigate }: AwardsPageProps) {
   const [filter, setFilter] = useState<AwardFilter>('All');
@@ -48,7 +79,7 @@ export function AwardsPage({ onNavigate }: AwardsPageProps) {
           <button
             type="button"
             onClick={() => onNavigate('/partners')}
-            className="rounded-full bg-[#b2dc52] px-5 py-2.5 text-sm font-bold text-[#102417] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#a3ce42] active:scale-[0.98]"
+            className="rounded-full border border-white/20 bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25] active:scale-[0.98]"
           >
             CSR &amp; Institutional Partners
           </button>
@@ -56,40 +87,48 @@ export function AwardsPage({ onNavigate }: AwardsPageProps) {
       </SubpageGradientHero>
 
       <section className="mx-auto w-full max-w-[1440px] px-4 py-10 sm:px-6 lg:px-8">
-        {/* Verification Metrics Row */}
-        <div className="mb-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <div className="rounded-2xl border border-[#e6e0cf] bg-[#f5f2e8] p-5 text-center">
-            <div className="text-2xl font-extrabold text-[#142218] sm:text-3xl">
-              <NumberTicker value={6} suffix="+" startOnView={false} />
+        {/* Editorial Recognition Ledger */}
+        <div className="mb-10 grid grid-cols-1 gap-y-7 border-y border-[#142218]/15 py-6 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4 lg:gap-x-0 lg:py-7">
+          {RECOGNITION_LEDGER.map((item, idx) => (
+            <div
+              key={item.index}
+              className={`group min-w-0 ${
+                idx > 0
+                  ? 'lg:border-l lg:border-[#142218]/12 lg:pl-8'
+                  : ''
+              } ${idx < RECOGNITION_LEDGER.length - 1 ? 'lg:pr-8' : ''}`}
+            >
+              <div className="flex items-baseline gap-2.5">
+                <span className="font-mono text-[10px] tracking-[0.2em] text-[#8a826f]">
+                  {item.index}
+                </span>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#5c6a5e]">
+                  {item.kicker}
+                </span>
+              </div>
+
+              <div className="mt-3 font-serif text-[clamp(1.85rem,2.6vw,2.5rem)] font-normal leading-none tracking-[-0.025em] tabular-nums text-[#142218]">
+                {'staticValue' in item ? (
+                  item.staticValue
+                ) : (
+                  <>
+                    <NumberTicker
+                      value={item.value}
+                      suffix={'suffix' in item ? item.suffix : ''}
+                      startOnView={false}
+                    />
+                    {'valueSuffixText' in item ? item.valueSuffixText : null}
+                  </>
+                )}
+              </div>
+
+              <div className="mt-3.5 h-px w-6 bg-[#4e7a25]/40 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-12 group-hover:bg-[#4e7a25]" />
+
+              <p className="mt-2.5 text-[13px] leading-snug text-[#4d5b50]">
+                {item.caption}
+              </p>
             </div>
-            <p className="mt-1 text-xs font-semibold text-[#4f5d53]">
-              State &amp; Civic Distinctions
-            </p>
-          </div>
-          <div className="rounded-2xl border border-[#e6e0cf] bg-[#f5f2e8] p-5 text-center">
-            <div className="text-2xl font-extrabold text-[#142218] sm:text-3xl">
-              80G &amp; 12A
-            </div>
-            <p className="mt-1 text-xs font-semibold text-[#4f5d53]">
-              Approved Tax Exemption
-            </p>
-          </div>
-          <div className="rounded-2xl border border-[#e6e0cf] bg-[#f5f2e8] p-5 text-center">
-            <div className="text-2xl font-extrabold text-[#142218] sm:text-3xl">
-              <NumberTicker value={96} suffix="%" startOnView={false} />
-            </div>
-            <p className="mt-1 text-xs font-semibold text-[#4f5d53]">
-              Girl Scholar Retention Audited
-            </p>
-          </div>
-          <div className="rounded-2xl border border-[#e6e0cf] bg-[#f5f2e8] p-5 text-center">
-            <div className="text-2xl font-extrabold text-[#142218] sm:text-3xl">
-              <NumberTicker value={9} startOnView={false} /> Districts
-            </div>
-            <p className="mt-1 text-xs font-semibold text-[#4f5d53]">
-              GPS-Logged Field Presence
-            </p>
-          </div>
+          ))}
         </div>
 
         {/* Clean Editorial Tab Strip */}
@@ -119,117 +158,17 @@ export function AwardsPage({ onNavigate }: AwardsPageProps) {
           </span>
         </div>
 
-        {/* Gradient Award Cards (Typographic Index Plaques — Zero Icon Clutter) */}
+        {/* Interactive Morph Award Cards */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filteredAwards.map((award, idx) => {
-            const isLightGradient = award.id === 'aw-tax-exempt';
-            const ordinal = String(idx + 1).padStart(2, '0');
-
-            return (
-              <article
-                key={award.id}
-                className="flex flex-col justify-between overflow-hidden rounded-3xl border border-[#e4ddca] bg-white"
-              >
-                <div
-                  style={{ background: award.gradientStyle }}
-                  className="relative flex min-h-[188px] flex-col justify-between p-6"
-                >
-                  <GradientPatternOverlay
-                    pattern="orbit"
-                    tone={isLightGradient ? 'light' : 'dark'}
-                  />
-
-                  <div className="relative z-10 flex items-start justify-between gap-3">
-                    <span
-                      className={`font-mono text-xs font-bold tracking-widest ${
-                        isLightGradient ? 'text-[#446d23]' : 'text-[#b2dc52]'
-                      }`}
-                    >
-                      {ordinal} &middot; {award.year}
-                    </span>
-
-                    <span
-                      className={`rounded-full px-3 py-0.5 text-[11px] font-bold ${
-                        isLightGradient
-                          ? 'bg-[#142218]/10 text-[#142218]'
-                          : 'border border-white/20 bg-black/25 text-white'
-                      }`}
-                    >
-                      {award.category}
-                    </span>
-                  </div>
-
-                  <div className="relative z-10 mt-6">
-                    <p
-                      className={`text-[11px] font-bold uppercase tracking-wider ${
-                        isLightGradient ? 'text-[#446d23]' : 'text-[#b2dc52]'
-                      }`}
-                    >
-                      {award.issuer}
-                    </p>
-                    <h2
-                      className={`mt-1 text-lg font-extrabold leading-snug tracking-tight ${
-                        isLightGradient ? 'text-[#142218]' : 'text-white'
-                      }`}
-                    >
-                      {award.title}
-                    </h2>
-                  </div>
-                </div>
-
-                <div className="flex flex-1 flex-col justify-between p-6">
-                  <div>
-                    <div className="mb-3 flex items-center justify-between gap-2 text-xs text-[#58675c]">
-                      <span className="font-medium">{award.location}</span>
-                      <span className="rounded bg-[#f3f0e4] px-2 py-0.5 font-mono text-[10px] font-bold text-[#142218]">
-                        {award.citationNo}
-                      </span>
-                    </div>
-
-                    <p className="text-sm leading-relaxed text-[#2d3d32]">
-                      {award.summary}
-                    </p>
-
-                    <ul className="mt-4 space-y-1.5 border-l border-[#d8e0c7] pl-3.5">
-                      {award.highlights.map((h) => (
-                        <li key={h} className="text-xs leading-relaxed text-[#3b4b40]">
-                          {h}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="mt-5 flex items-center justify-between border-t border-[#efeadd] pt-4">
-                    <button
-                      type="button"
-                      onClick={() => handleCopyCitation(award)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#55645a] hover:text-[#142218]"
-                    >
-                      {copiedId === award.id ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-[#4e7a25]" />
-                          Copied
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" />
-                          Copy ID
-                        </>
-                      )}
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setActiveAward(award)}
-                      className="rounded-full bg-[#0d2316] px-4 py-1.5 text-xs font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#193b27] active:scale-[0.98]"
-                    >
-                      Inspect Citation &rarr;
-                    </button>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+          {filteredAwards.map((award) => (
+            <AwardMorphCard
+              key={award.id}
+              award={award}
+              copied={copiedId === award.id}
+              onCopyCitation={handleCopyCitation}
+              onInspect={setActiveAward}
+            />
+          ))}
         </div>
       </section>
 
@@ -323,7 +262,7 @@ export function AwardsPage({ onNavigate }: AwardsPageProps) {
                 <button
                   type="button"
                   onClick={() => setActiveAward(null)}
-                  className="rounded-full bg-[#0d2316] px-5 py-2 text-xs font-bold text-white transition-colors hover:bg-[#193b27]"
+                  className="rounded-full bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-5 py-2 text-xs font-bold text-white transition-all hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25]"
                 >
                   Close
                 </button>
