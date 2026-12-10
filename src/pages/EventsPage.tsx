@@ -223,7 +223,7 @@ export function EventsPage({ onNavigate }: EventsPageProps) {
 
         {/* Status Tabs + Month Index */}
         <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#e5e0d0] pb-3.5 lg:flex-row lg:items-center">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div className="flex items-center gap-3.5 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-5">
             {EVENT_FILTERS.map((status) => {
               const active = filter === status;
               return (
@@ -231,7 +231,7 @@ export function EventsPage({ onNavigate }: EventsPageProps) {
                   key={status}
                   type="button"
                   onClick={() => setFilter(status)}
-                  className={`border-b-2 pb-1.5 text-xs font-semibold tracking-wide transition-colors duration-150 active:scale-[0.985] sm:text-sm ${
+                  className={`shrink-0 border-b-2 pb-1.5 text-[11.5px] font-semibold tracking-wide transition-colors duration-150 active:scale-[0.985] sm:text-sm ${
                     active
                       ? 'border-[#142218] text-[#142218]'
                       : 'border-transparent text-[#607064] hover:text-[#142218]'
@@ -313,7 +313,7 @@ export function EventsPage({ onNavigate }: EventsPageProps) {
                 return (
                   <article className="group grid grid-cols-1 overflow-hidden rounded-3xl border border-[#dcd4c0] bg-white shadow-[0_24px_56px_-26px_rgba(20,34,24,0.18)] lg:grid-cols-12">
                     {/* Left Photo Canvas */}
-                    <div className="relative min-h-[260px] overflow-hidden sm:min-h-[320px] lg:col-span-5 lg:min-h-full">
+                    <div className="relative min-h-[260px] min-w-0 overflow-hidden sm:min-h-[320px] lg:col-span-5 lg:min-h-full">
                       <img
                         src={getEventImage(featuredEvent.id)}
                         alt={featuredEvent.title}
@@ -354,7 +354,7 @@ export function EventsPage({ onNavigate }: EventsPageProps) {
                     </div>
 
                     {/* Right Editorial Details */}
-                    <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
+                    <div className="flex min-w-0 flex-col justify-between p-5 sm:p-8 lg:col-span-7">
                       <div>
                         <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#5c6e60]">
                           {featuredEvent.type} &middot; {featuredEvent.category}

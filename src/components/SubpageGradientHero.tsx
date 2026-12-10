@@ -53,7 +53,7 @@ export function SubpageGradientHero({
 
       <div className="relative z-20 mx-auto w-full max-w-[1440px] px-4 pb-24 pt-12 sm:px-6 sm:pb-28 sm:pt-14 lg:px-8">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
+          <div className="min-w-0 max-w-2xl">
             <div className="mb-3 flex flex-wrap items-center gap-3 text-[11px] font-bold uppercase tracking-[0.16em] text-[#b2dc52]">
               <span>{eyebrow}</span>
               {badge && (
@@ -67,7 +67,7 @@ export function SubpageGradientHero({
                 </>
               )}
             </div>
-            <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-[2.75rem]">
+            <h1 className="break-words text-[clamp(1.65rem,5vw,2.75rem)] font-extrabold tracking-tight text-white">
               <TextAnimation key={`grad-title-${title}`} delay={0.04} divideBy="word">
                 {title}
               </TextAnimation>

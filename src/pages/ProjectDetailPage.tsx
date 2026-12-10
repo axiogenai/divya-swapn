@@ -59,7 +59,7 @@ export function ProjectDetailPage({
       <section className="mx-auto w-full max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid items-start gap-10 lg:grid-cols-12">
           {/* Left Field Overview & Objectives */}
-          <div className="space-y-8 lg:col-span-7">
+          <div className="min-w-0 space-y-8 lg:col-span-7">
             <div className="overflow-hidden rounded-3xl border border-[#e6e0cf] bg-white">
               <img
                 src={project.image}
@@ -83,7 +83,7 @@ export function ProjectDetailPage({
             </div>
 
             <div>
-              <h2 className="text-2xl font-extrabold text-[#142218]">
+              <h2 className="break-words text-[clamp(1.25rem,4vw,1.5rem)] font-extrabold text-[#142218]">
                 Initiative Overview
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#46554b] sm:text-base">
@@ -109,7 +109,7 @@ export function ProjectDetailPage({
           </div>
 
           {/* Right Interactive Volunteer Join Form */}
-          <aside className="lg:sticky lg:top-24 lg:col-span-5">
+          <aside className="min-w-0 lg:sticky lg:top-24 lg:col-span-5">
             <div className="rounded-3xl border border-[#e6e0cf] bg-white p-6 shadow-xs sm:p-7">
               <h3 className="text-lg font-extrabold text-[#142218]">
                 Volunteer for This Initiative

@@ -144,11 +144,11 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             />
           </div>
 
-          <div className="max-w-lg">
+          <div className="min-w-0 max-w-lg">
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5f7d3a]">
               WHO WE ARE
             </p>
-            <h2 className="mt-1.5 text-3xl font-extrabold tracking-tight text-[#142218] sm:text-4xl">
+            <h2 className="mt-1.5 break-words text-[clamp(1.5rem,5vw,2.25rem)] font-extrabold tracking-tight text-[#142218]">
               Divyaswapn Foundation
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#3a493e] sm:text-[15.5px]">
@@ -167,20 +167,20 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               </div>
             )}
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex items-center gap-2 sm:gap-3">
               <button
                 type="button"
                 onClick={() => setExpandedStory((prev) => !prev)}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-6 py-2.5 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25] active:scale-[0.98] sm:text-sm"
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-4 py-2 text-[11px] font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25] active:scale-[0.98] sm:px-6 sm:py-2.5 sm:text-sm"
               >
                 {expandedStory ? 'Show Less' : 'What We Do →'}
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('/partners')}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#dcd6c4] bg-white/95 px-5 py-2.5 text-xs font-bold text-[#142218] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0d2316] hover:text-[#4e7a25] active:scale-[0.98] sm:text-sm"
+                className="inline-flex min-w-0 items-center gap-1.5 truncate whitespace-nowrap rounded-full border border-[#dcd6c4] bg-white/95 px-3.5 py-2 text-[11px] font-bold text-[#142218] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0d2316] hover:text-[#4e7a25] active:scale-[0.98] sm:px-5 sm:py-2.5 sm:text-sm"
               >
-                View {ESTEEMED_CLIENTS.length} Municipal Clients
+                <span className="truncate">View {ESTEEMED_CLIENTS.length} Municipal Clients</span>
               </button>
             </div>
           </div>

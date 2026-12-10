@@ -44,7 +44,7 @@ export function ProjectsPage({ onSelectProject }: ProjectsPageProps) {
       <section className="mx-auto w-full max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
         {/* Clean Editorial Filter + Search Strip */}
         <div className="mb-10 flex flex-col justify-between gap-4 border-b border-[#e5e2d5] pb-3 md:flex-row md:items-center">
-          <div className="flex flex-wrap gap-x-5 gap-y-2">
+          <div className="flex items-center gap-3.5 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-5">
             {CATEGORIES.map((cat) => {
               const active = category === cat;
               return (
@@ -52,7 +52,7 @@ export function ProjectsPage({ onSelectProject }: ProjectsPageProps) {
                   key={cat}
                   type="button"
                   onClick={() => setCategory(cat)}
-                  className={`border-b-2 pb-1 text-xs font-bold transition-all duration-200 active:scale-[0.97] sm:text-sm ${
+                  className={`shrink-0 border-b-2 pb-1 text-[11.5px] font-bold transition-all duration-200 active:scale-[0.97] sm:text-sm ${
                     active
                       ? 'border-[#0d2316] text-[#142218]'
                       : 'border-transparent text-[#5b6c5f] hover:text-[#4e7a25]'
@@ -125,7 +125,7 @@ export function ProjectsPage({ onSelectProject }: ProjectsPageProps) {
                 tabIndex={0}
                 className="group grid cursor-pointer items-center gap-7 pb-12 lg:grid-cols-12 lg:gap-12"
               >
-                <div className="overflow-hidden rounded-[28px] bg-[#ebe7da] lg:col-span-7">
+                <div className="min-w-0 overflow-hidden rounded-[28px] bg-[#ebe7da] lg:col-span-7">
                   <img
                     src={featuredProject.image}
                     alt={featuredProject.title}
@@ -133,11 +133,11 @@ export function ProjectsPage({ onSelectProject }: ProjectsPageProps) {
                   />
                 </div>
 
-                <div className="text-left lg:col-span-5">
+                <div className="min-w-0 text-left lg:col-span-5">
                   <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5f7d3a]">
                     {featuredProject.category} &middot; {featuredProject.status}
                   </p>
-                  <h2 className="mt-2 text-2xl font-extrabold leading-tight tracking-tight text-[#142218] sm:text-3xl">
+                  <h2 className="mt-2 break-words text-[clamp(1.35rem,4.5vw,1.875rem)] font-extrabold leading-tight tracking-tight text-[#142218]">
                     {featuredProject.titleLine1} {featuredProject.titleLine2}
                   </h2>
                   <p className="mt-1.5 text-xs font-semibold text-[#536257]">

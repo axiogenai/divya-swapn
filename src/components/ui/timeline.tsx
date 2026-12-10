@@ -2,11 +2,7 @@
 
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import {
-  motion,
-  useMotionValueEvent,
-  useScroll,
-} from "motion/react";
+import { motion, useInView } from "motion/react";
 import { cn } from "@/lib/utils";
 
 const timelineVariants = cva("relative flex flex-col", {
@@ -147,8 +143,8 @@ function FoundationSealMarker({
     <motion.div
       initial={false}
       animate={{
-        scale: isRevealed ? (isCurrentFrontier ? 1.18 : 1.04) : 0.85,
-        opacity: isRevealed ? 1 : 0.45,
+        scale: isRevealed ? (isCurrentFrontier ? 1.18 : 1.04) : 0.72,
+        opacity: isRevealed ? 1 : 0,
         color: isRevealed ? color : dormantColor,
       }}
       transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
@@ -193,13 +189,15 @@ function SnakeCurveConnector({
   isActive: boolean;
   tone?: "light" | "dark";
 }) {
-  // Desktop coordinates inside 1000x120 viewBox:
-  // Left column center ~220, Right column center ~780
+  // Desktop coordinates (md:w-[44%]): center-left 220, center-right 780
   const desktopPath = fromLeft
     ? "M220 0 C220 64, 780 56, 780 120"
     : "M780 0 C780 64, 220 56, 220 120";
+  // Mobile coordinates (w-[72%]): center-left 360, center-right 640
+  const mobilePath = fromLeft
+    ? "M360 0 C360 60, 640 60, 640 120"
+    : "M640 0 C640 60, 360 60, 360 120";
   const dormantStroke = tone === "dark" ? "rgba(255,255,255,0.28)" : "#e2dccb";
-  const mobileActiveStroke = tone === "dark" ? "#b2dc52" : "#4e7a25";
 
   return (
     <div className="relative w-full py-1" aria-hidden="true">
@@ -233,35 +231,203 @@ function SnakeCurveConnector({
         />
       </svg>
 
-      {/* Mobile Curved S-Vine */}
+      {/* Mobile Sweeping S-Curve Snake (same alternating S-curve animation as PC) */}
       <svg
-        viewBox="0 0 44 64"
+        viewBox="0 0 1000 120"
         fill="none"
         preserveAspectRatio="none"
-        className="h-14 w-11 md:hidden"
+        className="h-16 w-full sm:h-20 md:hidden"
       >
         <path
-          d="M22 0 C34 18, 10 46, 22 64"
+          d={mobilePath}
           stroke={dormantStroke}
-          strokeWidth="1.75"
-          strokeDasharray="4 4"
+          strokeWidth="2"
+          strokeDasharray="5 6"
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
         />
         <motion.path
-          d="M22 0 C34 18, 10 46, 22 64"
+          d={mobilePath}
           initial={{ pathLength: 0 }}
           animate={{ pathLength: isActive ? 1 : 0 }}
           transition={{
-            duration: 0.65,
+            duration: 0.75,
             ease: [0.16, 1, 0.3, 1],
           }}
-          stroke={mobileActiveStroke}
-          strokeWidth="2.25"
+          stroke={tone === "dark" ? "#b2dc52" : "url(#snake-vine-grad)"}
+          strokeWidth="2.5"
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
         />
       </svg>
+    </div>
+  );
+}
+
+function VerticalMilestoneRow({
+  item,
+  index,
+  isRevealed,
+  isCurrentFrontier,
+  isLeft,
+  isDark,
+  tone,
+  showTimestamps,
+  timestampPosition,
+  onEnterView,
+}: {
+  item: TimelineItem;
+  index: number;
+  isRevealed: boolean;
+  isCurrentFrontier: boolean;
+  isLeft: boolean;
+  isDark: boolean;
+  tone: "light" | "dark";
+  showTimestamps: boolean;
+  timestampPosition: "top" | "bottom" | "inline";
+  onEnterView: (index: number) => void;
+}) {
+  const rowRef = React.useRef<HTMLDivElement>(null);
+  const inView = useInView(rowRef, { amount: 0.5, margin: "0px 0px -45% 0px" });
+
+  React.useEffect(() => {
+    if (inView) {
+      onEnterView(index);
+    }
+  }, [inView, index, onEnterView]);
+
+  return (
+    <div
+      ref={rowRef}
+      className={cn(
+        "flex w-full items-start",
+        isLeft ? "justify-start" : "justify-end",
+      )}
+    >
+      <div
+        className={cn(
+          "flex w-[72%] flex-col items-center gap-2.5 sm:w-[62%] md:w-[44%] md:gap-3",
+        )}
+      >
+        {/* Foundation Seal Marker anchored at top-center of column */}
+        <FoundationSealMarker
+          isRevealed={isRevealed}
+          isCurrentFrontier={isCurrentFrontier}
+          icon={item.icon}
+          color={item.color}
+          tone={tone}
+        />
+
+        {/* Open Editorial Content (Zero Card / Zero Box) — reveals smoothly as milestone enters viewport */}
+        <motion.div
+          initial={false}
+          animate={
+            isRevealed
+              ? {
+                  opacity: 1,
+                  y: 0,
+                  filter: "blur(0px)",
+                }
+              : {
+                  opacity: 0,
+                  y: 28,
+                  filter: "blur(5px)",
+                }
+          }
+          transition={{
+            duration: 0.55,
+            ease: [0.16, 1, 0.3, 1],
+          }}
+          aria-hidden={!isRevealed}
+          className={cn(
+            "flex w-full min-w-0 flex-1 flex-col items-center gap-1.5 pt-1 text-center md:gap-2",
+            !isRevealed && "pointer-events-none select-none",
+          )}
+        >
+          {/* Top Year & Metric Header */}
+          {showTimestamps &&
+            timestampPosition === "top" &&
+            item.timestamp && (
+              <div className="flex flex-wrap items-baseline justify-center gap-2">
+                <span
+                  className={cn(
+                    "font-mono text-[10px] font-bold uppercase tracking-[0.2em]",
+                    isDark ? "text-[#b2dc52]/85" : "text-[#849187]",
+                  )}
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <time
+                  className={cn(
+                    "font-hero-display text-[clamp(1.65rem,5vw,2.1rem)] leading-none",
+                    isDark
+                      ? "text-white [text-shadow:0_2px_10px_rgba(0,0,0,0.55)]"
+                      : "text-[#142218]",
+                  )}
+                >
+                  {formatTimestamp(item.timestamp)}
+                </time>
+              </div>
+            )}
+
+          {/* Title and Inline Timestamp */}
+          <div className="flex items-start justify-center gap-2">
+            <h3
+              className={cn(
+                "break-words text-[clamp(1rem,3.8vw,1.25rem)] font-extrabold tracking-tight",
+                isDark
+                  ? "text-white [text-shadow:0_2px_10px_rgba(0,0,0,0.55)]"
+                  : "text-[#142218]",
+              )}
+            >
+              {item.title}
+            </h3>
+            {showTimestamps &&
+              timestampPosition === "inline" &&
+              item.timestamp && (
+                <time
+                  className={cn(
+                    "shrink-0 font-mono text-xs font-semibold",
+                    isDark ? "text-[#b2dc52]" : "text-[#5f7d3a]",
+                  )}
+                >
+                  {formatTimestamp(item.timestamp)}
+                </time>
+              )}
+          </div>
+
+          {/* Description */}
+          {item.description && (
+            <p
+              className={cn(
+                "max-w-sm break-words text-sm leading-relaxed sm:text-[15px]",
+                isDark
+                  ? "text-white/90 [text-shadow:0_1px_8px_rgba(0,0,0,0.65)]"
+                  : "text-[#4f5d53]",
+              )}
+            >
+              {item.description}
+            </p>
+          )}
+
+          {/* Metric / Custom Content */}
+          {item.content && <div className="mt-1">{item.content}</div>}
+
+          {/* Timestamp - Bottom */}
+          {showTimestamps &&
+            timestampPosition === "bottom" &&
+            item.timestamp && (
+              <time
+                className={cn(
+                  "font-mono text-xs font-semibold",
+                  isDark ? "text-[#b2dc52]" : "text-[#5f7d3a]",
+                )}
+              >
+                {formatTimestamp(item.timestamp)}
+              </time>
+            )}
+        </motion.div>
+      </div>
     </div>
   );
 }
@@ -285,25 +451,16 @@ export function Timeline({
 
   const [unlockedCount, setUnlockedCount] = React.useState(1);
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start 65%", "end 72%"],
-  });
-
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    if (isHorizontal || items.length <= 1) return;
-    const stepSize = 0.85 / Math.max(1, items.length - 1);
-    const nextCount = Math.min(
-      items.length,
-      Math.max(1, Math.floor(latest / stepSize) + 1),
-    );
-    const nextActive = Math.max(0, nextCount - 1);
-    if (nextActive !== lastActiveRef.current) {
-      lastActiveRef.current = nextActive;
-      onActiveIndexChange?.(nextActive);
-    }
-    setUnlockedCount((prev) => (nextCount !== prev ? nextCount : prev));
-  });
+  const handleMilestoneEnterView = React.useCallback(
+    (idx: number) => {
+      setUnlockedCount((prev) => Math.max(prev, idx + 1));
+      if (idx !== lastActiveRef.current) {
+        lastActiveRef.current = idx;
+        onActiveIndexChange?.(idx);
+      }
+    },
+    [onActiveIndexChange],
+  );
 
   const timelineContent = (
     <div
@@ -382,138 +539,18 @@ export function Timeline({
 
         return (
           <React.Fragment key={item.id}>
-            {/* Alternating Left / Right Milestone Row */}
-            <div
-              className={cn(
-                "flex w-full items-start gap-4 md:gap-0",
-                isLeft ? "md:justify-start" : "md:justify-end",
-              )}
-            >
-              <div
-                className={cn(
-                  "flex w-full items-start gap-4 md:w-[44%] md:flex-col md:items-center md:gap-3",
-                )}
-              >
-                {/* Foundation Seal Marker anchored at top-center of column on md+ */}
-                <FoundationSealMarker
-                  isRevealed={isRevealed}
-                  isCurrentFrontier={isCurrentFrontier}
-                  icon={item.icon}
-                  color={item.color}
-                  tone={tone}
-                />
-
-                {/* Open Editorial Content (Zero Card / Zero Box) — strictly hidden until scroll reaches this milestone */}
-                <motion.div
-                  initial={false}
-                  animate={
-                    isRevealed
-                      ? {
-                          opacity: 1,
-                          y: 0,
-                          filter: "blur(0px)",
-                        }
-                      : {
-                          opacity: 0,
-                          y: 28,
-                          filter: "blur(5px)",
-                        }
-                  }
-                  transition={{
-                    duration: 0.55,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                  aria-hidden={!isRevealed}
-                  className={cn(
-                    "flex min-w-0 flex-1 flex-col gap-2 pt-1 md:w-full md:items-center md:text-center",
-                    !isRevealed && "pointer-events-none select-none",
-                  )}
-                >
-                  {/* Top Year & Metric Header */}
-                  {showTimestamps &&
-                    timestampPosition === "top" &&
-                    item.timestamp && (
-                      <div className="flex flex-wrap items-baseline gap-2.5 md:justify-center">
-                        <span
-                          className={cn(
-                            "font-mono text-[10px] font-bold uppercase tracking-[0.2em]",
-                            isDark ? "text-[#b2dc52]/85" : "text-[#849187]",
-                          )}
-                        >
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                        <time
-                          className={cn(
-                            "font-hero-display text-3xl leading-none sm:text-[2.1rem]",
-                            isDark
-                              ? "text-white [text-shadow:0_2px_10px_rgba(0,0,0,0.55)]"
-                              : "text-[#142218]",
-                          )}
-                        >
-                          {formatTimestamp(item.timestamp)}
-                        </time>
-                      </div>
-                    )}
-
-                  {/* Title and Inline Timestamp */}
-                  <div className="flex items-start justify-between gap-2 md:justify-center">
-                    <h3
-                      className={cn(
-                        "text-lg font-extrabold tracking-tight sm:text-xl",
-                        isDark
-                          ? "text-white [text-shadow:0_2px_10px_rgba(0,0,0,0.55)]"
-                          : "text-[#142218]",
-                      )}
-                    >
-                      {item.title}
-                    </h3>
-                    {showTimestamps &&
-                      timestampPosition === "inline" &&
-                      item.timestamp && (
-                        <time
-                          className={cn(
-                            "shrink-0 font-mono text-xs font-semibold",
-                            isDark ? "text-[#b2dc52]" : "text-[#5f7d3a]",
-                          )}
-                        >
-                          {formatTimestamp(item.timestamp)}
-                        </time>
-                      )}
-                  </div>
-
-                  {/* Description */}
-                  {item.description && (
-                    <p
-                      className={cn(
-                        "max-w-sm text-sm leading-relaxed sm:text-[15px]",
-                        isDark
-                          ? "text-white/90 [text-shadow:0_1px_8px_rgba(0,0,0,0.65)]"
-                          : "text-[#4f5d53]",
-                      )}
-                    >
-                      {item.description}
-                    </p>
-                  )}
-
-                  {/* Metric / Custom Content */}
-                  {item.content && <div className="mt-1">{item.content}</div>}
-
-                  {/* Timestamp - Bottom */}
-                  {showTimestamps &&
-                    timestampPosition === "bottom" &&
-                    item.timestamp && (
-                      <time
-                        className={cn(
-                          "font-mono text-xs font-semibold",
-                          isDark ? "text-[#b2dc52]" : "text-[#5f7d3a]",
-                        )}
-                      >
-                        {formatTimestamp(item.timestamp)}
-                      </time>
-                    )}
-                </motion.div>
-              </div>
-            </div>
+            <VerticalMilestoneRow
+              item={item}
+              index={index}
+              isRevealed={isRevealed}
+              isCurrentFrontier={isCurrentFrontier}
+              isLeft={isLeft}
+              isDark={isDark}
+              tone={tone}
+              showTimestamps={showTimestamps}
+              timestampPosition={timestampPosition}
+              onEnterView={handleMilestoneEnterView}
+            />
 
             {/* Sweeping S-Curve Snake Connector to Next Milestone */}
             {showConnectors && index < items.length - 1 && (

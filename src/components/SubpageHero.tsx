@@ -46,8 +46,8 @@ export function SubpageHero({
 
       {/* Foreground Copy */}
       <div className="relative z-20 mx-auto w-full max-w-[1440px] px-4 pb-20 pt-12 sm:px-6 sm:pb-24 sm:pt-14 lg:px-8 lg:pb-26 lg:pt-16">
-        <div className="max-w-xl">
-          <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-[2.65rem]">
+        <div className="min-w-0 max-w-xl">
+          <h1 className="break-words text-[clamp(1.65rem,5vw,2.65rem)] font-extrabold tracking-tight text-white">
             <TextAnimation key={`title-${title}`} delay={0.04} divideBy="word">
               {title}
             </TextAnimation>

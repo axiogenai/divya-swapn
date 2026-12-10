@@ -1,26 +1,98 @@
+import { Suspense, lazy, useEffect, useRef, useState, type ReactNode } from 'react';
 import { HeroSection } from '@/components/HeroSection';
-import { StatsRibbon } from '@/components/StatsRibbon';
+import { ClienteleSection } from '@/components/ClienteleSection';
 import { ProgramsSection } from '@/components/ProgramsSection';
 import { ImpactSection } from '@/components/ImpactSection';
 import { ProjectsSection } from '@/components/ProjectsSection';
 import { StoriesSection } from '@/components/StoriesSection';
+import { FaqSection } from '@/components/FaqSection';
 import { FooterCta } from '@/components/FooterCta';
 import { SubpageNavbar } from '@/components/SubpageNavbar';
-import { AboutPage } from '@/pages/AboutPage';
-import { ProgramsPage } from '@/pages/ProgramsPage';
-import { ProgramDetailPage } from '@/pages/ProgramDetailPage';
-import { ImpactPage } from '@/pages/ImpactPage';
-import { ProjectsPage } from '@/pages/ProjectsPage';
-import { ProjectDetailPage } from '@/pages/ProjectDetailPage';
-import { StoriesPage } from '@/pages/StoriesPage';
-import { GalleryPage } from '@/pages/GalleryPage';
-import { EventsPage } from '@/pages/EventsPage';
-import { AwardsPage } from '@/pages/AwardsPage';
-import { MaharashtraMapPage } from '@/pages/MaharashtraMapPage';
-import { GetInvolvedPage } from '@/pages/GetInvolvedPage';
-import { PartnersPage } from '@/pages/PartnersPage';
-import { ContactPage } from '@/pages/ContactPage';
 import { getInvolvedTabFromSearch, useRouter } from '@/lib/router';
+
+const AboutPage = lazy(() =>
+  import('@/pages/AboutPage').then((m) => ({ default: m.AboutPage })),
+);
+const ProgramsPage = lazy(() =>
+  import('@/pages/ProgramsPage').then((m) => ({ default: m.ProgramsPage })),
+);
+const ProgramDetailPage = lazy(() =>
+  import('@/pages/ProgramDetailPage').then((m) => ({
+    default: m.ProgramDetailPage,
+  })),
+);
+const ImpactPage = lazy(() =>
+  import('@/pages/ImpactPage').then((m) => ({ default: m.ImpactPage })),
+);
+const ProjectsPage = lazy(() =>
+  import('@/pages/ProjectsPage').then((m) => ({ default: m.ProjectsPage })),
+);
+const ProjectDetailPage = lazy(() =>
+  import('@/pages/ProjectDetailPage').then((m) => ({
+    default: m.ProjectDetailPage,
+  })),
+);
+const StoriesPage = lazy(() =>
+  import('@/pages/StoriesPage').then((m) => ({ default: m.StoriesPage })),
+);
+const GalleryPage = lazy(() =>
+  import('@/pages/GalleryPage').then((m) => ({ default: m.GalleryPage })),
+);
+const EventsPage = lazy(() =>
+  import('@/pages/EventsPage').then((m) => ({ default: m.EventsPage })),
+);
+const AwardsPage = lazy(() =>
+  import('@/pages/AwardsPage').then((m) => ({ default: m.AwardsPage })),
+);
+const MaharashtraMapPage = lazy(() =>
+  import('@/pages/MaharashtraMapPage').then((m) => ({
+    default: m.MaharashtraMapPage,
+  })),
+);
+const GetInvolvedPage = lazy(() =>
+  import('@/pages/GetInvolvedPage').then((m) => ({
+    default: m.GetInvolvedPage,
+  })),
+);
+const PartnersPage = lazy(() =>
+  import('@/pages/PartnersPage').then((m) => ({ default: m.PartnersPage })),
+);
+const ContactPage = lazy(() =>
+  import('@/pages/ContactPage').then((m) => ({ default: m.ContactPage })),
+);
+
+function DeferredSection({
+  children,
+  minHeight = 420,
+}: {
+  children: ReactNode;
+  minHeight?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || visible) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '450px 0px' },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [visible]);
+
+  return (
+    <div ref={ref} style={visible ? undefined : { minHeight }}>
+      {visible ? children : null}
+    </div>
+  );
+}
 
 export function App() {
   const { route, search, navigate } = useRouter();
@@ -32,6 +104,9 @@ export function App() {
   const projectDetailId = route.startsWith('/projects/')
     ? route.slice('/projects/'.length)
     : null;
+  const galleryCategorySlug = route.startsWith('/gallery/')
+    ? route.slice('/gallery/'.length)
+    : null;
 
   return (
     <div className="flex min-h-screen flex-col bg-[#faf9f5] text-[#142218]">
@@ -40,6 +115,7 @@ export function App() {
       )}
 
       <main className="flex-1">
+        <Suspense fallback={<div className="min-h-[60vh] bg-[#faf9f5]" />}>
         {route === '/' && (
           <>
             <HeroSection
@@ -48,7 +124,7 @@ export function App() {
               onSelectProgram={(program) => navigate(`/programs/${program.id}`)}
             />
 
-            <StatsRibbon />
+            <ClienteleSection onNavigate={navigate} />
 
             <ProgramsSection
               onSelectProgram={(program) => navigate(`/programs/${program.id}`)}
@@ -62,7 +138,17 @@ export function App() {
               onViewAllProjects={() => navigate('/projects')}
             />
 
+            <DeferredSection minHeight={520}>
+              <MaharashtraMapPage embedded onNavigate={navigate} />
+            </DeferredSection>
+
             <StoriesSection onViewAllStories={() => navigate('/stories')} />
+
+            <DeferredSection minHeight={480}>
+              <ContactPage embedded />
+            </DeferredSection>
+
+            <FaqSection onNavigate={navigate} />
           </>
         )}
 
@@ -101,7 +187,13 @@ export function App() {
 
         {route === '/stories' && <StoriesPage />}
 
-        {route === '/gallery' && <GalleryPage onNavigate={navigate} />}
+        {(route === '/gallery' || galleryCategorySlug) && (
+          <GalleryPage
+            key={galleryCategorySlug ?? 'all'}
+            categorySlug={galleryCategorySlug ?? undefined}
+            onNavigate={navigate}
+          />
+        )}
 
         {route === '/events' && <EventsPage onNavigate={navigate} />}
 
@@ -125,12 +217,10 @@ export function App() {
         {route === '/partners' && <PartnersPage onNavigate={navigate} />}
 
         {route === '/contact' && <ContactPage />}
+        </Suspense>
       </main>
 
-      <FooterCta
-        showClientele={route === '/'}
-        onNavigate={navigate}
-      />
+      <FooterCta onNavigate={navigate} />
     </div>
   );
 }

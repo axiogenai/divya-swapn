@@ -129,7 +129,7 @@ export function StoriesSection({ onViewAllStories }: StoriesSectionProps) {
           <div className="grid items-center lg:grid-cols-12">
             <div className="hidden lg:col-span-5 lg:block" aria-hidden="true" />
 
-            <div className="flex flex-col justify-center lg:col-span-7">
+            <div className="flex min-w-0 flex-col justify-center lg:col-span-7">
           <span
             aria-hidden="true"
             className="font-editorial text-6xl font-semibold leading-none text-[#6e9e4a] select-none sm:text-7xl"
@@ -146,7 +146,7 @@ export function StoriesSection({ onViewAllStories }: StoriesSectionProps) {
               transition={{ duration: 0.25 }}
               className="-mt-3"
             >
-              <blockquote className="font-editorial text-[1.6rem] font-semibold italic leading-[1.35] text-[#142218] sm:text-[2rem] lg:text-[2.25rem]">
+              <blockquote className="break-words font-editorial text-[clamp(1.3rem,4.2vw,2.25rem)] font-semibold italic leading-[1.35] text-[#142218]">
                 {currentStory.quote}
               </blockquote>
 
@@ -173,7 +173,7 @@ export function StoriesSection({ onViewAllStories }: StoriesSectionProps) {
                 className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[#5f7d3a]"
               />
             )}
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <div className="grid grid-cols-2 gap-x-3 gap-y-3 sm:flex sm:flex-wrap sm:items-center sm:gap-x-6">
               {COMMUNITY_STORIES.map((story, idx) => {
               const active = idx === activeIndex;
               return (
@@ -181,19 +181,19 @@ export function StoriesSection({ onViewAllStories }: StoriesSectionProps) {
                   key={story.id}
                   type="button"
                   onClick={() => setActiveIndex(idx)}
-                  className="group inline-flex items-center gap-2.5 text-left transition-all active:scale-[0.97]"
+                  className="group inline-flex min-w-0 items-center gap-2 text-left transition-all active:scale-[0.97] sm:gap-2.5"
                 >
                   <img
                     src={story.image}
                     alt={story.name}
-                    className={`h-8 w-8 rounded-full object-cover transition-all duration-200 group-hover:scale-105 ${
+                    className={`h-8 w-8 shrink-0 rounded-full object-cover transition-all duration-200 group-hover:scale-105 ${
                       active
                         ? 'ring-2 ring-[#4e7a25] ring-offset-2 ring-offset-[#faf9f5]'
                         : 'opacity-65 grayscale group-hover:opacity-100 group-hover:grayscale-0'
                     }`}
                   />
                   <span
-                    className={`text-xs font-bold transition-colors ${
+                    className={`min-w-0 truncate text-xs font-bold transition-colors ${
                       active
                         ? 'text-[#142218] underline decoration-[#5f7d3a] decoration-2 underline-offset-4'
                         : 'text-[#6c7b70] group-hover:text-[#142218]'

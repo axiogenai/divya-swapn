@@ -10,4 +10,16 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
+  build: {
+    rolldownOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/maplibre-gl')) return 'vendor-maplibre';
+          if (id.includes('node_modules/three') || id.includes('@react-three')) return 'vendor-three';
+          if (id.includes('node_modules/motion') || id.includes('node_modules/framer-motion')) return 'vendor-motion';
+          if (id.includes('node_modules/gsap')) return 'vendor-gsap';
+        },
+      },
+    },
+  },
 })

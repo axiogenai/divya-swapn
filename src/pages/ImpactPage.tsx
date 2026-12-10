@@ -99,7 +99,7 @@ export function ImpactPage({
                   idx === 0 ? 'sm:pr-6' : idx === 3 ? 'sm:pl-6' : 'sm:px-6'
                 } ${idx % 2 === 1 ? 'pl-6 sm:pl-6' : 'pr-4'}`}
               >
-                <div className="font-hero-display text-4xl leading-none tracking-tight text-[#142218] sm:text-[3.1rem]">
+                <div className="font-hero-display text-[clamp(1.75rem,7vw,3.1rem)] leading-none tracking-tight text-[#142218]">
                   <NumberTicker value={item.value} suffix={item.suffix} startOnView={false} />
                 </div>
                 <p className="mt-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#5f7d3a]">
@@ -183,25 +183,25 @@ export function ImpactPage({
                   onNavigate ? 'cursor-pointer hover:bg-[#fcfbf8]' : ''
                 }`}
               >
-                <div className="flex items-baseline gap-3 md:col-span-4">
+                <div className="flex min-w-0 items-baseline gap-3 md:col-span-4">
                   <span className="font-mono text-[11px] font-bold text-[#8c968e]">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <div>
-                    <h3 className="text-base font-extrabold tracking-tight text-[#142218] transition-colors group-hover:text-[#4e7a25] sm:text-lg">
+                  <div className="min-w-0">
+                    <h3 className="break-words text-base font-extrabold tracking-tight text-[#142218] transition-colors group-hover:text-[#4e7a25] sm:text-lg">
                       {item.title}
                     </h3>
-                    <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#6d7a70]">
+                    <p className="mt-0.5 break-words font-mono text-[10px] uppercase tracking-[0.12em] text-[#6d7a70]">
                       {item.displayCategory} &bull; {item.location}
                     </p>
                   </div>
                 </div>
 
-                <p className="text-sm leading-relaxed text-[#4f5d53] md:col-span-5">
+                <p className="min-w-0 break-words text-sm leading-relaxed text-[#4f5d53] md:col-span-5">
                   {item.summary}
                 </p>
 
-                <div className="flex items-center justify-between gap-3 md:col-span-3 md:justify-end">
+                <div className="flex min-w-0 items-center justify-between gap-3 md:col-span-3 md:justify-end">
                   <span className="font-mono text-xs font-bold text-[#4e7a25]">
                     {item.metric}
                   </span>
@@ -239,7 +239,7 @@ export function ImpactPage({
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
             {/* Tall left featured visual */}
-            <div className="group md:col-span-5">
+            <div className="group min-w-0 md:col-span-5">
               <div className="relative overflow-hidden rounded-2xl border border-[#e5dfd0] bg-[#ebe7da]">
                 <img
                   src={ACTION_GALLERY[0].src}
@@ -259,7 +259,7 @@ export function ImpactPage({
             </div>
 
             {/* Right asymmetric 3-photo composition */}
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:col-span-7">
+            <div className="grid min-w-0 grid-cols-1 gap-6 sm:grid-cols-2 md:col-span-7">
               {ACTION_GALLERY.slice(1).map((item, idx) => (
                 <div
                   key={item.caption}
@@ -290,36 +290,36 @@ export function ImpactPage({
 
           {/* Continue Exploring Trail */}
           {onNavigate && (
-            <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-[#e5dfd0] pt-8">
+            <div className="mt-14 flex flex-col gap-4 border-t border-[#e5dfd0] pt-8 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
               <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#5b6c5f]">
                 Continue Exploring
               </span>
-              <div className="flex flex-wrap gap-x-8 gap-y-3">
+              <div className="grid w-full grid-cols-2 gap-x-4 gap-y-3 sm:flex sm:w-auto sm:flex-wrap sm:gap-x-8">
                 <button
                   type="button"
                   onClick={() => onNavigate('/our-reach')}
-                  className="text-sm font-bold text-[#142218] transition-colors hover:text-[#4e7a25]"
+                  className="truncate text-left text-[13px] font-bold text-[#142218] transition-colors hover:text-[#4e7a25] sm:text-sm"
                 >
                   Explore Our Reach &rarr;
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('/gallery')}
-                  className="text-sm font-bold text-[#142218] transition-colors hover:text-[#4e7a25]"
+                  className="truncate text-left text-[13px] font-bold text-[#142218] transition-colors hover:text-[#4e7a25] sm:text-sm"
                 >
                   Impact Gallery &rarr;
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('/events')}
-                  className="text-sm font-bold text-[#142218] transition-colors hover:text-[#4e7a25]"
+                  className="truncate text-left text-[13px] font-bold text-[#142218] transition-colors hover:text-[#4e7a25] sm:text-sm"
                 >
                   Events &amp; Drives &rarr;
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('/awards')}
-                  className="text-sm font-bold text-[#142218] transition-colors hover:text-[#4e7a25]"
+                  className="truncate text-left text-[13px] font-bold text-[#142218] transition-colors hover:text-[#4e7a25] sm:text-sm"
                 >
                   Awards &amp; Citations &rarr;
                 </button>

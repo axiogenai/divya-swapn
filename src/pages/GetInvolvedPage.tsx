@@ -90,6 +90,7 @@ export function GetInvolvedPage({ initialTab }: GetInvolvedPageProps) {
   const [activeTab, setActiveTab] = useState<InvolvedTab>(initialTab);
   const [donations, setDonations] = useState(() => loadDonations());
   const [volunteers, setVolunteers] = useState(() => loadVolunteers());
+  const formSheetRef = useRef<HTMLDivElement>(null);
 
   // Donate state
   const [amount, setAmount] = useState<number>(1500);
@@ -198,8 +199,8 @@ export function GetInvolvedPage({ initialTab }: GetInvolvedPageProps) {
         {/* Classic Editorial Split */}
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left: Story + Stacked Pillar Cards */}
-          <div className="lg:col-span-5">
-            <h2 className="font-serif text-3xl font-medium leading-tight tracking-tight text-[#142218]">
+          <div className="min-w-0 lg:col-span-5">
+            <h2 className="break-words font-serif text-[clamp(1.5rem,4.5vw,1.875rem)] font-medium leading-tight tracking-tight text-[#142218]">
               {editorial.headline}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#4f5d53]">
@@ -225,6 +226,14 @@ export function GetInvolvedPage({ initialTab }: GetInvolvedPageProps) {
                       setLatestReceipt(null);
                       setVolConfirmed(false);
                       setPartnerConfirmed(false);
+                      if (window.innerWidth < 1024) {
+                        window.requestAnimationFrame(() => {
+                          formSheetRef.current?.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start',
+                          });
+                        });
+                      }
                     }}
                     className={`group flex w-full items-center justify-between gap-4 rounded-2xl border px-5 py-4 text-left transition-all duration-150 ${
                       selected
@@ -299,7 +308,10 @@ export function GetInvolvedPage({ initialTab }: GetInvolvedPageProps) {
           </div>
 
           {/* Right: Crisp Classic Form Sheet */}
-          <div className="rounded-2xl border border-[#dfd8c5] bg-white p-6 shadow-[0_8px_30px_-18px_rgba(20,34,24,0.12)] sm:p-9 lg:col-span-7">
+          <div
+            ref={formSheetRef}
+            className="min-w-0 scroll-mt-24 rounded-2xl border border-[#dfd8c5] bg-white p-5 shadow-[0_8px_30px_-18px_rgba(20,34,24,0.12)] sm:p-9 lg:col-span-7"
+          >
             <AnimatePresence mode="wait">
               {activeTab === 'donate' && (
                 <motion.div
@@ -309,7 +321,7 @@ export function GetInvolvedPage({ initialTab }: GetInvolvedPageProps) {
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  <h3 className="font-serif text-2xl font-medium text-[#142218]">
+                  <h3 className="break-words font-serif text-[clamp(1.25rem,4vw,1.5rem)] font-medium text-[#142218]">
                     Make an Impact Contribution
                   </h3>
                   <p className="mt-1 text-xs text-[#5d6b60]">
@@ -509,7 +521,7 @@ export function GetInvolvedPage({ initialTab }: GetInvolvedPageProps) {
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  <h3 className="font-serif text-2xl font-medium text-[#142218]">
+                  <h3 className="break-words font-serif text-[clamp(1.25rem,4vw,1.5rem)] font-medium text-[#142218]">
                     Volunteer Registration
                   </h3>
                   <p className="mt-1 text-xs text-[#5d6b60]">
@@ -644,7 +656,7 @@ export function GetInvolvedPage({ initialTab }: GetInvolvedPageProps) {
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  <h3 className="font-serif text-2xl font-medium text-[#142218]">
+                  <h3 className="break-words font-serif text-[clamp(1.25rem,4vw,1.5rem)] font-medium text-[#142218]">
                     Institutional &amp; CSR Partnership Desk
                   </h3>
                   <p className="mt-1 text-xs text-[#5d6b60]">

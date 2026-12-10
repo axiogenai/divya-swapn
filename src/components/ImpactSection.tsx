@@ -1,4 +1,4 @@
-import { ArrowRight, HandHeart, Sprout, Users } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { NumberTicker } from '@/components/motion/number-ticker';
 import { IMPACT_METRICS } from '@/data/foundationData';
@@ -7,19 +7,34 @@ interface ImpactSectionProps {
   onOpenImpactReport: () => void;
 }
 
+const IMPACT_ICON_IMAGES: Record<(typeof IMPACT_METRICS)[number]['icon'], { src: string; alt: string }> = {
+  handHeart: {
+    src: '/images/impact-icon-care.jpg',
+    alt: 'Community care icon',
+  },
+  trees: {
+    src: '/images/impact-icon-trees.jpg',
+    alt: 'Native trees planted icon',
+  },
+  users: {
+    src: '/images/impact-icon-community.jpg',
+    alt: 'Active volunteers and communities icon',
+  },
+};
+
 function ImpactMetricIcon({
   icon,
 }: {
   icon: (typeof IMPACT_METRICS)[number]['icon'];
 }) {
-  switch (icon) {
-    case 'handHeart':
-      return <HandHeart className="h-7 w-7 text-[#9fc74c]" />;
-    case 'trees':
-      return <Sprout className="h-7 w-7 text-[#9fc74c]" />;
-    case 'users':
-      return <Users className="h-7 w-7 text-[#9fc74c]" />;
-  }
+  const asset = IMPACT_ICON_IMAGES[icon];
+  return (
+    <img
+      src={asset.src}
+      alt={asset.alt}
+      className="h-12 w-12 rounded-xl border border-white/12 object-cover shadow-[0_6px_16px_rgba(0,0,0,0.28)]"
+    />
+  );
 }
 
 export function ImpactSection({ onOpenImpactReport }: ImpactSectionProps) {
@@ -105,11 +120,11 @@ export function ImpactSection({ onOpenImpactReport }: ImpactSectionProps) {
       <div className="relative z-20 mx-auto w-full max-w-[1440px] px-4 py-10 sm:px-6 sm:py-14 lg:flex lg:min-h-[430px] lg:items-center lg:px-8 lg:py-20">
         <div className="grid w-full items-center gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Left Copy Column */}
-          <div className="lg:col-span-4">
+          <div className="min-w-0 lg:col-span-4">
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#9fc74c]">
               OUR IMPACT
             </p>
-            <h2 className="mt-2 text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-[2.4rem]">
+            <h2 className="mt-2 break-words text-[clamp(1.6rem,5vw,2.4rem)] font-extrabold leading-[1.12] tracking-tight text-white">
               Real Change.
               <span className="block">
                 Lasting <span className="text-[#b2dc52]">Impact.</span>
@@ -161,13 +176,13 @@ export function ImpactSection({ onOpenImpactReport }: ImpactSectionProps) {
           </div>
 
           {/* Right Stacked Metrics */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5 lg:col-span-4 lg:ml-auto lg:flex lg:w-fit lg:flex-col lg:gap-6">
+          <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5 lg:col-span-4 lg:ml-auto lg:flex lg:w-fit lg:flex-col lg:gap-6">
             {IMPACT_METRICS.map((metric) => (
               <div
                 key={metric.id}
                 className="group flex items-center gap-4 rounded-2xl px-0 py-1.5 transition-colors duration-200 hover:bg-white/6 lg:px-3 lg:py-2"
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center transition-transform duration-200 group-hover:scale-105">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center transition-transform duration-200 group-hover:scale-105">
                   <ImpactMetricIcon icon={metric.icon} />
                 </div>
                 <div>

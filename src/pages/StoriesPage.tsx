@@ -63,7 +63,7 @@ export function StoriesPage() {
       <section className="mx-auto w-full max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
         {/* Controls Row */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap gap-5 border-b border-[#e5e2d5] pb-2">
+          <div className="flex items-center gap-3.5 overflow-x-auto whitespace-nowrap border-b border-[#e5e2d5] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-5">
             {CATEGORIES.map((cat) => {
               const active = filter === cat;
               return (
@@ -71,7 +71,7 @@ export function StoriesPage() {
                   key={cat}
                   type="button"
                   onClick={() => setFilter(cat)}
-                  className={`relative pb-1.5 text-xs font-bold transition-colors sm:text-sm ${
+                  className={`relative shrink-0 pb-1.5 text-[11.5px] font-bold transition-colors sm:text-sm ${
                     active ? 'text-[#142218]' : 'text-[#5b6c5f] hover:text-[#4e7a25]'
                   }`}
                 >

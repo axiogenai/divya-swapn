@@ -2,21 +2,21 @@ import { useState, type FormEvent } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
-  Heart,
-  HeartHandshake,
-  Leaf,
   Mail,
   MapPin,
   Pencil,
   Send,
   User,
-  Users,
 } from 'lucide-react';
 import { CONTACT_INFO } from '@/data/foundationData';
 import { validateGmailAddress } from '@/lib/emailValidation';
 import { loadContacts, saveContact } from '@/lib/foundationStore';
 
-export function ContactPage() {
+interface ContactPageProps {
+  embedded?: boolean;
+}
+
+export function ContactPage({ embedded = false }: ContactPageProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [emailError, setEmailError] = useState<string | null>(null);
@@ -44,12 +44,18 @@ export function ContactPage() {
     setMessage('');
   };
 
+  const HeadingTag = embedded ? 'h2' : 'h1';
+
   return (
     <div className="bg-[#faf9f5]">
-      <section className="mx-auto w-full max-w-6xl px-4 pb-8 pt-8 sm:px-6 sm:pt-10 lg:px-8">
+      <section
+        className={`mx-auto w-full px-4 sm:px-6 lg:px-8 ${
+          embedded ? 'max-w-[1440px] py-12 sm:py-16' : 'max-w-6xl pb-8 pt-8 sm:pt-10'
+        }`}
+      >
         <div className="grid items-start gap-7 lg:grid-cols-12">
           {/* Left: Get In Touch, 3 Contact Cards, Kolhapur Map */}
-          <div className="lg:col-span-5 lg:pt-2">
+          <div className="min-w-0 lg:col-span-5 lg:pt-2">
             <div className="flex items-center gap-3">
               <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4e7a25]">
                 Get In Touch
@@ -57,9 +63,9 @@ export function ContactPage() {
               <span className="h-px w-16 bg-gradient-to-r from-[#cfc7b2] to-transparent" />
             </div>
 
-            <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-[#142218] sm:text-4xl">
+            <HeadingTag className="mt-1.5 break-words font-serif text-[clamp(1.65rem,4.5vw,2.25rem)] font-semibold tracking-tight text-[#142218]">
               Contact Us
-            </h1>
+            </HeadingTag>
             <p className="mt-1.5 text-xs leading-relaxed text-[#4f5d53] sm:text-sm">
               Let&apos;s create a positive impact, being a part of our journey.
             </p>
@@ -76,7 +82,7 @@ export function ContactPage() {
                   </svg>
                   <span className="text-[10px] font-semibold uppercase tracking-wider text-[#55645a]">Call Us</span>
                 </div>
-                <p className="mt-2 whitespace-nowrap text-[11px] font-bold text-[#142218]">
+                <p className="mt-2 break-words text-[11px] font-bold text-[#142218]">
                   {CONTACT_INFO.phone}
                 </p>
               </a>
@@ -192,7 +198,7 @@ export function ContactPage() {
           </div>
 
           {/* Right: Elevated Send a Message Card */}
-          <div className="rounded-2xl bg-[#163622] pl-[5px] shadow-[0_16px_40px_-22px_rgba(20,34,24,0.18)] lg:col-span-7">
+          <div className="min-w-0 rounded-2xl bg-[#163622] pl-[5px] shadow-[0_16px_40px_-22px_rgba(20,34,24,0.18)] lg:col-span-7">
             <div className="relative overflow-hidden rounded-2xl border border-[#e5dfd0] bg-white p-5 sm:p-7">
               <div
                 aria-hidden="true"
@@ -360,19 +366,19 @@ export function ContactPage() {
           />
         </svg>
 
-        {/* Right curved photo cutout on desktop */}
-        <div className="relative h-40 w-full overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[32%]">
+        {/* Right curved photo cutout (same on mobile & PC, scaled smoothly) */}
+        <div className="absolute inset-y-0 right-0 h-full w-[36%] overflow-hidden sm:w-[33%] lg:w-[32%]">
           <img
-            src="/images/about-community.jpg"
-            alt="Rural community across Maharashtra"
-            className="h-full w-full object-cover object-center"
+            src="/images/contact-tree-banner.jpg"
+            alt="Small growing sapling tree symbolizing sustainable community impact"
+            className="h-full w-full object-cover object-[64%_center] lg:object-center"
           />
           <svg
             viewBox="0 0 120 200"
             fill="none"
             preserveAspectRatio="none"
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 -left-px hidden h-full w-24 lg:block"
+            className="pointer-events-none absolute inset-y-0 -left-px block h-full w-7 sm:w-14 lg:w-24"
           >
             <path
               d="M0 0H112C58 58 28 128 0 200V0Z"
@@ -387,46 +393,59 @@ export function ContactPage() {
           </svg>
         </div>
 
-        <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center px-4 pb-8 pt-4 sm:px-6 lg:grid-cols-12 lg:pb-10 lg:pt-5 lg:px-8">
-          <div className="lg:col-span-4">
-            <h2 className="font-serif text-2xl font-medium italic leading-snug text-white sm:text-[1.7rem]">
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-3.5 pb-6 pt-3 sm:px-6 sm:pb-8 sm:pt-4 lg:grid lg:grid-cols-12 lg:items-center lg:px-8 lg:pb-10 lg:pt-5">
+          <div className="min-w-0 w-[64%] sm:w-[67%] lg:col-span-4 lg:w-auto">
+            <h2 className="font-serif text-[clamp(1rem,3.6vw,1.7rem)] font-medium italic leading-tight text-white lg:leading-snug">
               Together for a
               <br />
               <span className="text-[#d7e5be]">Better Maharashtra</span>
             </h2>
           </div>
 
-          <div className="mt-5 grid grid-cols-2 gap-4 border-t border-white/15 pt-5 sm:grid-cols-4 lg:col-span-5 lg:mt-0 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
-            <div className="flex flex-col items-center text-center">
-              <Users className="h-4 w-4 text-[#c7d9a7]" strokeWidth={1.6} />
-              <span className="mt-1.5 text-[10px] leading-tight text-white/85">
-                Community
-                <br />
-                Development
-              </span>
-            </div>
-            <div className="flex flex-col items-center text-center">
-              <Heart className="h-4 w-4 text-[#c7d9a7]" strokeWidth={1.6} />
-              <span className="mt-1.5 text-[10px] leading-tight text-white/85">
-                Health &amp;
-                <br />
-                Sanitation
-              </span>
-            </div>
-            <div className="flex flex-col items-center text-center">
-              <Leaf className="h-4 w-4 text-[#c7d9a7]" strokeWidth={1.6} />
-              <span className="mt-1.5 text-[10px] leading-tight text-white/85">
-                Education
-                <br />
-                Support
-              </span>
-            </div>
-            <div className="flex flex-col items-center text-center">
-              <HeartHandshake className="h-4 w-4 text-[#c7d9a7]" strokeWidth={1.6} />
-              <span className="mt-1.5 text-[10px] leading-tight text-white/85">
-                Social Welfare
-              </span>
-            </div>
+          <div className="mt-3 grid min-w-0 w-[64%] grid-cols-4 gap-1 border-t border-white/15 pt-2.5 sm:mt-4 sm:w-[67%] sm:gap-3 sm:pt-3.5 lg:col-span-5 lg:mt-0 lg:w-auto lg:gap-4 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
+            {[
+              {
+                src: '/images/impact-icon-community.jpg',
+                alt: 'Community Development',
+                line1: 'Community',
+                line2: 'Development',
+              },
+              {
+                src: '/images/impact-icon-trees.jpg',
+                alt: 'Health and Sanitation',
+                line1: 'Health &',
+                line2: 'Sanitation',
+              },
+              {
+                src: '/images/contact-icon-education.jpg',
+                alt: 'Education Support',
+                line1: 'Education',
+                line2: 'Support',
+              },
+              {
+                src: '/images/impact-icon-care.jpg',
+                alt: 'Social Welfare',
+                line1: 'Social Welfare',
+                line2: null,
+              },
+            ].map((pillar) => (
+              <div key={pillar.alt} className="flex min-w-0 flex-col items-center text-center">
+                <img
+                  src={pillar.src}
+                  alt={pillar.alt}
+                  className="h-6 w-6 rounded-md border border-white/15 object-cover shadow-xs sm:h-8 sm:w-8 lg:h-9 lg:w-9 lg:rounded-lg"
+                />
+                <span className="mt-1.5 text-[7.5px] leading-tight text-white/85 sm:text-[9px] lg:mt-2 lg:text-[10px]">
+                  {pillar.line1}
+                  {pillar.line2 ? (
+                    <>
+                      <br />
+                      {pillar.line2}
+                    </>
+                  ) : null}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       </section>

@@ -300,13 +300,14 @@ export function CloudShader({
     };
 
     let frame = 0;
-    let running = true;
+    let disposed = false;
+    let inViewport = true;
     const reduceMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     ).matches;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       const width = canvas.clientWidth;
       const height = canvas.clientHeight;
       const w = Math.max(1, Math.floor(width * dpr));
@@ -325,7 +326,10 @@ export function CloudShader({
 
     const start = performance.now();
     const draw = (now: number) => {
-      if (!running) return;
+      if (disposed || !inViewport || document.hidden) {
+        frame = 0;
+        return;
+      }
       const p = paramsRef.current;
       const motionScale = reduceMotion ? 0.35 : 1.0;
       const elapsed = ((now - start) / 1000) * p.speed * motionScale;
@@ -342,12 +346,34 @@ export function CloudShader({
       frame = requestAnimationFrame(draw);
     };
 
-    frame = requestAnimationFrame(draw);
+    const startLoop = () => {
+      if (!disposed && inViewport && !document.hidden && frame === 0) {
+        frame = requestAnimationFrame(draw);
+      }
+    };
+
+    const visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        inViewport = entries[0]?.isIntersecting ?? true;
+        if (inViewport) startLoop();
+      },
+      { threshold: 0 },
+    );
+    visibilityObserver.observe(canvas);
+
+    const onVisChange = () => {
+      if (!document.hidden) startLoop();
+    };
+    document.addEventListener('visibilitychange', onVisChange);
+
+    startLoop();
 
     return () => {
-      running = false;
-      cancelAnimationFrame(frame);
+      disposed = true;
+      if (frame) cancelAnimationFrame(frame);
       observer.disconnect();
+      visibilityObserver.disconnect();
+      document.removeEventListener('visibilitychange', onVisChange);
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
       gl.deleteShader(vert);

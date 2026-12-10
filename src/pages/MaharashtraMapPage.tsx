@@ -16,6 +16,7 @@ import type { RoutePath } from '@/lib/router';
 
 interface MaharashtraMapPageProps {
   initialDistrict?: string;
+  embedded?: boolean;
   onNavigate?: (to: RoutePath, query?: string) => void;
 }
 
@@ -422,6 +423,7 @@ interface ProjectedPin {
 
 export function MaharashtraMapPage({
   initialDistrict,
+  embedded = false,
   onNavigate,
 }: MaharashtraMapPageProps) {
   const matchedInitialSite = useMemo(() => {
@@ -633,10 +635,9 @@ export function MaharashtraMapPage({
     mapRef.current = map;
 
     const getResponsivePadding = () => {
-      const desktop = centerFrame.offsetLeft >= 100;
-      return desktop
+      return centerFrame.clientWidth >= 768
         ? { top: 24, bottom: 24, left: 24, right: 24 }
-        : { top: 12, bottom: 12, left: 12, right: 12 };
+        : { top: 18, bottom: 26, left: 14, right: 14 };
     };
 
     const fitState = () => {
@@ -691,9 +692,9 @@ export function MaharashtraMapPage({
     const mobile = stageRef.current && stageRef.current.clientWidth < 768;
     map.fitBounds(dist.bounds, {
       padding: mobile
-        ? { top: 28, bottom: 28, left: 28, right: 28 }
-        : { top: 44, bottom: 44, left: 44, right: 44 },
-      maxZoom: mobile ? 8.8 : 9.4,
+        ? { top: 44, bottom: 44, left: 40, right: 40 }
+        : { top: 48, bottom: 48, left: 48, right: 48 },
+      maxZoom: mobile ? 7.6 : 8.8,
       duration: 680,
     });
   }, []);
@@ -709,7 +710,7 @@ export function MaharashtraMapPage({
     const mobile = stageRef.current && stageRef.current.clientWidth < 768;
     map.fitBounds(MAHARASHTRA_LNGLAT_BOUNDS, {
       padding: mobile
-        ? { top: 12, bottom: 12, left: 12, right: 12 }
+        ? { top: 18, bottom: 26, left: 14, right: 14 }
         : { top: 24, bottom: 24, left: 24, right: 24 },
       duration: 680,
     });
@@ -790,32 +791,61 @@ export function MaharashtraMapPage({
   };
 
   return (
-    <div className="bg-[#faf9f5]">
-      <SubpageGradientHero
-        eyebrow="Our Reach"
-        title="Maharashtra Communities We Serve"
-        subtitle="Explore all 35 districts across Maharashtra rendered over satellite terrain — click any district to isolate and inspect our active civic hubs."
-        badge="35 Districts · 13 Active Work Districts"
-      >
-        <div className="grid grid-cols-2 gap-3 text-left">
-          <div className="rounded-2xl border border-white/15 bg-white/8 px-4 py-3 backdrop-blur-xs">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-[#b2dc52]">
-              Districts Mapped
-            </p>
-            <p className="mt-0.5 text-xl font-extrabold text-white">
-              <NumberTicker value={35} startOnView={false} /> Districts
-            </p>
+    <div className={embedded ? 'bg-[#faf9f5] pb-10 pt-8 sm:pb-14 sm:pt-12' : 'bg-[#faf9f5]'}>
+      {!embedded ? (
+        <SubpageGradientHero
+          eyebrow="Our Reach"
+          title="Maharashtra Communities We Serve"
+          subtitle="Explore all 35 districts across Maharashtra rendered over satellite terrain — click any district to isolate and inspect our active civic hubs."
+          badge="35 Districts · 13 Active Work Districts"
+        >
+          <div className="grid grid-cols-2 gap-3 text-left">
+            <div className="rounded-2xl border border-white/15 bg-white/8 px-4 py-3 backdrop-blur-xs">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#b2dc52]">
+                Districts Mapped
+              </p>
+              <p className="mt-0.5 text-xl font-extrabold text-white">
+                <NumberTicker value={35} startOnView={false} /> Districts
+              </p>
+            </div>
+            <div className="rounded-2xl border border-white/15 bg-white/8 px-4 py-3 backdrop-blur-xs">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#b2dc52]">
+                Civic Partners
+              </p>
+              <p className="mt-0.5 text-xl font-extrabold text-white">
+                <NumberTicker value={11} startOnView={false} /> Bodies
+              </p>
+            </div>
           </div>
-          <div className="rounded-2xl border border-white/15 bg-white/8 px-4 py-3 backdrop-blur-xs">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-[#b2dc52]">
-              Civic Partners
-            </p>
-            <p className="mt-0.5 text-xl font-extrabold text-white">
-              <NumberTicker value={11} startOnView={false} /> Bodies
-            </p>
+        </SubpageGradientHero>
+      ) : (
+        <div className="mx-auto w-full max-w-[1440px] px-4 pb-2 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="min-w-0">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5f7d3a]">
+                Our Reach
+              </p>
+              <h2 className="mt-1.5 break-words text-[clamp(1.5rem,4.5vw,2.35rem)] font-extrabold tracking-tight text-[#142218]">
+                Maharashtra Communities We Serve
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#4e5d52] sm:text-[15px]">
+                Click any district across Maharashtra to inspect our active civic hubs, partner municipalities, and field programs.
+              </p>
+            </div>
+
+            {onNavigate && (
+              <button
+                type="button"
+                onClick={() => onNavigate('/our-reach')}
+                className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[#dcd6c4] bg-white px-5 py-2.5 text-xs font-bold text-[#142218] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0d2316] hover:text-[#4e7a25] active:scale-[0.98] sm:self-end sm:text-sm"
+              >
+                Open Full Map
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+              </button>
+            )}
           </div>
         </div>
-      </SubpageGradientHero>
+      )}
 
       {/* Filter & Map Controls Strip */}
       <section
@@ -823,7 +853,7 @@ export function MaharashtraMapPage({
         className="mx-auto w-full max-w-[1440px] px-4 pt-6 sm:px-6 sm:pt-8 lg:px-8"
       >
         <div className="flex flex-col justify-between gap-3 border-b border-[#e5e2d5] pb-3.5 sm:flex-row sm:items-center sm:gap-4">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-5">
+          <div className="flex items-center gap-3 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-5">
             {CATEGORIES.map((cat) => {
               const active = category === cat;
               return (
@@ -831,7 +861,7 @@ export function MaharashtraMapPage({
                   key={cat}
                   type="button"
                   onClick={() => setCategory(cat)}
-                  className={`border-b-2 pb-1 text-xs font-bold transition-all duration-200 active:scale-[0.97] sm:text-sm ${
+                  className={`shrink-0 border-b-2 pb-1 text-[11.5px] font-bold transition-all duration-200 active:scale-[0.97] sm:text-sm ${
                     active
                       ? 'border-[#0d2316] text-[#142218]'
                       : 'border-transparent text-[#5b6c5f] hover:text-[#4e7a25]'
@@ -843,22 +873,22 @@ export function MaharashtraMapPage({
             })}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+          <div className="flex items-center gap-2 self-start sm:self-auto">
             {selectedDistrict && (
-              <span className="rounded-full border border-[#d6dfc6] bg-[#eef3e3] px-3 py-1 text-xs font-bold text-[#4e7a25]">
+              <span className="max-w-[160px] truncate whitespace-nowrap rounded-full border border-[#d6dfc6] bg-[#eef3e3] px-2.5 py-1 text-[11px] font-bold text-[#4e7a25] sm:max-w-none sm:px-3 sm:text-xs">
                 Isolated: {selectedDistrict.name}
               </span>
             )}
             <button
               type="button"
               onClick={handleResetView}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-all duration-200 active:scale-[0.97] ${
+              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 text-[11px] font-bold transition-all duration-200 active:scale-[0.97] sm:px-3.5 sm:py-1.5 sm:text-xs ${
                 selectedDistrict
                   ? 'border-[#4e7a25] bg-gradient-to-r from-[#2e5a20] to-[#4e7a25] text-white hover:from-[#264b1a] hover:to-[#42691e]'
                   : 'border-[#dcd6c4] bg-white text-[#142218] hover:border-[#0d2316] hover:text-[#4e7a25]'
               }`}
             >
-              <RotateCcw className="h-3.5 w-3.5" />
+              <RotateCcw className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
               {selectedDistrict ? 'Show All 35 Districts' : 'Reset Map View'}
             </button>
           </div>
@@ -871,10 +901,12 @@ export function MaharashtraMapPage({
           ref={stageRef}
           className="relative h-[340px] w-full overflow-hidden sm:h-[460px] md:h-[580px]"
         >
-          {/* Wide Clean Satellite Frame (Sits beside the Left Panel on md+) */}
+          {/* Clean Centered Satellite Frame (Matches ~1040px stage width when overview, or beside Selected District Panel) */}
           <div
             ref={centerFrameRef}
-            className="absolute inset-y-0 left-0 right-0 z-0 overflow-hidden md:left-[318px] lg:left-[348px]"
+            className={`absolute inset-y-0 left-0 right-0 z-0 overflow-hidden ${
+              selectedDistrict ? 'md:left-[318px] lg:left-[348px]' : 'mx-auto max-w-[1040px]'
+            }`}
           >
             {/* Interactive WebGL MapLibre Satellite Imagery */}
             <div
@@ -1014,10 +1046,10 @@ export function MaharashtraMapPage({
                   const pt = projectedDistrictCenters[dist.id];
                   if (!pt) return null;
                   const inView =
-                    pt.x >= 16 &&
-                    pt.x <= centerSize.w - 16 &&
-                    pt.y >= 16 &&
-                    pt.y <= centerSize.h - 16;
+                    pt.x >= 8 &&
+                    pt.x <= centerSize.w - 8 &&
+                    pt.y >= 8 &&
+                    pt.y <= centerSize.h - 8;
                   if (!inView) return null;
                   const isHovered = hoveredDistrictId === dist.id;
                   const shortLabel =
@@ -1040,12 +1072,12 @@ export function MaharashtraMapPage({
                         isHovered ? 'z-30 scale-110' : 'z-20 hover:z-30 hover:scale-110'
                       }`}
                     >
-                      <span className="h-3 w-3 rounded-full border-2 border-[#b2dc52] bg-[#0d2316] shadow-sm transition-transform" />
+                      <span className="h-2 w-2 rounded-full border-[1.5px] border-[#b2dc52] bg-[#0d2316] shadow-sm transition-transform sm:h-2.5 sm:w-2.5 sm:border-2 md:h-3 md:w-3" />
                       <span
-                        className={`whitespace-nowrap rounded-full px-1.5 py-[1px] text-[9.5px] font-extrabold tracking-tight transition-colors ${
+                        className={`whitespace-nowrap rounded-full px-1 py-0 text-[7.5px] font-bold leading-tight tracking-tight transition-colors sm:px-1.5 sm:py-[1px] sm:text-[9px] sm:font-extrabold md:text-[9.5px] ${
                           isHovered
                             ? 'bg-[#0d2316] text-[#b2dc52]'
-                            : 'bg-[#0d2316]/80 text-white'
+                            : 'bg-[#0d2316]/85 text-white'
                         }`}
                       >
                         {shortLabel}
@@ -1086,12 +1118,12 @@ export function MaharashtraMapPage({
                       <img
                         src={muni.logoSrc}
                         alt={muni.name}
-                        className={`h-9 w-9 object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)] transition-transform sm:h-10 sm:w-10 ${
+                        className={`h-7 w-7 object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)] transition-transform sm:h-9 sm:w-9 ${
                           isFocused ? 'scale-110' : ''
                         }`}
                       />
                       <span
-                        className={`whitespace-nowrap text-[10.5px] font-extrabold tracking-tight [text-shadow:0_1px_4px_rgba(0,0,0,0.85)] transition-colors ${
+                        className={`max-w-[130px] truncate whitespace-nowrap text-[9.5px] font-extrabold tracking-tight [text-shadow:0_1px_4px_rgba(0,0,0,0.85)] transition-colors sm:max-w-none sm:text-[10.5px] ${
                           isFocused
                             ? 'text-[#b2dc52]'
                             : 'text-white group-hover:text-[#b2dc52]'
@@ -1119,73 +1151,6 @@ export function MaharashtraMapPage({
                 </span>
               )}
             </div>
-          )}
-
-          {/* Left Desktop Overview Index (When No District Isolated — All Marked Districts at a Glance) */}
-          {!selectedDistrict && (
-            <aside
-              aria-label="Active Maharashtra districts directory"
-              className="absolute bottom-3 left-0 top-3 z-30 hidden w-[306px] flex-col justify-between overflow-y-auto border-r border-[#e5e2d5] bg-[#faf9f5]/94 pr-4 pt-1 backdrop-blur-md md:flex lg:w-[334px]"
-            >
-              <div>
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#5f7d3a]">
-                  {activeOverviewDistricts.length} Marked Districts &middot; 20+ Municipalities
-                </p>
-                <h2 className="mt-1 text-lg font-extrabold tracking-tight text-[#142218]">
-                  Active Field Footprint
-                </h2>
-                <p className="mt-1 text-xs leading-relaxed text-[#4e5d52]">
-                  Click any marked district on the satellite map or select below to isolate and view partner ULB logos.
-                </p>
-
-                <div className="mt-3 divide-y divide-[#e6e0cf]/80">
-                  {activeOverviewDistricts.map((dist) => {
-                    const munis = DISTRICT_MUNICIPALITIES[dist.id] ?? [];
-                    const primaryLogo = munis[0]?.logoSrc;
-                    const isHov = hoveredDistrictId === dist.id;
-                    return (
-                      <button
-                        key={`ov-list-${dist.id}`}
-                        type="button"
-                        onClick={() => handleSelectDistrictPolygon(dist)}
-                        onMouseEnter={() => setHoveredDistrictId(dist.id)}
-                        onMouseLeave={() =>
-                          setHoveredDistrictId((prev) => (prev === dist.id ? null : prev))
-                        }
-                        className="group flex w-full items-center justify-between gap-2.5 py-2 text-left transition-opacity"
-                      >
-                        <div className="flex min-w-0 items-center gap-2.5">
-                          {primaryLogo && (
-                            <img
-                              src={primaryLogo}
-                              alt=""
-                              className="h-7 w-7 shrink-0 object-contain transition-transform duration-150 group-hover:scale-110"
-                            />
-                          )}
-                          <div className="min-w-0">
-                            <p
-                              className={`truncate text-xs font-extrabold transition-colors ${
-                                isHov
-                                  ? 'text-[#0d2316] underline decoration-[#4e7a25] decoration-2 underline-offset-4'
-                                  : 'text-[#142218]'
-                              }`}
-                            >
-                              {dist.name}
-                            </p>
-                            <p className="truncate text-[10px] font-medium text-[#58675c]">
-                              {DISTRICT_REGIONS[dist.id]}
-                            </p>
-                          </div>
-                        </div>
-                        <span className="shrink-0 font-mono text-[10px] font-bold text-[#4e7a25]">
-                          {munis.length} {munis.length === 1 ? 'Hub' : 'ULBs'}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </aside>
           )}
 
           {/* Floating Selected District & Municipality Logos Panel (Desktop — Zero Scrolling Needed) */}
@@ -1503,30 +1468,30 @@ export function MaharashtraMapPage({
         {selectedDistrict && districtSites.length === 0 && districtMunicipalities.length > 0 ? (
           <div className="rounded-2xl border border-[#e6e0cf] bg-white p-6 sm:p-8">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-              <div>
+              <div className="min-w-0">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-[#5f7d3a]">
                   {DISTRICT_REGIONS[selectedDistrict.id] ?? 'Maharashtra'} &middot; {districtMunicipalities.length} Active Municipal Body{districtMunicipalities.length > 1 ? 's' : ''}
                 </p>
-                <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#142218] sm:text-3xl">
+                <h2 className="mt-1.5 break-words text-[clamp(1.25rem,4.5vw,1.875rem)] font-extrabold tracking-tight text-[#142218]">
                   {selectedDistrict.name} District Municipal Partners
                 </h2>
               </div>
-              <div className="flex flex-wrap gap-3 shrink-0">
+              <div className="flex w-full shrink-0 items-center gap-2 sm:w-auto sm:gap-3">
                 <button
                   type="button"
                   onClick={handleResetView}
-                  className="rounded-full border border-[#dcd6c4] bg-white px-5 py-2.5 text-xs font-bold text-[#142218] transition-all hover:border-[#0d2316] hover:text-[#4e7a25] active:scale-[0.98]"
+                  className="shrink-0 whitespace-nowrap rounded-full border border-[#dcd6c4] bg-white px-3.5 py-2 text-[11px] font-bold text-[#142218] transition-all hover:border-[#0d2316] hover:text-[#4e7a25] active:scale-[0.98] sm:px-5 sm:py-2.5 sm:text-xs"
                 >
-                  Back to All 35 Districts
+                  All 35 Districts
                 </button>
                 {onNavigate && (
                   <button
                     type="button"
                     onClick={() => onNavigate('/get-involved', 'tab=partner')}
-                    className="group inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-5 py-2.5 text-xs font-bold text-white transition-all hover:-translate-y-0.5 hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25] active:scale-[0.98]"
+                    className="group inline-flex min-w-0 items-center gap-1.5 truncate whitespace-nowrap rounded-full bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-3.5 py-2 text-[11px] font-bold text-white transition-all hover:-translate-y-0.5 hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25] active:scale-[0.98] sm:px-5 sm:py-2.5 sm:text-xs"
                   >
-                    Partner in {selectedDistrict.name}
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    <span className="truncate">Partner in {selectedDistrict.name}</span>
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
                   </button>
                 )}
               </div>
@@ -1559,41 +1524,41 @@ export function MaharashtraMapPage({
             </div>
           </div>
         ) : selectedDistrict && districtSites.length === 0 ? (
-          <div className="flex flex-col justify-between gap-6 rounded-2xl border border-[#e6e0cf] bg-white p-6 sm:flex-row sm:items-center sm:p-8">
-            <div>
+          <div className="flex flex-col justify-between gap-6 rounded-2xl border border-[#e6e0cf] bg-white p-5 sm:flex-row sm:items-center sm:p-8">
+            <div className="min-w-0">
               <p className="text-[11px] font-bold uppercase tracking-wider text-[#5f7d3a]">
                 {DISTRICT_REGIONS[selectedDistrict.id] ?? 'Maharashtra'} &middot; Z{zoomLevel}
               </p>
-              <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#142218] sm:text-3xl">
+              <h2 className="mt-1.5 break-words text-[clamp(1.25rem,4.5vw,1.875rem)] font-extrabold tracking-tight text-[#142218]">
                 {selectedDistrict.name} District
               </h2>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#4e5d52]">
                 Satellite terrain boundary isolated for {selectedDistrict.name} District. We are actively expanding municipal Swachh Bharat IEC, Majhi Vasundhara, and grassroots skilling partnerships across additional Maharashtra districts.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3 shrink-0">
+            <div className="flex w-full shrink-0 items-center gap-2 sm:w-auto sm:gap-3">
               <button
                 type="button"
                 onClick={handleResetView}
-                className="rounded-full border border-[#dcd6c4] bg-white px-5 py-2.5 text-xs font-bold text-[#142218] transition-all hover:border-[#0d2316] hover:text-[#4e7a25] active:scale-[0.98]"
+                className="shrink-0 whitespace-nowrap rounded-full border border-[#dcd6c4] bg-white px-3.5 py-2 text-[11px] font-bold text-[#142218] transition-all hover:border-[#0d2316] hover:text-[#4e7a25] active:scale-[0.98] sm:px-5 sm:py-2.5 sm:text-xs"
               >
-                Back to All 35 Districts
+                All 35 Districts
               </button>
               {onNavigate && (
                 <button
                   type="button"
                   onClick={() => onNavigate('/get-involved', 'tab=partner')}
-                  className="group inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-5 py-2.5 text-xs font-bold text-white transition-all hover:-translate-y-0.5 hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25] active:scale-[0.98]"
+                  className="group inline-flex min-w-0 items-center gap-1.5 truncate whitespace-nowrap rounded-full bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-3.5 py-2 text-[11px] font-bold text-white transition-all hover:-translate-y-0.5 hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25] active:scale-[0.98] sm:px-5 sm:py-2.5 sm:text-xs"
                 >
-                  Partner in {selectedDistrict.name}
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  <span className="truncate">Partner in {selectedDistrict.name}</span>
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
                 </button>
               )}
             </div>
           </div>
         ) : (
           <div className="grid items-start gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+            <div className="min-w-0 lg:col-span-7">
               {districtSites.length > 1 && (
                 <div className="mb-4 flex flex-wrap gap-2">
                   {districtSites.map((s) => (
@@ -1624,13 +1589,13 @@ export function MaharashtraMapPage({
                 </span>
               </div>
 
-              <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#142218] sm:text-3xl">
+              <h2 className="mt-2 break-words text-[clamp(1.25rem,4.5vw,1.875rem)] font-extrabold tracking-tight text-[#142218]">
                 {selectedSite.district} District Hub
               </h2>
-              <p className="mt-1 text-sm font-semibold text-[#4e5d52]">
+              <p className="mt-1 break-words text-sm font-semibold text-[#4e5d52]">
                 {selectedSite.focusArea}
               </p>
-              <p className="mt-3.5 max-w-2xl text-sm leading-relaxed text-[#36443b] sm:text-[15px]">
+              <p className="mt-3.5 max-w-2xl break-words text-sm leading-relaxed text-[#36443b] sm:text-[15px]">
                 {selectedSite.highlight}
               </p>
 
@@ -1670,7 +1635,7 @@ export function MaharashtraMapPage({
               </div>
             </div>
 
-            <div className="lg:col-span-5">
+            <div className="min-w-0 lg:col-span-5">
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5f7d3a]">
                 On-Ground Initiatives in {selectedSite.district}
               </p>
@@ -1684,11 +1649,11 @@ export function MaharashtraMapPage({
                     }}
                     className="group flex w-full items-center justify-between gap-4 py-3 text-left transition-colors hover:text-[#4e7a25]"
                   >
-                    <div>
-                      <p className="text-sm font-bold text-[#142218] transition-colors group-hover:text-[#4e7a25]">
+                    <div className="min-w-0">
+                      <p className="break-words text-sm font-bold text-[#142218] transition-colors group-hover:text-[#4e7a25]">
                         {proj.title}
                       </p>
-                      <p className="mt-0.5 text-xs text-[#58675c]">{proj.metric}</p>
+                      <p className="mt-0.5 break-words text-xs text-[#58675c]">{proj.metric}</p>
                     </div>
                     <span className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-[#4e7a25] transition-transform group-hover:translate-x-0.5">
                       Inspect
@@ -1699,7 +1664,7 @@ export function MaharashtraMapPage({
               </div>
 
               {onNavigate && (
-                <div className="mt-5 flex flex-wrap gap-3">
+                <div className="mt-5 flex w-full items-center gap-2 sm:gap-3">
                   <button
                     type="button"
                     onClick={() => {
@@ -1709,14 +1674,16 @@ export function MaharashtraMapPage({
                         block: 'start',
                       });
                     }}
-                    className="rounded-full border border-[#dcd6c4] bg-white px-5 py-2.5 text-xs font-bold text-[#142218] transition-all hover:border-[#0d2316] hover:text-[#4e7a25] active:scale-[0.98]"
+                    className="inline-flex min-w-0 items-center whitespace-nowrap rounded-full border border-[#dcd6c4] bg-white px-3.5 py-2 text-[11px] font-bold text-[#142218] transition-all hover:border-[#0d2316] hover:text-[#4e7a25] active:scale-[0.98] sm:px-5 sm:py-2.5 sm:text-xs"
                   >
-                    Isolate {selectedSite.district.split(' ')[0]} on Map
+                    <span className="truncate">
+                      Isolate {selectedSite.district.split(' ')[0]} on Map
+                    </span>
                   </button>
                   <button
                     type="button"
                     onClick={() => onNavigate('/get-involved', 'tab=volunteer')}
-                    className="group inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-5 py-2.5 text-xs font-bold text-white transition-all hover:-translate-y-0.5 hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25] active:scale-[0.98]"
+                    className="group inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-3.5 py-2 text-[11px] font-bold text-white transition-all hover:-translate-y-0.5 hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25] active:scale-[0.98] sm:px-5 sm:py-2.5 sm:text-xs"
                   >
                     Volunteer Here
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />

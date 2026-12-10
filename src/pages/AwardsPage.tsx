@@ -133,7 +133,7 @@ export function AwardsPage({ onNavigate }: AwardsPageProps) {
 
         {/* Clean Editorial Tab Strip */}
         <div className="mb-8 flex flex-col justify-between gap-3 border-b border-[#e6e0cf] pb-3 sm:flex-row sm:items-center sm:gap-4">
-          <div className="flex flex-wrap gap-x-4 gap-y-2 sm:gap-5">
+          <div className="flex items-center gap-3 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-5">
             {AWARD_FILTERS.map((cat) => {
               const active = filter === cat;
               return (
@@ -141,7 +141,7 @@ export function AwardsPage({ onNavigate }: AwardsPageProps) {
                   key={cat}
                   type="button"
                   onClick={() => setFilter(cat)}
-                  className={`border-b-2 pb-1 text-xs font-bold transition-all duration-200 active:scale-[0.97] sm:text-sm ${
+                  className={`shrink-0 border-b-2 pb-1 text-[11.5px] font-bold transition-all duration-200 active:scale-[0.97] sm:text-sm ${
                     active
                       ? 'border-[#0d2316] text-[#142218]'
                       : 'border-transparent text-[#5b6c5f] hover:text-[#4e7a25]'

@@ -36,7 +36,7 @@ export function HeroSection({
   return (
     <section
       id="home"
-      className="relative flex min-h-[82svh] flex-col overflow-clip bg-[#3f7ec0] text-[#0b1d12] sm:min-h-[88svh] lg:min-h-[95svh]"
+      className="relative flex min-h-[100svh] flex-col overflow-clip bg-[#3f7ec0] text-[#0b1d12]"
     >
       {/* Clear Blue Sky & Realistic Slow-Drifting Cumulus Clouds (8:30 look) */}
       <div className="pointer-events-none absolute inset-0 z-0">
@@ -62,9 +62,9 @@ export function HeroSection({
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="relative z-30 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-5 pb-20 pt-8 text-center sm:px-8 sm:pb-24 sm:pt-10"
+        className="relative z-30 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-5 pb-28 pt-14 text-center sm:px-8 sm:pb-24 sm:pt-12"
       >
-        <h1 className="font-hero-display text-[2.75rem] font-normal leading-[1.06] tracking-[-0.015em] text-[#0b1d12] [text-shadow:0_1px_18px_rgba(250,249,245,0.52)] sm:text-[3.75rem] lg:text-[4.65rem]">
+        <h1 className="font-hero-display text-[clamp(2.25rem,8vw,4.65rem)] font-normal leading-[1.06] tracking-[-0.015em] text-[#0b1d12] [text-shadow:0_1px_18px_rgba(250,249,245,0.52)]">
           <span className="inline-block sm:inline">
             <TextAnimation delay={0.05} divideBy="word">
               We Believe,
@@ -110,7 +110,7 @@ export function HeroSection({
           maskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 68%, rgba(0,0,0,0.6) 86%, rgba(0,0,0,0) 100%)',
           WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 68%, rgba(0,0,0,0.6) 86%, rgba(0,0,0,0) 100%)',
         }}
-        className="pointer-events-none absolute bottom-0 left-0 z-10 h-auto w-36 select-none object-contain sm:w-60 lg:w-80 xl:w-[360px]"
+        className="pointer-events-none absolute bottom-0 left-0 z-10 h-auto w-44 select-none object-contain sm:w-56 lg:w-80 xl:w-[360px]"
       />
       <img
         src="/images/hero-leaves-right.png"
@@ -122,13 +122,13 @@ export function HeroSection({
           maskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 68%, rgba(0,0,0,0.6) 86%, rgba(0,0,0,0) 100%)',
           WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 68%, rgba(0,0,0,0.6) 86%, rgba(0,0,0,0) 100%)',
         }}
-        className="pointer-events-none absolute bottom-0 right-0 z-10 h-auto w-32 select-none object-contain sm:w-52 lg:w-68 xl:w-[300px]"
+        className="pointer-events-none absolute bottom-0 right-0 z-10 h-auto w-36 select-none object-contain sm:w-48 lg:w-68 xl:w-[300px]"
       />
 
       {/* Seamless Horizon Mist Blend OVER Both Sky & Foliage Roots into #faf9f5 */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-20 sm:h-28"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-14 sm:h-24"
         style={{
           background:
             'linear-gradient(180deg, transparent 0%, rgba(250,249,245,0.45) 50%, rgba(250,249,245,0.90) 84%, #faf9f5 100%)',

@@ -18,7 +18,8 @@ export type StaticRoutePath =
 export type RoutePath =
   | StaticRoutePath
   | `/programs/${string}`
-  | `/projects/${string}`;
+  | `/projects/${string}`
+  | `/gallery/${string}`;
 
 export type InvolvedTab = 'volunteer' | 'donate' | 'partner';
 
@@ -51,6 +52,9 @@ export function normalizeRoute(pathname: string): RoutePath {
   }
   if (clean.startsWith('/projects/') && clean.length > '/projects/'.length) {
     return clean as `/projects/${string}`;
+  }
+  if (clean.startsWith('/gallery/') && clean.length > '/gallery/'.length) {
+    return clean as `/gallery/${string}`;
   }
   return '/';
 }

@@ -28,7 +28,7 @@ export function ProjectsSection({
           <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5f7d3a]">
             On the Ground
           </p>
-          <h2 className="mt-1.5 text-3xl font-extrabold tracking-tight text-[#142218] sm:text-[2.35rem]">
+          <h2 className="mt-1.5 break-words text-[clamp(1.5rem,4.5vw,2.35rem)] font-extrabold tracking-tight text-[#142218]">
             Featured Field Initiatives
           </h2>
         </div>
@@ -57,7 +57,7 @@ export function ProjectsSection({
           tabIndex={0}
           className="group mt-7 grid cursor-pointer items-center gap-6 lg:grid-cols-12 lg:gap-10"
         >
-          <div className="overflow-hidden rounded-2xl border border-[#e6e0cf] bg-[#efebe0] lg:col-span-6">
+          <div className="min-w-0 overflow-hidden rounded-2xl border border-[#e6e0cf] bg-[#efebe0] lg:col-span-6">
             <img
               src={featuredProject.image}
               alt={featuredProject.title}
@@ -65,11 +65,11 @@ export function ProjectsSection({
             />
           </div>
 
-          <div className="text-left lg:col-span-6">
+          <div className="min-w-0 text-left lg:col-span-6">
             <p className="text-xs font-bold uppercase tracking-wider text-[#5f7d3a]">
               {featuredProject.location}
             </p>
-            <h3 className="mt-2 text-2xl font-extrabold leading-tight tracking-tight text-[#142218] transition-colors group-hover:text-[#4e7a25] sm:text-3xl">
+            <h3 className="mt-2 break-words text-[clamp(1.35rem,4.5vw,1.875rem)] font-extrabold leading-tight tracking-tight text-[#142218] transition-colors group-hover:text-[#4e7a25]">
               {featuredProject.titleLine1} {featuredProject.titleLine2}
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-[#4e5d52] sm:text-[15px]">

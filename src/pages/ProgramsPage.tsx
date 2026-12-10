@@ -50,7 +50,7 @@ export function ProgramsPage({ onSelectProgram, onNavigate }: ProgramsPageProps)
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-x-4 gap-y-2 border-b border-[#e5e2d5] pb-2 sm:gap-5">
+          <div className="flex items-center gap-3 overflow-x-auto whitespace-nowrap border-b border-[#e5e2d5] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-5">
             {CATEGORIES.map((cat) => {
               const active = selectedCategory === cat;
               return (
@@ -58,7 +58,7 @@ export function ProgramsPage({ onSelectProgram, onNavigate }: ProgramsPageProps)
                   key={cat}
                   type="button"
                   onClick={() => setSelectedCategory(cat)}
-                  className={`border-b-2 pb-1 text-xs font-bold transition-all duration-200 active:scale-[0.97] sm:text-sm ${
+                  className={`shrink-0 border-b-2 pb-1 text-[11.5px] font-bold transition-all duration-200 active:scale-[0.97] sm:text-sm ${
                     active
                       ? 'border-[#0d2316] text-[#142218]'
                       : 'border-transparent text-[#5b6c5f] hover:text-[#4e7a25]'
@@ -100,7 +100,7 @@ export function ProgramsPage({ onSelectProgram, onNavigate }: ProgramsPageProps)
                 }}
                 role="button"
                 tabIndex={0}
-                className={`group flex cursor-pointer flex-col text-left ${colSpan}`}
+                className={`group flex min-w-0 cursor-pointer flex-col text-left ${colSpan}`}
               >
                 <div className="overflow-hidden rounded-[26px] bg-[#ebe7da]">
                   <img
@@ -148,7 +148,7 @@ export function ProgramsPage({ onSelectProgram, onNavigate }: ProgramsPageProps)
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5f7d3a]">
                 OUR SERVICES &amp; FIELD CAPABILITIES
               </p>
-              <h2 className="mt-1 text-2xl font-extrabold text-[#142218] sm:text-[2rem]">
+              <h2 className="mt-1 break-words text-[clamp(1.35rem,4.5vw,2rem)] font-extrabold text-[#142218]">
                 Sanitation Consultancy, IEC &amp; Municipal Delivery
               </h2>
             </div>
@@ -202,7 +202,7 @@ export function ProgramsPage({ onSelectProgram, onNavigate }: ProgramsPageProps)
         </div>
 
         <div className="relative z-10 mx-auto max-w-2xl px-6 pt-4">
-          <h2 className="text-2xl font-extrabold text-white sm:text-3xl">
+          <h2 className="break-words text-[clamp(1.35rem,4.5vw,1.875rem)] font-extrabold text-white">
             Together for a Better Tomorrow
           </h2>
           <p className="mt-2 text-sm text-white/85">

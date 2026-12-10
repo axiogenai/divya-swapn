@@ -30,7 +30,7 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5f7d3a]">
               MUNICIPAL BODIES &amp; INSTITUTIONS
             </p>
-            <h1 className="mt-1.5 text-3xl font-extrabold tracking-tight text-[#142218] sm:text-4xl lg:text-[2.65rem]">
+            <h1 className="mt-1.5 break-words text-[clamp(1.65rem,5vw,2.65rem)] font-extrabold tracking-tight text-[#142218]">
               Our Esteemed Clients
             </h1>
             <p className="mt-2 text-lg font-bold text-[#2b3a30]">
@@ -39,18 +39,18 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
             <p className="mt-2 text-sm leading-relaxed text-[#3f4e43]">
               {FOUNDATION_PROFILE.knowOurWork}
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-2 sm:gap-3">
               <button
                 type="button"
                 onClick={() => onNavigate('/get-involved', 'tab=partner')}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-6 py-2.5 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25] active:scale-[0.98]"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-4 py-2 text-[11px] font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25] active:scale-[0.98] sm:px-6 sm:py-2.5 sm:text-sm"
               >
                 Partner With Us &rarr;
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('/our-reach')}
-                className="inline-flex items-center rounded-full border border-[#dcd6c4] bg-white px-5 py-2.5 text-sm font-bold text-[#142218] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0d2316] hover:text-[#4e7a25] active:scale-[0.98]"
+                className="inline-flex items-center whitespace-nowrap rounded-full border border-[#dcd6c4] bg-white px-4 py-2 text-[11px] font-bold text-[#142218] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0d2316] hover:text-[#4e7a25] active:scale-[0.98] sm:px-5 sm:py-2.5 sm:text-sm"
               >
                 Explore Our Reach
               </button>
