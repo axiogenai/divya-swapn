@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { PROJECTS, type ProjectItem } from '@/data/foundationData';
+import { useLanguage } from '@/lib/useLanguage';
 
 interface ProjectsSectionProps {
   onSelectProject: (project: ProjectItem) => void;
@@ -11,6 +12,7 @@ export function ProjectsSection({
   onSelectProject,
   onViewAllProjects,
 }: ProjectsSectionProps) {
+  const isMr = useLanguage() === 'mr';
   const [featuredProject, ...secondaryProjects] = PROJECTS;
 
   return (
@@ -24,12 +26,12 @@ export function ProjectsSection({
     >
       {/* Editorial Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
+        <div translate={isMr ? 'no' : undefined} className={isMr ? 'notranslate min-w-0' : 'min-w-0'}>
           <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5f7d3a]">
-            On the Ground
+            {isMr ? 'प्रत्यक्ष जमिनीवरचे काम' : 'On the Ground'}
           </p>
           <h2 className="mt-1.5 break-words text-[clamp(1.5rem,4.5vw,2.35rem)] font-extrabold tracking-tight text-[#142218]">
-            Featured Field Initiatives
+            {isMr ? 'आमचे प्रमुख उपक्रम' : 'Featured Field Initiatives'}
           </h2>
         </div>
 

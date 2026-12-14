@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { NumberTicker } from '@/components/motion/number-ticker';
 import { IMPACT_METRICS } from '@/data/foundationData';
+import { useLanguage } from '@/lib/useLanguage';
 
 interface ImpactSectionProps {
   onOpenImpactReport: () => void;
@@ -38,6 +39,7 @@ function ImpactMetricIcon({
 }
 
 export function ImpactSection({ onOpenImpactReport }: ImpactSectionProps) {
+  const isMr = useLanguage() === 'mr';
   return (
     <motion.section
       id="impact"
@@ -120,21 +122,43 @@ export function ImpactSection({ onOpenImpactReport }: ImpactSectionProps) {
       <div className="relative z-20 mx-auto w-full max-w-[1440px] px-4 py-10 sm:px-6 sm:py-14 lg:flex lg:min-h-[430px] lg:items-center lg:px-8 lg:py-20">
         <div className="grid w-full items-center gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Left Copy Column */}
-          <div className="min-w-0 lg:col-span-4">
+          <div translate={isMr ? 'no' : undefined} className={isMr ? 'notranslate min-w-0 lg:col-span-4' : 'min-w-0 lg:col-span-4'}>
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#9fc74c]">
-              OUR IMPACT
+              {isMr ? 'आमचा प्रभाव' : 'OUR IMPACT'}
             </p>
             <h2 className="mt-2 break-words text-[clamp(1.6rem,5vw,2.4rem)] font-extrabold leading-[1.12] tracking-tight text-white">
-              Real Change.
-              <span className="block">
-                Lasting <span className="text-[#b2dc52]">Impact.</span>
-              </span>
+              {isMr ? (
+                <>
+                  खरा बदल.
+                  <span className="block">
+                    दीर्घकालीन <span className="text-[#b2dc52]">प्रभाव.</span>
+                  </span>
+                </>
+              ) : (
+                <>
+                  Real Change.
+                  <span className="block">
+                    Lasting <span className="text-[#b2dc52]">Impact.</span>
+                  </span>
+                </>
+              )}
             </h2>
             <p className="mt-3.5 max-w-sm text-sm leading-relaxed text-white/85 sm:text-[15px]">
-              From Swachh Bharat Mission IEC drives to Majhi Vasundhara &amp; rural skilling for{' '}
-              <strong className="font-semibold text-white">
-                Clean, Green &amp; Atmanirbhar communities.
-              </strong>
+              {isMr ? (
+                <>
+                  स्वच्छ भारत अभियान जनजागृतीपासून माझी वसुंधरा आणि गावातील कौशल्य प्रशिक्षणापर्यंत &mdash;{' '}
+                  <strong className="font-semibold text-white">
+                    स्वच्छ, हिरवेगार आणि स्वावलंबी गाव-शहर घडवण्यासाठी.
+                  </strong>
+                </>
+              ) : (
+                <>
+                  From Swachh Bharat Mission IEC drives to Majhi Vasundhara &amp; rural skilling for{' '}
+                  <strong className="font-semibold text-white">
+                    Clean, Green &amp; Atmanirbhar communities.
+                  </strong>
+                </>
+              )}
             </p>
 
             <button
@@ -142,7 +166,7 @@ export function ImpactSection({ onOpenImpactReport }: ImpactSectionProps) {
               onClick={onOpenImpactReport}
               className="group mt-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-gradient-to-r from-[#2e5a20] via-[#4e7a25] to-[#5e8e2d] px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:from-[#264b1a] hover:via-[#42691e] hover:to-[#507b25] active:scale-[0.98]"
             >
-              See Our Impact
+              {isMr ? 'आमचा प्रभाव पहा' : 'See Our Impact'}
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </button>
           </div>

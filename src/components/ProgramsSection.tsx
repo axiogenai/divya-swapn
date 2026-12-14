@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { AnimatePresence, motion, useInView } from 'motion/react';
 import { PROGRAMS, type ProgramItem } from '@/data/foundationData';
+import { useLanguage } from '@/lib/useLanguage';
 
 interface ProgramsSectionProps {
   onSelectProgram: (program: ProgramItem) => void;
@@ -12,6 +13,7 @@ export function ProgramsSection({
   onSelectProgram,
   onViewAllPrograms,
 }: ProgramsSectionProps) {
+  const isMr = useLanguage() === 'mr';
   const [activeIndex, setActiveIndex] = useState(0);
   const [pausedUntil, setPausedUntil] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
@@ -43,16 +45,17 @@ export function ProgramsSection({
     >
       {/* Editorial Section Intro */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div className="min-w-0">
+        <div translate={isMr ? 'no' : undefined} className={isMr ? 'notranslate min-w-0' : 'min-w-0'}>
           <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5f7d3a]">
-            What We Do
+            {isMr ? 'आमचे काम' : 'What We Do'}
           </p>
           <h2 className="mt-1.5 break-words text-[clamp(1.5rem,4.5vw,2.45rem)] font-extrabold tracking-tight text-[#142218]">
-            Four Core Pillars of Action
+            {isMr ? 'आमच्या कामाचे चार मुख्य भाग' : 'Four Core Pillars of Action'}
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#4f5d53] sm:text-[15px]">
-            Rooted in Health &amp; Sanitation, Education, Environment, and Urban
-            &amp; Rural Development across Maharashtra.
+            {isMr
+              ? 'महाराष्ट्रातील आरोग्य व स्वच्छता, शिक्षण, पर्यावरण आणि शहर-गाव विकासासाठी आमचे काम.'
+              : 'Rooted in Health & Sanitation, Education, Environment, and Urban & Rural Development across Maharashtra.'}
           </p>
         </div>
 

@@ -10,9 +10,9 @@
 
 @layer base {
   :root {
-    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', 'Tiro Devanagari Marathi', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-script: 'Caveat', cursive;
-    --font-hero-display: 'Garside', 'Cormorant Garamond', Georgia, serif;
+    --font-hero-display: 'Garside', 'Rozha One', 'Cormorant Garamond', Georgia, serif;
 
     --forest-950: #0c1d13;
     --forest-900: #11281b;
@@ -71,6 +71,16 @@
 .font-hero-display {
   font-family: var(--font-hero-display);
   font-feature-settings: "liga" 1, "dlig" 1;
+}
+
+html.translated-ltr .font-hero-display {
+  font-family: 'Rozha One', 'Tiro Devanagari Marathi', serif;
+  line-height: 1.24;
+  letter-spacing: 0;
+}
+
+html.translated-ltr .font-editorial {
+  font-family: 'Tiro Devanagari Marathi', 'Cormorant Garamond', Georgia, serif;
 }
 
 .font-editorial {
@@ -179,4 +189,26 @@ body::-webkit-scrollbar,
 .animate-marquee-right {
   animation: marquee-right 105s linear infinite;
   will-change: transform;
+}
+
+/* Keep Google Translate background-only without shifting layout or showing top bar */
+.goog-te-banner-frame.skiptranslate,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+body > .skiptranslate {
+  display: none !important;
+}
+
+body {
+  top: 0 !important;
+}
+
+.goog-tooltip,
+.goog-tooltip:hover,
+#goog-gt-tt {
+  display: none !important;
+}
+
+.goog-text-highlight {
+  background-color: transparent !important;
+  box-shadow: none !important;
 }

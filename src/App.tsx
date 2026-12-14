@@ -7,6 +7,7 @@ import { ProjectsSection } from '@/components/ProjectsSection';
 import { StoriesSection } from '@/components/StoriesSection';
 import { FaqSection } from '@/components/FaqSection';
 import { FooterCta } from '@/components/FooterCta';
+import { LanguagePrompt } from '@/components/LanguagePrompt';
 import { SubpageNavbar } from '@/components/SubpageNavbar';
 import { getInvolvedTabFromSearch, useRouter } from '@/lib/router';
 
@@ -221,6 +222,7 @@ export function App() {
       </main>
 
       <FooterCta onNavigate={navigate} />
+      <LanguagePrompt />
     </div>
   );
 }

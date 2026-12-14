@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { COMMUNITY_STORIES } from '@/data/foundationData';
+import { useLanguage } from '@/lib/useLanguage';
 
 interface StoriesSectionProps {
   onViewAllStories: () => void;
@@ -10,6 +11,7 @@ interface StoriesSectionProps {
 const STORY_INTERVAL_MS = 4800;
 
 export function StoriesSection({ onViewAllStories }: StoriesSectionProps) {
+  const isMr = useLanguage() === 'mr';
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const currentStory = COMMUNITY_STORIES[activeIndex];
@@ -37,12 +39,12 @@ export function StoriesSection({ onViewAllStories }: StoriesSectionProps) {
     >
       {/* Top Open Header */}
       <div className="mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-4 px-4 pb-6 sm:flex-row sm:items-end sm:px-6 lg:px-8">
-        <div>
+        <div translate={isMr ? 'no' : undefined} className={isMr ? 'notranslate min-w-0' : 'min-w-0'}>
           <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5f7d3a]">
-            Community Stories
+            {isMr ? 'लोकांचे अनुभव' : 'Community Stories'}
           </p>
           <h2 className="mt-1.5 text-3xl font-extrabold tracking-tight text-[#142218] sm:text-[2.35rem]">
-            Voices from Our Communities
+            {isMr ? 'नागरिकांचे अनुभव' : 'Voices from Our Communities'}
           </h2>
         </div>
 

@@ -86,7 +86,8 @@ export function SubpageNavbar({
   return (
     <header
       ref={mobileMenuRef}
-      className="sticky top-0 z-50 w-full px-3 pb-1.5 pt-2.5 sm:px-6 sm:pb-2 sm:pt-3.5 lg:px-8"
+      translate="no"
+      className="notranslate sticky top-0 z-50 w-full px-3 pb-1.5 pt-2.5 sm:px-6 sm:pb-2 sm:pt-3.5 lg:px-8"
     >
       <div
         className={`relative z-50 mx-auto flex h-14 w-full max-w-[1440px] items-center justify-between gap-2 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] sm:h-[62px] sm:gap-3 ${

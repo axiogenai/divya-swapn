@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, Plus } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import type { RoutePath } from '@/lib/router';
+import { useLanguage } from '@/lib/useLanguage';
 
 interface FaqSectionProps {
   onNavigate: (to: RoutePath, query?: string) => void;
@@ -56,6 +57,7 @@ const FAQ_ITEMS: FaqItem[] = [
 ];
 
 export function FaqSection({ onNavigate }: FaqSectionProps) {
+  const isMr = useLanguage() === 'mr';
   const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0].id);
 
   const toggleItem = (id: string) => {
@@ -72,16 +74,17 @@ export function FaqSection({ onNavigate }: FaqSectionProps) {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left Static Intro */}
           <div className="min-w-0 lg:col-span-4">
-            <div>
+            <div translate={isMr ? 'no' : undefined} className={isMr ? 'notranslate' : undefined}>
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#5f7d3a]">
-                Common Questions
+                {isMr ? 'महत्त्वाचे प्रश्न' : 'Common Questions'}
               </p>
               <h2 className="mt-2 break-words text-[clamp(1.5rem,4.5vw,2.25rem)] font-extrabold tracking-tight text-[#142218]">
-                Frequently Asked Questions
+                {isMr ? 'नेहमी विचारले जाणारे प्रश्न' : 'Frequently Asked Questions'}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#4e5d52] sm:text-[15px]">
-                Clear answers on 80G tax-exempt donations, municipal &amp; CSR
-                collaborations, and joining field drives across Maharashtra.
+                {isMr
+                  ? '८०जी कर-सवलत देणगी, नगरपालिकांसोबतचे काम आणि आमच्या उपक्रमांमध्ये सहभागी होण्याबद्दल सोपी माहिती.'
+                  : 'Clear answers on 80G tax-exempt donations, municipal & CSR collaborations, and joining field drives across Maharashtra.'}
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3">

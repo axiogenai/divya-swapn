@@ -1,12 +1,15 @@
 import { ArrowRight } from 'lucide-react';
 import { CLIENTELE_LOGOS } from '@/data/foundationData';
 import type { RoutePath } from '@/lib/router';
+import { useLanguage } from '@/lib/useLanguage';
 
 interface ClienteleSectionProps {
   onNavigate?: (to: RoutePath, query?: string) => void;
 }
 
 export function ClienteleSection({ onNavigate }: ClienteleSectionProps) {
+  const isMr = useLanguage() === 'mr';
+
   return (
     <section
       id="clientele"
@@ -14,15 +17,17 @@ export function ClienteleSection({ onNavigate }: ClienteleSectionProps) {
     >
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
+          <div translate={isMr ? 'no' : undefined} className={isMr ? 'notranslate min-w-0' : 'min-w-0'}>
             <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#5f7d3a]">
-              Trusted Across Maharashtra
+              {isMr ? 'महाराष्ट्रभरात विश्वासू' : 'Trusted Across Maharashtra'}
             </p>
             <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#142218] sm:text-[2.15rem]">
-              Our Clientele
+              {isMr ? 'आमचे सहकारी व संस्था' : 'Our Clientele'}
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-[#4e5d52] sm:text-[15px]">
-              Working alongside municipal councils, nagar panchayats, and urban missions for clean, green, and citizen-led governance.
+              {isMr
+                ? 'स्वच्छ, हिरव्यागार आणि लोकाभिमुख शहरांसाठी नगरपरिषदा व नगरपंचायतींसोबत मिळून काम.'
+                : 'Working alongside municipal councils, nagar panchayats, and urban missions for clean, green, and citizen-led governance.'}
             </p>
           </div>
 
