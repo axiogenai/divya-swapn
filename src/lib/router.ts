@@ -75,9 +75,13 @@ export function useRouter() {
   const [search, setSearch] = useState<string>(() => window.location.search);
 
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
     const onPopState = () => {
       setRoute(normalizeRoute(window.location.pathname));
       setSearch(window.location.search);
+      window.scrollTo(0, 0);
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -93,7 +97,7 @@ export function useRouter() {
       setRoute(to);
       setSearch(query ? `?${query}` : '');
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
   };
 
   return { route, search, navigate };

@@ -63,6 +63,8 @@ export function ProjectsSection({
             <img
               src={featuredProject.image}
               alt={featuredProject.title}
+              loading="lazy"
+              decoding="async"
               className="h-[220px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] sm:h-[250px] lg:h-[270px]"
             />
           </div>

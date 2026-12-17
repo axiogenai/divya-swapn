@@ -90,7 +90,11 @@ function DeferredSection({
 
   return (
     <div ref={ref} style={visible ? undefined : { minHeight }}>
-      {visible ? children : null}
+      {visible ? (
+        <Suspense fallback={<div style={{ minHeight }} className="bg-[#faf9f5]" />}>
+          {children}
+        </Suspense>
+      ) : null}
     </div>
   );
 }
@@ -116,7 +120,6 @@ export function App() {
       )}
 
       <main className="flex-1">
-        <Suspense fallback={<div className="min-h-[60vh] bg-[#faf9f5]" />}>
         {route === '/' && (
           <>
             <HeroSection
@@ -153,6 +156,7 @@ export function App() {
           </>
         )}
 
+        <Suspense fallback={<div className="min-h-[80vh] bg-[#faf9f5]" />}>
         {route === '/about' && <AboutPage onNavigate={navigate} />}
 
         {route === '/programs' && (

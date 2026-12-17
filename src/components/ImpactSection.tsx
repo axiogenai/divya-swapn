@@ -177,6 +177,8 @@ export function ImpactSection({ onOpenImpactReport }: ImpactSectionProps) {
             <img
               src="/images/impact-planting.jpg"
               alt="Schoolchildren planting a sapling together"
+              loading="lazy"
+              decoding="async"
               className="aspect-[16/10] w-full object-cover object-[center_42%]"
             />
             {/* Vertical feathering into #0d2316 */}

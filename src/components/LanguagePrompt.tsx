@@ -107,10 +107,16 @@ export function LanguagePrompt() {
       });
     }
 
-    const timer = window.setTimeout(() => {
+    const showTimer = window.setTimeout(() => {
       setPromptOpen(true);
     }, 500);
-    return () => window.clearTimeout(timer);
+    const hideTimer = window.setTimeout(() => {
+      setPromptOpen(false);
+    }, 5500);
+    return () => {
+      window.clearTimeout(showTimer);
+      window.clearTimeout(hideTimer);
+    };
   }, []);
 
   const applyLanguage = (nextLang: LangCode) => {

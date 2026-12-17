@@ -92,7 +92,7 @@ export function SubpageNavbar({
       <div
         className={`relative z-50 mx-auto flex h-14 w-full max-w-[1440px] items-center justify-between gap-2 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] sm:h-[62px] sm:gap-3 ${
           scrolled
-            ? 'rounded-full border border-[#142218]/12 bg-[#faf9f5]/90 px-3 shadow-[0_12px_36px_-8px_rgba(13,35,22,0.14),inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-xl sm:px-5 lg:px-6'
+            ? 'rounded-full border border-[#142218]/12 bg-[#faf9f5]/95 px-3 shadow-[0_12px_36px_-8px_rgba(13,35,22,0.14),inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-sm sm:px-5 lg:px-6'
             : 'rounded-full border border-transparent bg-transparent px-2 shadow-none backdrop-blur-none sm:px-3'
         }`}
       >

@@ -326,12 +326,10 @@ function VerticalMilestoneRow({
               ? {
                   opacity: 1,
                   y: 0,
-                  filter: "blur(0px)",
                 }
               : {
                   opacity: 0,
-                  y: 28,
-                  filter: "blur(5px)",
+                  y: 22,
                 }
           }
           transition={{

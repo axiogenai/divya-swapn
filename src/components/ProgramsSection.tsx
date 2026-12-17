@@ -110,6 +110,8 @@ export function ProgramsSection({
               <img
                 src={program.image}
                 alt={program.title}
+                loading="lazy"
+                decoding="async"
                 className={`absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-out ${
                   isActive
                     ? 'scale-100 brightness-95'
